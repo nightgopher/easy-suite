@@ -155,6 +155,27 @@ const schema = {
       </p>
     </div>
 
+    <div class="promo-video-wrap">
+      <div class="promo-video-head">
+        <span class="sp-badge sp-badge-agent">52 秒产品宣传片</span>
+        <span class="promo-video-meta">Go + MyGo 原生桌面 · 个人管家 · Android 远程审批 · 1080p</span>
+      </div>
+      <div class="shot-frame promo-video-frame">
+        <video
+          controls
+          preload="metadata"
+          playsinline
+          poster={withBase('/videos/easyagent-promo-poster.jpg')}
+          width="1920"
+          height="1080"
+        >
+          <source src={withBase('/videos/easyagent-promo.mp4')} type="video/mp4" />
+          你的浏览器暂不支持内置视频播放，可直接
+          <a href={withBase('/videos/easyagent-promo.mp4')}>下载宣传片 MP4</a>。
+        </video>
+      </div>
+    </div>
+
     <div class="showcase-split">
       <div class="shot-frame">
         <img

@@ -734,6 +734,30 @@ code {
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(52, 211, 153, 0.14);
 }
 
+.promo-video-wrap {
+  margin-bottom: 34px;
+}
+.promo-video-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.promo-video-head .sp-badge { margin-bottom: 0; }
+.promo-video-meta {
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+}
+.promo-video-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #0e1618;
+}
+
 .showcase-split {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);

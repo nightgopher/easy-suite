@@ -4,7 +4,7 @@
 
 ## Core Products
 
-- **EasyAgent**: Personal AI coding assistant and agent workbench written in Go. Supports native desktop (MyGo), Android (Kotlin / Jetpack Compose), Web workspace, terminal TUI, Feishu bot integration, MCP (stdio / Streamable HTTP / SSE / OAuth), and a reusable Go SDK (`sdk/`).
+- **EasyAgent**: Personal AI coding assistant and agent workbench written in Go. Supports native desktop (MyGo for macOS, Windows, Linux), Android (Kotlin / Jetpack Compose), Web workspace, terminal TUI, Feishu bot integration, MCP (stdio / Streamable HTTP / SSE / OAuth), and a reusable Go SDK (`sdk/`).
 - **EasyGateway**: Lightweight personal AI infrastructure gateway written in Go (~18 MB RAM, <1s startup). Unifies Claude Code, Codex CLI, Pi, and EasyAgent behind one local or self-hosted endpoint (`:4001`), with 3-protocol compatibility, multi-tier fallback, circuit breaking, per-key token quotas, EasyCode channel auth, shared skills (`~/.agents/skills`), and cross-client memory.
 
 ## Quick Install

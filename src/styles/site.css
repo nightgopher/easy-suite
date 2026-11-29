@@ -773,6 +773,12 @@ code {
   flex-direction: column;
   gap: 16px;
 }
+.showcase-points-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 34px;
+}
 .sp-item {
   padding: 18px 20px;
   border-radius: 12px;
@@ -835,6 +841,7 @@ code {
 @media (max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .showcase-split { grid-template-columns: 1fr; gap: 24px; }
+  .showcase-points-row { grid-template-columns: 1fr; }
   .showcase-split-reverse .shot-frame,
   .showcase-split-reverse .showcase-points { order: 0; }
   .hero { padding-top: 130px; }

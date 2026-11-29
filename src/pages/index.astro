@@ -38,7 +38,7 @@ const schema = {
           name: 'EasyAgent 和 EasyGateway 是什么关系？需要两个都装吗？',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: '两者可以独立使用，也可以配合。只用 EasyAgent 就能通过飞书登录 EasyCode 或直连 OpenAI/Anthropic/智谱模型；只用 EasyGateway 可以为 Claude Code、Codex CLI、Pi 提供统一入口与多模型 fallback。把 EasyAgent 的 EA_BASE_URL 指向 EasyGateway (:4001)，即可共享路由调度、用量统计与技能库。',
+            text: '两者可以独立使用，也可以配合。只用 EasyAgent 就能直连 OpenAI / Anthropic / 智谱模型；只用 EasyGateway 可以为 Claude Code、Codex CLI、Pi 提供统一入口、GPT 订阅复用与多模型 fallback。把 EasyAgent 的 EA_BASE_URL 指向 EasyGateway (:4001)，即可共享路由调度、用量统计与技能库。',
           },
         },
         {
@@ -176,33 +176,21 @@ const schema = {
       </div>
     </div>
 
-    <div class="showcase-split">
-      <div class="shot-frame">
-        <img
-          src={withBase('/screenshots/easyagent-desktop.webp')}
-          alt="EasyAgent 桌面客户端：按工作区组织会话、支持 /技能、@专家、#文件 与实时模型切换"
-          width="2094"
-          height="1630"
-          loading="lazy"
-          decoding="async"
-        />
+    <div class="showcase-points-row">
+      <div class="sp-item">
+        <span class="sp-badge sp-badge-agent">桌面 · 远程主机</span>
+        <h3>连接本机与远程主机，一个窗口全搞定</h3>
+        <p>原生 Go / MyGo 界面，凭据存入系统钥匙串。按项目目录管理会话，支持 <code>/</code> 技能命令、<code>@</code> 专家与工具审批。</p>
       </div>
-      <div class="showcase-points">
-        <div class="sp-item">
-          <span class="sp-badge sp-badge-agent">桌面 · 远程主机</span>
-          <h3>连接本机与远程主机，一个窗口全搞定</h3>
-          <p>原生 Go / MyGo 界面，凭据存入系统钥匙串。按项目目录管理会话，支持 <code>/</code> 技能命令、<code>@</code> 专家与工具审批。</p>
-        </div>
-        <div class="sp-item">
-          <span class="sp-badge sp-badge-agent">Android · 飞书</span>
-          <h3>离开电脑，也能看进度、批权限、收文件</h3>
-          <p>Kotlin / Jetpack Compose 原生手机端可切换多台远程主机；飞书长连接支持流式卡片更新与 <code>send_file</code> 直达交付。</p>
-        </div>
-        <div class="sp-item">
-          <span class="sp-badge sp-badge-agent">Web · TUI · SDK</span>
-          <h3>全端共用内核，断线不丢进度</h3>
-          <p>Web 工作区支持断线恢复与草稿保留；终端 TUI 支持 <code>/loop</code> 循环任务；核心能力通过公共 Go SDK 复用。</p>
-        </div>
+      <div class="sp-item">
+        <span class="sp-badge sp-badge-agent">Android · 飞书</span>
+        <h3>离开电脑，也能看进度、批权限、收文件</h3>
+        <p>Kotlin / Jetpack Compose 原生手机端可切换多台远程主机；飞书长连接支持流式卡片更新与 <code>send_file</code> 直达交付。</p>
+      </div>
+      <div class="sp-item">
+        <span class="sp-badge sp-badge-agent">Web · TUI · SDK</span>
+        <h3>全端共用内核，断线不丢进度</h3>
+        <p>Web 工作区支持断线恢复与草稿保留；终端 TUI 支持 <code>/loop</code> 循环任务；核心能力通过公共 Go SDK 复用。</p>
       </div>
     </div>
 
@@ -381,7 +369,7 @@ easyagent easycode login   # 或配置 EA_BASE_URL 后直接运行 easyagent</co
     <div class="faq-grid">
       <article class="faq-card">
         <h3>EasyAgent 和 EasyGateway 必须两个都装吗？</h3>
-        <p>不需要。只装 <strong>EasyAgent</strong> 就能用飞书登录 EasyCode 或直连 OpenAI / Anthropic / 智谱模型；只装 <strong>EasyGateway</strong> 也能为 Claude Code、Codex CLI、Pi 提供统一端点与 429 自动切换。两者配合时，只需把 <code>EA_BASE_URL</code> 指向网关 <code>:4001</code>。</p>
+        <p>不需要。只装 <strong>EasyAgent</strong> 就能直连 OpenAI / Anthropic / 智谱模型；只装 <strong>EasyGateway</strong> 也能为 Claude Code、Codex CLI、Pi 提供统一端点、GPT 订阅复用与 429 自动切换。两者配合时，只需把 <code>EA_BASE_URL</code> 指向网关 <code>:4001</code>。</p>
       </article>
       <article class="faq-card">
         <h3>EasyGateway 相比 LiteLLM 等方案有什么优势？</h3>

@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { withBase, absoluteUrl, OG_IMAGE } from '../../lib/site';
-import { DOC_GROUPS, sourceInfoForSlug } from '../../lib/docs';
+import { DOC_GROUPS, DOC_NAV_TITLE, sourceInfoForSlug } from '../../lib/docs';
 
 export async function getStaticPaths() {
   const entries = await getCollection('docs');
@@ -37,8 +37,10 @@ const navGroups = DOC_GROUPS.map((g) => ({
   ...g,
   items: g.slugs
     .filter((s) => titleMap.has(s))
-    .map((s) => ({ slug: s, label: titleMap.get(s)! })),
+    .map((s) => ({ slug: s, label: DOC_NAV_TITLE[s] ?? titleMap.get(s)! })),
 })).filter((g) => g.items.length > 0);
+
+const curGroup = navGroups.find((g) => g.items.some((i) => i.slug === entry.id));
 
 const flatNav = navGroups.flatMap((g) => g.items);
 const curIdx = flatNav.findIndex((item) => item.slug === entry.id);
@@ -93,11 +95,18 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
     </aside>
 
     <article class="prose docs-body">
-      <p class="docs-crumb">
-        <a href={withBase('/docs/')}>← 文档中心</a>
-        <span>·</span>
-        <span>来源：<a href={source.url} target="_blank" rel="noopener">{source.label}</a></span>
-      </p>
+      <div class="docs-crumb">
+        <div class="docs-crumb-path">
+          <a href={withBase('/docs/')}>文档中心</a>
+          {curGroup && (
+            <>
+              <span class="sep">/</span>
+              <span>{curGroup.title}</span>
+            </>
+          )}
+        </div>
+        <a class="docs-source-link" href={source.url} target="_blank" rel="noopener">GitHub 原文 ({source.label}) ↗</a>
+      </div>
       <Content />
 
       {(prevDoc || nextDoc) && (
@@ -160,28 +169,29 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
 </Base>
 
 <style>
-  .docs-page { padding: 6.5rem 0 4.5rem; }
+  .docs-page { padding: 62px 0 4.5rem; }
   .docs-layout,
   .docs-mobile-nav {
-    max-width: 1380px;
+    max-width: 1520px;
   }
   .docs-layout {
     display: grid;
-    grid-template-columns: 236px minmax(0, 1fr) 216px;
+    grid-template-columns: 224px minmax(0, 1fr) 200px;
     gap: 2.5rem;
     align-items: start;
   }
   .docs-layout.no-toc {
-    grid-template-columns: 236px minmax(0, 1fr);
+    grid-template-columns: 224px minmax(0, 1fr);
   }
   .docs-body {
     min-width: 0;
+    padding-top: 1.75rem;
   }
 
   .docs-sidebar {
-    position: sticky; top: 5.5rem;
-    max-height: calc(100vh - 7rem); overflow: auto;
-    font-size: .82rem; padding-right: .75rem;
+    position: sticky; top: 62px;
+    height: calc(100vh - 62px); overflow: auto;
+    font-size: .82rem; padding: 1.75rem .75rem 2rem 0;
     border-right: 1px solid var(--border-subtle);
   }
   .docs-nav-group { margin-bottom: 1.25rem; }
@@ -206,8 +216,9 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
   }
 
   .docs-toc {
-    position: sticky; top: 5.5rem;
-    max-height: calc(100vh - 7rem); overflow: auto;
+    position: sticky; top: 62px;
+    max-height: calc(100vh - 62px); overflow: auto;
+    padding: 1.75rem 0 2rem;
     font-size: .8rem;
   }
   .docs-toc-title {
@@ -230,15 +241,20 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
   .docs-toc a.active { color: var(--accent-agent); border-left-color: var(--accent-agent); }
 
   .docs-crumb {
-    display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
-    font-size: .82rem; color: var(--text-tertiary); margin: 0 0 1.4rem;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem;
+    font-size: .8rem; color: var(--text-tertiary); margin: 0 0 1.25rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--border-subtle);
   }
+  .docs-crumb-path { display: flex; align-items: center; gap: .45rem; }
+  .docs-crumb-path .sep { opacity: .45; }
   .docs-crumb a { color: inherit; text-decoration: none; }
   .docs-crumb a:hover { color: var(--accent-agent); }
+  .docs-source-link { opacity: .85; }
 
   .docs-pager { margin-top: 3rem; }
 
-  .docs-mobile-nav { display: none; margin-bottom: 1.2rem; }
+  .docs-mobile-nav { display: none; padding-top: 1.25rem; margin-bottom: .25rem; }
   .docs-mobile-nav details {
     border: 1px solid var(--border); border-radius: 10px;
     background: var(--bg-secondary); padding: .6rem .9rem;

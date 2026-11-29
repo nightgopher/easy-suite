@@ -5,6 +5,34 @@ export interface DocGroup {
   slugs: string[];
 }
 
+export const DOC_NAV_TITLE: Record<string, string> = {
+  // EasyGateway
+  gateway_overview: '网关总览',
+  gateway_server: '服务端手册',
+  gateway_desktop: '桌面管理端',
+  gateway_architecture: '架构总览',
+  gateway_memory: '记忆系统设计',
+  // EasyAgent
+  readme: '文档总览',
+  config: '配置说明',
+  desktop: '桌面客户端',
+  skill_market: '技能市场',
+  mcp: 'MCP 工具',
+  feishu: '飞书接入',
+  lark_watch: 'Lark Watch',
+  mini_deploy: '迷你主机部署',
+  security_model: '安全模型',
+  architecture: '架构总览',
+  api: 'HTTP API 参考',
+  internals: '内部机制',
+  contributing: '参与贡献',
+  releasing: '版本与发布',
+  worktrees: 'Worktree 协作',
+  relay_access_design: '扫码远程访问',
+  ios_client_design: 'iOS 端设计',
+  qa_android: 'Android QA',
+};
+
 export const DOC_DESC: Record<string, string> = {
   // EasyAgent
   readme: 'EasyAgent 文档总览：项目定位、能力地图与各篇导览',

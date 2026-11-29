@@ -67,6 +67,10 @@
   {
    "day": "2026-11-28 00:00:00",
    "hits": 4
+  },
+  {
+   "day": "2026-11-29 00:00:00",
+   "hits": 4
   }
  ],
  "assets": [
@@ -250,7 +254,7 @@
   },
   {
    "clientVer": "",
-   "heartbeats": 24
+   "heartbeats": 28
   }
  ],
  "dailyClients": [
@@ -285,17 +289,21 @@
   {
    "day": "2026-11-28 00:00:00",
    "clients": 2
+  },
+  {
+   "day": "2026-11-29 00:00:00",
+   "clients": 1
   }
  ],
  "totals": {
   "installs": 22,
   "metaHits": 14,
   "downloads": 36,
-  "heartbeats": 26,
-  "heartbeats7d": 21,
-  "uniqueClients": 11,
+  "heartbeats": 30,
+  "heartbeats7d": 22,
+  "uniqueClients": 12,
   "uniqueDownloaders": 18,
   "countries": 8
  },
- "generatedAt": "2026-11-29 02:16 UTC"
+ "generatedAt": "2026-11-29 10:38 UTC"
 }

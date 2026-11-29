@@ -65,11 +65,11 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
     <nav class="nav-links" id="navLinks" aria-label="站内导航">
       <a href={withBase('/#easyagent')} class="link-agent">EasyAgent</a>
       <a href={withBase('/#easygateway')} class="link-gateway">EasyGateway</a>
-      <a href={withBase('/download/')}>下载</a>
-      <a href={withBase('/skills/')}>技能</a>
-      <a href={withBase('/stats/')}>看板</a>
-      <a href={withBase('/docs/')}>文档</a>
-      <a href={withBase('/blog/')}>博客</a>
+      <a href={withBase('/download/')} class={pagePath.startsWith('/download') ? 'active' : undefined}>下载</a>
+      <a href={withBase('/skills/')} class={pagePath.startsWith('/skills') ? 'active' : undefined}>技能</a>
+      <a href={withBase('/stats/')} class={pagePath.startsWith('/stats') ? 'active' : undefined}>看板</a>
+      <a href={withBase('/docs/')} class={pagePath.startsWith('/docs') ? 'active' : undefined}>文档</a>
+      <a href={withBase('/blog/')} class={pagePath.startsWith('/blog') ? 'active' : undefined}>博客</a>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost" href="https://github.com/nightgopher/easyagent" target="_blank" rel="noopener">

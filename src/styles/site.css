@@ -184,6 +184,7 @@ code {
 }
 .nav-links a { transition: color 0.2s; padding: 6px 0; }
 .nav-links a:hover { color: var(--text-primary); }
+.nav-links a.active { color: var(--accent-agent); font-weight: 600; }
 .link-agent:hover { color: var(--accent-agent) !important; }
 .link-gateway:hover { color: var(--accent-gateway) !important; }
 

@@ -37,40 +37,12 @@
  ],
  "dailyHeartbeats": [
   {
-   "day": "2026-11-20 00:00:00",
-   "hits": 1
-  },
-  {
-   "day": "2026-11-21 00:00:00",
-   "hits": 4
-  },
-  {
-   "day": "2026-11-22 00:00:00",
-   "hits": 3
-  },
-  {
-   "day": "2026-11-23 00:00:00",
-   "hits": 3
-  },
-  {
-   "day": "2026-11-24 00:00:00",
-   "hits": 4
-  },
-  {
-   "day": "2026-11-26 00:00:00",
-   "hits": 1
-  },
-  {
    "day": "2026-11-27 00:00:00",
-   "hits": 6
+   "hits": 2
   },
   {
    "day": "2026-11-28 00:00:00",
-   "hits": 4
-  },
-  {
-   "day": "2026-11-29 00:00:00",
-   "hits": 4
+   "hits": 1
   }
  ],
  "assets": [
@@ -81,20 +53,14 @@
    "hits": 4
   },
   {
-   "asset": "release.json",
-   "country": "KR",
+   "asset": "easyagent-linux-amd64",
+   "country": "RU",
    "channel": "direct",
    "hits": 2
   },
   {
    "asset": "easyagent-bridge-linux-amd64",
    "country": "RU",
-   "channel": "direct",
-   "hits": 2
-  },
-  {
-   "asset": "release.json",
-   "country": "HK",
    "channel": "direct",
    "hits": 2
   },
@@ -105,34 +71,16 @@
    "hits": 2
   },
   {
-   "asset": "easyagent-linux-amd64",
-   "country": "RU",
+   "asset": "release.json",
+   "country": "KR",
    "channel": "direct",
    "hits": 2
   },
   {
-   "asset": "easyagent-native-darwin-arm64.dmg",
-   "country": "KR",
-   "channel": "site",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-bridge-linux-amd64",
+   "asset": "release.json",
    "country": "HK",
    "channel": "direct",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-server_0.56.0-1_arm64.deb",
-   "country": "SG",
-   "channel": "site",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-native-darwin-arm64.dmg",
-   "country": "CN",
-   "channel": "site",
-   "hits": 1
+   "hits": 2
   },
   {
    "asset": "easyagent-mygo-android.apk",
@@ -141,74 +89,32 @@
    "hits": 1
   },
   {
-   "asset": "easyagent-native-windows-amd64-setup.exe",
-   "country": "SG",
-   "channel": "site",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-linux-amd64",
-   "country": "HK",
-   "channel": "direct",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-android.apk",
-   "country": "SG",
-   "channel": "site",
-   "hits": 1
-  },
-  {
-   "asset": "release.json",
-   "country": "CN",
-   "channel": "direct",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-server_0.55.0-1_amd64.deb",
-   "country": "SG",
-   "channel": "site",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-bridge-darwin-arm64",
+   "asset": "easyagent-native-darwin-arm64.dmg",
    "country": "KR",
-   "channel": "direct",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-server_0.56.0-1_amd64.deb",
-   "country": "AF",
-   "channel": "site",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-native-darwin-arm64.dmg",
-   "country": "US",
-   "channel": "site",
-   "hits": 1
-  },
-  {
-   "asset": "checksums.txt",
-   "country": "HK",
-   "channel": "direct",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-native-darwin-arm64.dmg",
-   "country": "SG",
-   "channel": "site",
-   "hits": 1
-  },
-  {
-   "asset": "easyagent-native-linux-amd64.deb",
-   "country": "SG",
    "channel": "site",
    "hits": 1
   },
   {
    "asset": "easyagent-android.apk",
    "country": "IN",
+   "channel": "site",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-android.apk",
+   "country": "SG",
+   "channel": "site",
+   "hits": 1
+  },
+  {
+   "asset": "checksums.txt",
+   "country": "SG",
+   "channel": "site",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-server_0.56.0-1_amd64.deb",
+   "country": "AF",
    "channel": "site",
    "hits": 1
   },
@@ -220,7 +126,7 @@
   },
   {
    "asset": "checksums.txt",
-   "country": "KR",
+   "country": "HK",
    "channel": "direct",
    "hits": 1
   },
@@ -237,7 +143,73 @@
    "hits": 1
   },
   {
+   "asset": "easyagent-bridge-darwin-arm64",
+   "country": "KR",
+   "channel": "direct",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-native-linux-amd64.deb",
+   "country": "SG",
+   "channel": "site",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-native-darwin-arm64.dmg",
+   "country": "CN",
+   "channel": "site",
+   "hits": 1
+  },
+  {
    "asset": "checksums.txt",
+   "country": "KR",
+   "channel": "direct",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-native-darwin-arm64.dmg",
+   "country": "US",
+   "channel": "site",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-native-windows-amd64-setup.exe",
+   "country": "SG",
+   "channel": "site",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-linux-amd64",
+   "country": "HK",
+   "channel": "direct",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-server_0.56.0-1_arm64.deb",
+   "country": "SG",
+   "channel": "site",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-bridge-linux-amd64",
+   "country": "HK",
+   "channel": "direct",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-native-darwin-arm64.dmg",
+   "country": "SG",
+   "channel": "site",
+   "hits": 1
+  },
+  {
+   "asset": "release.json",
+   "country": "CN",
+   "channel": "direct",
+   "hits": 1
+  },
+  {
+   "asset": "easyagent-server_0.55.0-1_amd64.deb",
    "country": "SG",
    "channel": "site",
    "hits": 1
@@ -254,7 +226,7 @@
   },
   {
    "clientVer": "",
-   "heartbeats": 28
+   "heartbeats": 1
   }
  ],
  "dailyClients": [
@@ -299,11 +271,11 @@
   "installs": 22,
   "metaHits": 14,
   "downloads": 36,
-  "heartbeats": 30,
+  "heartbeats": 3,
   "heartbeats7d": 22,
   "uniqueClients": 12,
   "uniqueDownloaders": 18,
   "countries": 8
  },
- "generatedAt": "2026-11-29 19:25 UTC"
+ "generatedAt": "2026-11-30 02:01 UTC"
 }

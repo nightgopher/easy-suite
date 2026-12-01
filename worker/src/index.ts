@@ -235,6 +235,21 @@ async function latestTag(ctx: ExecutionContext, repo: string): Promise<string | 
   return tag;
 }
 
+/**
+ * UA 分类（blob10，低基数便于聚合）：识别下载来源。
+ *   script  — easyagent-install UA（install.sh 显式上报，2026-12-01 起）
+ *   browser — Mozilla 开头（官网下载按钮等浏览器点击）
+ *   cli     — curl/wget（旧版安装脚本与手动命令行，无法与扫描器区分）
+ *   bot     — 其余程序库/空 UA（python-requests、Go-http-client、扫描器等）
+ */
+function classifyUa(ua: string): 'script' | 'browser' | 'cli' | 'bot' {
+  const value = ua.toLowerCase();
+  if (value.startsWith('easyagent-install')) return 'script';
+  if (value.startsWith('mozilla')) return 'browser';
+  if (value.startsWith('curl/') || value.startsWith('wget')) return 'cli';
+  return 'bot';
+}
+
 /** 写一条统计数据点。只存 IP 的当日哈希，不落原始 IP；失败静默跳过 */
 async function record(env: Env, request: Request, fields: HitFields): Promise<void> {
   try {
@@ -242,6 +257,7 @@ async function record(env: Env, request: Request, fields: HitFields): Promise<vo
     const ip = request.headers.get('cf-connecting-ip') ?? '';
     const day = new Date().toISOString().slice(0, 10);
     const ipHash = ip ? (await sha256Hex(ip + day)).slice(0, 12) : '';
+    const userAgent = (request.headers.get('user-agent') ?? '').slice(0, 128);
     env.AE.writeDataPoint({
       indexes: [fields.route],
       blobs: [
@@ -253,7 +269,8 @@ async function record(env: Env, request: Request, fields: HitFields): Promise<vo
         fields.country,
         fields.clientVersion ?? '',
         ipHash,
-        (request.headers.get('user-agent') ?? '').slice(0, 128),
+        userAgent,
+        classifyUa(userAgent),
       ],
       doubles: [1],
     });
@@ -299,6 +316,8 @@ interface StatsPayload {
   totals: {
     /** 安装包/二进制资产命中（真实下载口径） */
     installs: number;
+    /** 真实下载：blob10 为 script（安装脚本 UA）或 browser（浏览器）的安装包命中 */
+    humanInstalls: number;
     /** release.json / checksums.txt 等清单与校验命中，不计入下载 */
     metaHits: number;
     /** installs + metaHits，兼容旧消费方保留 */
@@ -315,10 +334,12 @@ interface StatsPayload {
   dailyDownloads: { day: string; hits: number }[];
   /** 每日安装包下载（剔除 META_ASSETS） */
   dailyInstalls: { day: string; hits: number }[];
+  /** 每日真实下载（安装脚本 UA + 浏览器，剔除 META_ASSETS） */
+  dailyHumanInstalls: { day: string; hits: number }[];
   dailyHeartbeats: { day: string; hits: number }[];
   /** 每日独立活跃客户端；查询失败为 null */
   dailyClients: { day: string; clients: number }[] | null;
-  assets: { asset: string; country: string; channel: string; hits: number }[];
+  assets: { asset: string; country: string; channel: string; uaClass: string; hits: number }[];
   /** clientVer 为空串的行 = 未带 ?v= 的心跳，前端显示"未上报" */
   versions: { clientVer: string; heartbeats: number }[];
   generatedAt: string;
@@ -343,10 +364,11 @@ async function fetchStats(env: Env): Promise<StatsPayload> {
   // AE 的 ClickHouse 子集：count() 无参、时间列为 timestamp、无 uniq/无子查询——
   // 独立客户端去重用等价写法：GROUP BY day, blob8 的返回行数 = 该日去重客户端数
   // （每组一行，数行数即数组数）。两个去重查询失败不拖垮看板，降级为 null。
+  // blob10 = UA 分类（script/browser/cli/bot），2026-12-01 起写入；旧行为空串 = 未分类。
   const [dailyDlAsset, dailyUpd, assets, versions, active, updClients, dlClients] = await Promise.all([
-    aeQuery(env, "SELECT toStartOfDay(timestamp) AS day, blob4 AS asset, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY day, asset ORDER BY day LIMIT 10000"),
+    aeQuery(env, "SELECT toStartOfDay(timestamp) AS day, blob4 AS asset, blob10 AS uaClass, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY day, asset, uaClass ORDER BY day LIMIT 10000"),
     aeQuery(env, "SELECT toStartOfDay(timestamp) AS day, count() AS hits FROM easy_suite_dl WHERE blob1 = 'upd' GROUP BY day ORDER BY day"),
-    aeQuery(env, "SELECT blob4 AS asset, blob6 AS country, blob5 AS channel, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY blob4, blob6, blob5 ORDER BY hits DESC LIMIT 30"),
+    aeQuery(env, "SELECT blob4 AS asset, blob6 AS country, blob5 AS channel, blob10 AS uaClass, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY blob4, blob6, blob5, uaClass ORDER BY hits DESC LIMIT 30"),
     aeQuery(env, "SELECT blob7 AS clientVer, count() AS heartbeats FROM easy_suite_dl WHERE blob1 = 'upd' AND blob7 != '' GROUP BY clientVer ORDER BY heartbeats DESC LIMIT 15"),
     aeQuery(env, "SELECT count() AS heartbeats7d FROM easy_suite_dl WHERE blob1 = 'upd' AND timestamp > NOW() - INTERVAL '7' DAY"),
     distinctClients(env, 'upd'),
@@ -354,9 +376,12 @@ async function fetchStats(env: Env): Promise<StatsPayload> {
   ]);
 
   const dailyDownloads = rollupDaily(dailyDlAsset);
-  const dailyInstalls = rollupDaily(dailyDlAsset.filter((r) => !META_ASSETS.has(String(r.asset || ''))));
+  const assetRows = dailyDlAsset.filter((r) => !META_ASSETS.has(String(r.asset || '')));
+  const dailyInstalls = rollupDaily(assetRows);
+  const dailyHumanInstalls = rollupDaily(assetRows.filter((r) => r.uaClass === 'script' || r.uaClass === 'browser'));
   const downloads = dailyDownloads.reduce((sum, r) => sum + r.hits, 0);
   const installs = dailyInstalls.reduce((sum, r) => sum + r.hits, 0);
+  const humanInstalls = dailyHumanInstalls.reduce((sum, r) => sum + r.hits, 0);
   const heartbeats = dailyUpd.reduce((sum, r) => sum + Number(r.hits || 0), 0);
   const countries = new Set(assets.map((r) => r.country).filter(Boolean)).size;
 
@@ -370,6 +395,7 @@ async function fetchStats(env: Env): Promise<StatsPayload> {
   return {
     totals: {
       installs,
+      humanInstalls,
       metaHits: downloads - installs,
       downloads,
       heartbeats,
@@ -380,11 +406,12 @@ async function fetchStats(env: Env): Promise<StatsPayload> {
     },
     dailyDownloads,
     dailyInstalls,
+    dailyHumanInstalls,
     dailyHeartbeats: dailyUpd.map((r) => ({ day: String(r.day), hits: Number(r.hits || 0) })),
     dailyClients: updClients
       ? [...updClients.byDay.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([day, clients]) => ({ day, clients }))
       : null,
-    assets: assets.map((r) => ({ asset: r.asset || '', country: r.country || '', channel: r.channel || '', hits: Number(r.hits || 0) })),
+    assets: assets.map((r) => ({ asset: r.asset || '', country: r.country || '', channel: r.channel || '', uaClass: String(r.uaClass || ''), hits: Number(r.hits || 0) })),
     versions: versionRows,
     generatedAt: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
   };

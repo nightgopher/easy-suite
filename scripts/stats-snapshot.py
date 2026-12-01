@@ -17,10 +17,10 @@ TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "")
 OUT = os.path.join(os.path.dirname(__file__), "..", "public", "stats-snapshot.json")
 
 QUERIES = {
-    # 每日 × 资产（拿天粒度，安装包/清单口径在内存里拆）
-    "dailyDlAsset": "SELECT toStartOfDay(timestamp) AS day, blob4 AS asset, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY day, asset ORDER BY day LIMIT 10000",
+    # 每日 × 资产 × UA 分类（拿天粒度，安装包/清单/真实下载口径在内存里拆）
+    "dailyDlAsset": "SELECT toStartOfDay(timestamp) AS day, blob4 AS asset, blob10 AS uaClass, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY day, asset, uaClass ORDER BY day LIMIT 10000",
     "dailyHeartbeats": "SELECT toStartOfDay(timestamp) AS day, count() AS hits FROM easy_suite_dl WHERE blob1 = 'upd' GROUP BY day ORDER BY day",
-    "assets": "SELECT blob4 AS asset, blob6 AS country, blob5 AS channel, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY blob4, blob6, blob5 ORDER BY hits DESC LIMIT 30",
+    "assets": "SELECT blob4 AS asset, blob6 AS country, blob5 AS channel, blob10 AS uaClass, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY blob4, blob6, blob5, uaClass ORDER BY hits DESC LIMIT 30",
     "versions": "SELECT blob7 AS clientVer, count() AS heartbeats FROM easy_suite_dl WHERE blob1 = 'upd' AND blob7 != '' GROUP BY clientVer ORDER BY heartbeats DESC LIMIT 15",
     "heartbeats7d": "SELECT count() AS heartbeats7d FROM easy_suite_dl WHERE blob1 = 'upd' AND timestamp > NOW() - INTERVAL '7' DAY",
 }
@@ -79,21 +79,28 @@ def main():
     result = {}
     daily_dl_asset = query(QUERIES["dailyDlAsset"])
     daily_upd = query(QUERIES["dailyHeartbeats"])
-    # 按天汇总 + 拆口径
-    def rollup(rows, installer_only=False):
+    # 按天汇总 + 拆口径；真实下载 = UA 分类为 script（安装脚本）/browser（浏览器）
+    def is_installer(r):
+        return str(r.get("asset", "")) not in META_ASSETS
+
+    def is_human(r):
+        return r.get("uaClass") in ("script", "browser")
+
+    def rollup(rows, keep=lambda r: True):
         by_day = {}
         for r in rows:
-            if installer_only and str(r.get("asset", "")) in META_ASSETS:
+            if not keep(r):
                 continue
             day = str(r["day"])
             by_day[day] = by_day.get(day, 0) + int(r["hits"])
         return [{"day": d, "hits": h} for d, h in sorted(by_day.items())]
 
     result["dailyDownloads"] = rollup(daily_dl_asset)
-    result["dailyInstalls"] = rollup(daily_dl_asset, installer_only=True)
+    result["dailyInstalls"] = rollup(daily_dl_asset, is_installer)
+    result["dailyHumanInstalls"] = rollup(daily_dl_asset, lambda r: is_installer(r) and is_human(r))
     result["dailyHeartbeats"] = [{"day": str(r["day"]), "hits": int(r["hits"])} for r in daily_upd]
     result["assets"] = [
-        {"asset": r["asset"], "country": r["country"], "channel": r["channel"], "hits": int(r["hits"])}
+        {"asset": r["asset"], "country": r["country"], "channel": r["channel"], "uaClass": str(r.get("uaClass", "")), "hits": int(r["hits"])}
         for r in query(QUERIES["assets"])
     ]
     versions = [
@@ -111,9 +118,11 @@ def main():
         [{"day": d, "clients": c} for d, c in upd_clients["by_day"].items()] if upd_clients else None
     )
     installs = sum(x["hits"] for x in result["dailyInstalls"])
+    human_installs = sum(x["hits"] for x in result["dailyHumanInstalls"])
     downloads = sum(x["hits"] for x in result["dailyDownloads"])
     result["totals"] = {
         "installs": installs,
+        "humanInstalls": human_installs,
         "metaHits": downloads - installs,
         "downloads": downloads,
         "heartbeats": heartbeats,

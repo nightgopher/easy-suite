@@ -29,37 +29,52 @@ const canonical = absoluteUrl('/stats/');
   interface Row { [k: string]: string | number }
   interface Stats {
     totals: {
-      installs: number; metaHits: number; downloads: number;
+      installs: number; humanInstalls?: number; metaHits: number; downloads: number;
       heartbeats: number; heartbeats7d: number;
       uniqueClients: number | null; uniqueDownloaders: number | null;
       countries: number;
     };
     dailyDownloads: { day: string; hits: number }[];
     dailyInstalls: { day: string; hits: number }[];
+    dailyHumanInstalls?: { day: string; hits: number }[];
     dailyHeartbeats: { day: string; hits: number }[];
     dailyClients: { day: string; clients: number }[] | null;
-    assets: { asset: string; country: string; channel: string; hits: number }[];
+    assets: { asset: string; country: string; channel: string; uaClass?: string; hits: number }[];
     versions: { clientVer: string; heartbeats: number }[];
     generatedAt?: string;
   }
 
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+  /** UA 分类中文标签（blob10 为空 = 分类上线前的旧行） */
+  function uaLabel(uaClass: string | undefined): string {
+    switch (uaClass) {
+      case 'script': return '安装脚本';
+      case 'browser': return '浏览器';
+      case 'cli': return 'curl/wget';
+      case 'bot': return '其他程序';
+      default: return '未分类（旧）';
+    }
+  }
+
   function dailyBar(rows: { day: string; hits: number }[], color: string): string {
     if (rows.length === 0) return '<p class="stats-empty">暂无数据</p>';
     // viewBox 固定 720x130：柱子尺寸不随数据条数缩放；栅格至少 7 格、柱宽封顶 48px。
+    // 顶部预留 14px：每根柱子上方直接标数值（最高柱 90px，标签基线最低到 y=9 不裁边）。
     // 注意：Astro 页面 <script> 里不能用嵌套模板字符串（编译器限制），以下全部用拼接。
-    const W = 720, H = 130, plotH = 104;
+    const W = 720, H = 130, plotH = 104, maxBar = 90;
     const slots = Math.max(rows.length, 7);
     const slot = W / slots;
     const bw = Math.min(48, slot - 6);
     const max = Math.max(1, ...rows.map((r) => r.hits));
     const parts = ['<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" class="stats-bars">'];
     rows.forEach((r, i) => {
-      const h = Math.max(2, Math.round((r.hits / max) * plotH));
+      const h = Math.max(2, Math.round((r.hits / max) * maxBar));
       const x = i * slot + (slot - bw) / 2;
-      parts.push('<rect x="' + x + '" y="' + (plotH - h) + '" width="' + bw + '" height="' + h + '" rx="3" fill="' + color + '"><title>' + esc(r.day) + '：' + r.hits + '</title></rect>');
+      const top = plotH - h;
+      parts.push('<rect x="' + x + '" y="' + top + '" width="' + bw + '" height="' + h + '" rx="3" fill="' + color + '"><title>' + esc(r.day) + '：' + r.hits + '</title></rect>');
       if (slots <= 20 || i % 2 === 0) {
+        parts.push('<text x="' + (i * slot + slot / 2) + '" y="' + (top - 5) + '" text-anchor="middle" class="stats-bar-value">' + r.hits + '</text>');
         parts.push('<text x="' + (i * slot + slot / 2) + '" y="' + (H - 6) + '" text-anchor="middle" class="stats-bar-label">' + esc(r.day.slice(5, 10)) + '</text>');
       }
     });
@@ -77,6 +92,7 @@ const canonical = absoluteUrl('/stats/');
   function render(s: Stats): string {
     const cards = [
       { label: '安装包下载（累计）', value: s.totals.installs },
+      { label: '真实下载（脚本+浏览器）', value: s.totals.humanInstalls ?? '—' },
       { label: '更新心跳（累计）', value: s.totals.heartbeats },
       { label: '独立活跃客户端', value: s.totals.uniqueClients === null ? '—' : s.totals.uniqueClients },
       { label: '近 7 天心跳', value: s.totals.heartbeats7d },
@@ -86,11 +102,14 @@ const canonical = absoluteUrl('/stats/');
     const clientChart = s.dailyClients === null
       ? '<p class="stats-empty">暂无数据</p>'
       : dailyBar(s.dailyClients.map((c) => ({ day: c.day, hits: c.clients })), '#fbbf24');
+    const sumOf = (rows: { hits: number }[]) => rows.reduce((acc, r) => acc + r.hits, 0);
+    const humanRows = s.dailyHumanInstalls ?? [];
     return '<div class="stats-cards">' + cardHtml + '</div>'
-      + '<div class="stats-panel"><h2>每日安装包下载</h2>' + dailyBar(s.dailyInstalls, '#34d399') + '</div>'
-      + '<div class="stats-panel"><h2>每日更新心跳</h2>' + dailyBar(s.dailyHeartbeats, '#60a5fa') + '</div>'
+      + '<div class="stats-panel"><h2>每日安装包下载（合计 ' + sumOf(s.dailyInstalls) + '）</h2>' + dailyBar(s.dailyInstalls, '#34d399') + '</div>'
+      + '<div class="stats-panel"><h2>每日真实下载（合计 ' + sumOf(humanRows) + '）</h2>' + dailyBar(humanRows, '#a78bfa') + '</div>'
+      + '<div class="stats-panel"><h2>每日更新心跳（合计 ' + sumOf(s.dailyHeartbeats) + '）</h2>' + dailyBar(s.dailyHeartbeats, '#60a5fa') + '</div>'
       + '<div class="stats-panel"><h2>每日独立活跃客户端（IP 哈希去重）</h2>' + clientChart + '</div>'
-      + '<div class="stats-panel"><h2>下载资产明细</h2>' + table(['资产', '国家', '渠道', '次数'], s.assets.map((a) => [a.asset, a.country, a.channel, String(a.hits)])) + '</div>'
+      + '<div class="stats-panel"><h2>下载资产明细</h2>' + table(['资产', '来源', '国家', '渠道', '次数'], s.assets.map((a) => [a.asset, uaLabel(a.uaClass), a.country, a.channel, String(a.hits)])) + '</div>'
       + '<div class="stats-panel"><h2>客户端版本分布（心跳上报）</h2>' + table(['版本', '心跳'], s.versions.map((v) => [v.clientVer === '' ? '未上报（未带 ?v=）' : v.clientVer, String(v.heartbeats)])) + '</div>';
   }
 
@@ -100,7 +119,7 @@ const canonical = absoluteUrl('/stats/');
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Stats>; })
       .then((s) => {
         root!.innerHTML = render(s)
-          + '<p class="stats-note">口径：安装包下载 = 二进制资产命中，release.json / checksums.txt 等清单与校验命中不计入下载（见资产明细）。'
+          + '<p class="stats-note">口径：安装包下载 = 全部二进制资产命中（含扫描器/爬虫，只适合看趋势）；真实下载 = UA 可识别为安装脚本（easyagent-install，2026-12-01 起上报）或浏览器的命中——此前数据无法区分，计为未分类。release.json / checksums.txt 等清单与校验命中不计入下载（见资产明细）。'
           + '独立活跃客户端 = 心跳按客户端 IP 当日哈希去重。「累计」指 Analytics Engine 保留窗口内（约 90 天），数据为采样近似值。'
           + '数据来源：' + label + (s.generatedAt ? ' · 快照时间 ' + esc(s.generatedAt) : '') + '</p>';
       });
@@ -132,6 +151,7 @@ const canonical = absoluteUrl('/stats/');
   .stats-panel h2 { font-size: .95rem; margin: 0 0 .8rem; font-weight: 600; }
   .stats-bars { width: 100%; height: 130px; }
   .stats-bar-label { font-size: 9px; fill: var(--muted, #8b95a7); }
+  .stats-bar-value { font-size: 9px; font-weight: 600; fill: var(--text-secondary, #cbd5d1); font-variant-numeric: tabular-nums; }
   .stats-panel table { width: 100%; border-collapse: collapse; font-size: .85rem; }
   .stats-panel th { text-align: left; color: var(--text-tertiary, #8fa79b); font-weight: 500; padding: .35rem .5rem; border-bottom: 1px solid var(--bg-hover, #213333); }
   .stats-panel td { padding: .35rem .5rem; border-bottom: 1px solid var(--bg-hover, #213333); }

@@ -93,7 +93,7 @@ export default {
       path = url.pathname.replace(/\/+$/, '');
     }
     try {
-      if (path === '' || path === '/') return redirect(env.SITE_ORIGIN || 'https://www.hwj123hwj.asia');
+      if (path === '' || path === '/') return redirect(env.SITE_ORIGIN || 'https://hwj123hwj.asia');
       if (path === '/healthz') return text('ok');
 
       let m: RegExpMatchArray | null;
@@ -110,10 +110,9 @@ export default {
       if ((m = path.match(/^\/upd\/([^/]+)\/([^/]+\.json)$/)) && REPO_RE.test(m[1]) && ASSET_RE.test(m[2])) {
         return serveUpd(request, env, m[1], m[2], url);
       }
-      // 看板统一托管在官网（/easy-suite/stats/）；dl 只保留 JSON 数据源。
+      // 看板统一托管在官网主站（https://hwj123hwj.asia/stats/）；dl 只保留 JSON 数据源。
       // 旧收藏 /stats 302 过去，浏览器地址栏从此只有官网一个入口。
-      // 302 固定指主站（nightgopher.github.io），不随 SITE_ORIGIN（www 镜像未接入）漂移。
-      if (path === '/stats') return redirect('https://nightgopher.github.io/easy-suite/stats/');
+      if (path === '/stats') return redirect(`${(env.SITE_ORIGIN || 'https://hwj123hwj.asia').replace(/\/+$/, '')}/stats/`);
       if (path === '/stats.json') return serveStatsJson(env);
       return json({ error: 'not found' }, 404);
     } catch (error) {

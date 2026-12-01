@@ -339,10 +339,37 @@ interface StatsPayload {
   dailyHeartbeats: { day: string; hits: number }[];
   /** 每日独立活跃客户端；查询失败为 null */
   dailyClients: { day: string; clients: number }[] | null;
+  /** 按端汇总下载：platform = Android/macOS/Windows/Linux/清单校验/其他 */
+  platforms: { platform: string; installs: number; humanInstalls: number }[];
+  /** 按端汇总更新心跳：来自 update-<os>-<arch>.json 清单名；空串/无法解析 = 未上报 */
+  heartbeatPlatforms: { platform: string; heartbeats: number }[];
   assets: { asset: string; country: string; channel: string; uaClass: string; hits: number }[];
   /** clientVer 为空串的行 = 未带 ?v= 的心跳，前端显示"未上报" */
   versions: { clientVer: string; heartbeats: number }[];
   generatedAt: string;
+}
+
+/** 资产名 → 端。覆盖 easyagent 与 easygateway 的命名（gateway-<os>-<arch>、easyagent-<os>-*、.apk/.dmg/.exe/.deb） */
+function platformOf(asset: string): string {
+  if (/\.apk$/.test(asset) || /android/.test(asset)) return 'Android';
+  if (/darwin|\.dmg$/.test(asset)) return 'macOS';
+  if (/windows|\.exe$|\.msi$/.test(asset)) return 'Windows';
+  if (/linux|\.deb$|\.rpm$/.test(asset)) return 'Linux';
+  if (META_ASSETS.has(asset)) return '清单/校验';
+  return '其他';
+}
+
+/** 心跳清单名（update-<os>-<arch>.json）→ 端 */
+function manifestPlatform(manifest: string): string {
+  const m = manifest.match(/update-(\w+?)-(\w+)\.json$/);
+  if (!m) return '其他';
+  switch (m[1]) {
+    case 'darwin': return 'macOS';
+    case 'windows': return 'Windows';
+    case 'linux': return 'Linux';
+    case 'android': return 'Android';
+    default: return '其他';
+  }
 }
 
 /** AE SQL API 单次查询；非 200 或空响应抛错，由调用方聚合降级 */
@@ -365,9 +392,10 @@ async function fetchStats(env: Env): Promise<StatsPayload> {
   // 独立客户端去重用等价写法：GROUP BY day, blob8 的返回行数 = 该日去重客户端数
   // （每组一行，数行数即数组数）。两个去重查询失败不拖垮看板，降级为 null。
   // blob10 = UA 分类（script/browser/cli/bot），2026-12-01 起写入；旧行为空串 = 未分类。
-  const [dailyDlAsset, dailyUpd, assets, versions, active, updClients, dlClients] = await Promise.all([
+  const [dailyDlAsset, dailyUpd, updManifests, assets, versions, active, updClients, dlClients] = await Promise.all([
     aeQuery(env, "SELECT toStartOfDay(timestamp) AS day, blob4 AS asset, blob10 AS uaClass, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY day, asset, uaClass ORDER BY day LIMIT 10000"),
     aeQuery(env, "SELECT toStartOfDay(timestamp) AS day, count() AS hits FROM easy_suite_dl WHERE blob1 = 'upd' GROUP BY day ORDER BY day"),
+    aeQuery(env, "SELECT blob4 AS manifest, count() AS heartbeats FROM easy_suite_dl WHERE blob1 = 'upd' GROUP BY manifest ORDER BY heartbeats DESC LIMIT 100"),
     aeQuery(env, "SELECT blob4 AS asset, blob6 AS country, blob5 AS channel, blob10 AS uaClass, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY blob4, blob6, blob5, uaClass ORDER BY hits DESC LIMIT 30"),
     aeQuery(env, "SELECT blob7 AS clientVer, count() AS heartbeats FROM easy_suite_dl WHERE blob1 = 'upd' AND blob7 != '' GROUP BY clientVer ORDER BY heartbeats DESC LIMIT 15"),
     aeQuery(env, "SELECT count() AS heartbeats7d FROM easy_suite_dl WHERE blob1 = 'upd' AND timestamp > NOW() - INTERVAL '7' DAY"),
@@ -384,6 +412,31 @@ async function fetchStats(env: Env): Promise<StatsPayload> {
   const humanInstalls = dailyHumanInstalls.reduce((sum, r) => sum + r.hits, 0);
   const heartbeats = dailyUpd.reduce((sum, r) => sum + Number(r.hits || 0), 0);
   const countries = new Set(assets.map((r) => r.country).filter(Boolean)).size;
+
+  // 按端汇总下载：跨天累加 dailyDlAsset 的 asset × uaClass 维度，无需额外查询
+  const platformAgg = new Map<string, { installs: number; humanInstalls: number }>();
+  for (const r of dailyDlAsset) {
+    const asset = String(r.asset || '');
+    const slot = platformAgg.get(platformOf(asset)) ?? { installs: 0, humanInstalls: 0 };
+    slot.installs += Number(r.hits || 0);
+    if (!META_ASSETS.has(asset) && (r.uaClass === 'script' || r.uaClass === 'browser')) {
+      slot.humanInstalls += Number(r.hits || 0);
+    }
+    platformAgg.set(platformOf(asset), slot);
+  }
+  const platforms = [...platformAgg.entries()]
+    .map(([platform, v]) => ({ platform, ...v }))
+    .sort((a, b) => b.installs - a.installs);
+
+  // 按端汇总心跳：update-<os>-<arch>.json 清单名归并为 OS 级粒度
+  const hbAgg = new Map<string, number>();
+  for (const r of updManifests) {
+    const platform = manifestPlatform(String(r.manifest || ''));
+    hbAgg.set(platform, (hbAgg.get(platform) ?? 0) + Number(r.heartbeats || 0));
+  }
+  const heartbeatPlatforms = [...hbAgg.entries()]
+    .map(([platform, heartbeats]) => ({ platform, heartbeats }))
+    .sort((a, b) => b.heartbeats - a.heartbeats);
 
   // 版本表补"未上报"行：心跳总数 - 已带 ?v= 之和（两次独立查询间 AE 近似可能有
   // 毫秒级漂移，负值钳 0），让表与总量对得上而不是像数据坏了
@@ -411,6 +464,8 @@ async function fetchStats(env: Env): Promise<StatsPayload> {
     dailyClients: updClients
       ? [...updClients.byDay.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([day, clients]) => ({ day, clients }))
       : null,
+    platforms,
+    heartbeatPlatforms,
     assets: assets.map((r) => ({ asset: r.asset || '', country: r.country || '', channel: r.channel || '', uaClass: String(r.uaClass || ''), hits: Number(r.hits || 0) })),
     versions: versionRows,
     generatedAt: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',

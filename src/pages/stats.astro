@@ -39,6 +39,8 @@ const canonical = absoluteUrl('/stats/');
     dailyHumanInstalls?: { day: string; hits: number }[];
     dailyHeartbeats: { day: string; hits: number }[];
     dailyClients: { day: string; clients: number }[] | null;
+    platforms?: { platform: string; installs: number; humanInstalls: number }[];
+    heartbeatPlatforms?: { platform: string; heartbeats: number }[];
     assets: { asset: string; country: string; channel: string; uaClass?: string; hits: number }[];
     versions: { clientVer: string; heartbeats: number }[];
     generatedAt?: string;
@@ -104,13 +106,32 @@ const canonical = absoluteUrl('/stats/');
       : dailyBar(s.dailyClients.map((c) => ({ day: c.day, hits: c.clients })), '#fbbf24');
     const sumOf = (rows: { hits: number }[]) => rows.reduce((acc, r) => acc + r.hits, 0);
     const humanRows = s.dailyHumanInstalls ?? [];
+
+    // 各端下载量：只展示真实端行，清单/校验命中不在表内（下方注释交代差值）
+    const platformRows = (s.platforms ?? []).filter((p) => p.platform !== '清单/校验');
+    const metaRow = (s.platforms ?? []).find((p) => p.platform === '清单/校验');
+    const platformPanel = platformRows.length > 0
+      ? '<div class="stats-panel"><h2>各端下载量</h2>'
+        + table(['端', '下载（全部）', '真实下载'], platformRows.map((p) => [p.platform, String(p.installs), String(p.humanInstalls ?? 0)]))
+        + (metaRow ? '<p class="stats-note">另有 ' + metaRow.installs + ' 次 release.json / checksums.txt 清单命中，不计入上表（见底部原始明细）。</p>' : '')
+        + '</div>'
+      : '';
+    const hbPlatformPanel = (s.heartbeatPlatforms ?? []).length > 0
+      ? '<div class="stats-panel"><h2>各端更新心跳</h2>'
+        + table(['端', '心跳'], (s.heartbeatPlatforms ?? []).map((p) => [p.platform, String(p.heartbeats)]))
+        + '<p class="stats-note">心跳 = 客户端检查更新；按 update-&lt;os&gt;-&lt;arch&gt;.json 清单名归并到端。</p>'
+        + '</div>'
+      : '';
+
     return '<div class="stats-cards">' + cardHtml + '</div>'
+      + platformPanel
       + '<div class="stats-panel"><h2>每日安装包下载（合计 ' + sumOf(s.dailyInstalls) + '）</h2>' + dailyBar(s.dailyInstalls, '#34d399') + '</div>'
       + '<div class="stats-panel"><h2>每日真实下载（合计 ' + sumOf(humanRows) + '）</h2>' + dailyBar(humanRows, '#a78bfa') + '</div>'
+      + hbPlatformPanel
       + '<div class="stats-panel"><h2>每日更新心跳（合计 ' + sumOf(s.dailyHeartbeats) + '）</h2>' + dailyBar(s.dailyHeartbeats, '#60a5fa') + '</div>'
       + '<div class="stats-panel"><h2>每日独立活跃客户端（IP 哈希去重）</h2>' + clientChart + '</div>'
-      + '<div class="stats-panel"><h2>下载资产明细</h2>' + table(['资产', '来源', '国家', '渠道', '次数'], s.assets.map((a) => [a.asset, uaLabel(a.uaClass), a.country, a.channel, String(a.hits)])) + '</div>'
-      + '<div class="stats-panel"><h2>客户端版本分布（心跳上报）</h2>' + table(['版本', '心跳'], s.versions.map((v) => [v.clientVer === '' ? '未上报（未带 ?v=）' : v.clientVer, String(v.heartbeats)])) + '</div>';
+      + '<div class="stats-panel"><h2>客户端版本分布（心跳上报）</h2>' + table(['版本', '心跳'], s.versions.map((v) => [v.clientVer === '' ? '未上报（未带 ?v=）' : v.clientVer, String(v.heartbeats)])) + '</div>'
+      + '<div class="stats-panel"><h2>原始命中明细（排查用）</h2>' + table(['资产', '来源', '国家', '渠道', '次数'], s.assets.map((a) => [a.asset, uaLabel(a.uaClass), a.country, a.channel, String(a.hits)])) + '</div>';
   }
 
   const root = document.getElementById('stats-root');
@@ -119,7 +140,8 @@ const canonical = absoluteUrl('/stats/');
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Stats>; })
       .then((s) => {
         root!.innerHTML = render(s)
-          + '<p class="stats-note">口径：安装包下载 = 全部二进制资产命中（含扫描器/爬虫，只适合看趋势）；真实下载 = UA 可识别为安装脚本（easyagent-install，2026-12-01 起上报）或浏览器的命中——此前数据无法区分，计为未分类。release.json / checksums.txt 等清单与校验命中不计入下载（见资产明细）。'
+          + '<p class="stats-note">口径：安装包下载 = 全部二进制资产命中（含扫描器/爬虫，只适合看趋势）；真实下载 = UA 可识别为安装脚本（easyagent-install，2026-12-01 起上报）或浏览器的命中——此前数据无法区分，计为未分类。'
+          + '各端 = 资产名归并（.apk→Android、darwin/.dmg→macOS、windows/.exe→Windows、linux/.deb→Linux）。release.json / checksums.txt 等清单与校验命中不计入下载。'
           + '独立活跃客户端 = 心跳按客户端 IP 当日哈希去重。「累计」指 Analytics Engine 保留窗口内（约 90 天），数据为采样近似值。'
           + '数据来源：' + label + (s.generatedAt ? ' · 快照时间 ' + esc(s.generatedAt) : '') + '</p>';
       });

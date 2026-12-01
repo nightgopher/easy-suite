@@ -20,6 +20,7 @@ QUERIES = {
     # 每日 × 资产 × UA 分类（拿天粒度，安装包/清单/真实下载口径在内存里拆）
     "dailyDlAsset": "SELECT toStartOfDay(timestamp) AS day, blob4 AS asset, blob10 AS uaClass, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY day, asset, uaClass ORDER BY day LIMIT 10000",
     "dailyHeartbeats": "SELECT toStartOfDay(timestamp) AS day, count() AS hits FROM easy_suite_dl WHERE blob1 = 'upd' GROUP BY day ORDER BY day",
+    "updManifests": "SELECT blob4 AS manifest, count() AS heartbeats FROM easy_suite_dl WHERE blob1 = 'upd' GROUP BY manifest ORDER BY heartbeats DESC LIMIT 100",
     "assets": "SELECT blob4 AS asset, blob6 AS country, blob5 AS channel, blob10 AS uaClass, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY blob4, blob6, blob5, uaClass ORDER BY hits DESC LIMIT 30",
     "versions": "SELECT blob7 AS clientVer, count() AS heartbeats FROM easy_suite_dl WHERE blob1 = 'upd' AND blob7 != '' GROUP BY clientVer ORDER BY heartbeats DESC LIMIT 15",
     "heartbeats7d": "SELECT count() AS heartbeats7d FROM easy_suite_dl WHERE blob1 = 'upd' AND timestamp > NOW() - INTERVAL '7' DAY",
@@ -32,6 +33,31 @@ DISTINCT_SQL = (
 )
 
 META_ASSETS = {"release.json", "checksums.txt"}
+
+
+def platform_of(asset: str) -> str:
+    """资产名 → 端（与 worker/src/index.ts 的 platformOf 对齐）"""
+    import re
+    if re.search(r"\.apk$|android", asset):
+        return "Android"
+    if re.search(r"darwin|\.dmg$", asset):
+        return "macOS"
+    if re.search(r"windows|\.exe$|\.msi$", asset):
+        return "Windows"
+    if re.search(r"linux|\.deb$|\.rpm$", asset):
+        return "Linux"
+    if asset in META_ASSETS:
+        return "清单/校验"
+    return "其他"
+
+
+def manifest_platform(manifest: str) -> str:
+    """心跳清单名 update-<os>-<arch>.json → 端（与 worker manifestPlatform 对齐）"""
+    import re
+    m = re.search(r"update-(\w+?)-(\w+)\.json$", manifest)
+    if not m:
+        return "其他"
+    return {"darwin": "macOS", "windows": "Windows", "linux": "Linux", "android": "Android"}.get(m.group(1), "其他")
 
 
 def query(sql: str):
@@ -102,6 +128,29 @@ def main():
     result["assets"] = [
         {"asset": r["asset"], "country": r["country"], "channel": r["channel"], "uaClass": str(r.get("uaClass", "")), "hits": int(r["hits"])}
         for r in query(QUERIES["assets"])
+    ]
+
+    # 按端汇总（与 worker fetchStats 口径一致）
+    upd_manifests = query(QUERIES["updManifests"])
+    plat = {}
+    for r in daily_dl_asset:
+        asset = str(r.get("asset", ""))
+        slot = plat.setdefault(platform_of(asset), {"installs": 0, "humanInstalls": 0})
+        hits = int(r["hits"])
+        slot["installs"] += hits
+        if asset not in META_ASSETS and r.get("uaClass") in ("script", "browser"):
+            slot["humanInstalls"] += hits
+    result["platforms"] = [
+        {"platform": name, **slot}
+        for name, slot in sorted(plat.items(), key=lambda kv: -kv[1]["installs"])
+    ]
+    hb = {}
+    for r in upd_manifests:
+        name = manifest_platform(str(r.get("manifest", "")))
+        hb[name] = hb.get(name, 0) + int(r["heartbeats"])
+    result["heartbeatPlatforms"] = [
+        {"platform": name, "heartbeats": count}
+        for name, count in sorted(hb.items(), key=lambda kv: -kv[1])
     ]
     versions = [
         {"clientVer": r["clientVer"], "heartbeats": int(r["heartbeats"])} for r in query(QUERIES["versions"])

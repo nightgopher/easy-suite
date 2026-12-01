@@ -51,7 +51,29 @@ const schema = {
       <div class="container">
         {posts.length === 0 && <p class="blog-empty">还没有文章，敬请期待。</p>}
         <div class="post-grid">
-          {posts.map((post: CollectionEntry<'blog'>) => (
+          {posts.length > 0 && (
+            <a class="post-card post-card-featured" href={withBase(`/blog/${posts[0].id}/`)}>
+              <div class="post-card-main">
+                <div class="post-card-meta">
+                  <span class="post-card-date">
+                    <span class="tag-chip tag-chip-new">最新</span>
+                    <time datetime={posts[0].data.pubDate.toISOString()}>{formatDate(posts[0].data.pubDate)}</time>
+                    <span class="post-card-sep">·</span>约 {readMinutes(posts[0])} 分钟
+                  </span>
+                  {posts[0].data.tags.length > 0 && (
+                    <span class="post-card-tags">
+                      {posts[0].data.tags.map((t) => <span class="tag-chip">{t}</span>)}
+                    </span>
+                  )}
+                </div>
+                <h2>{posts[0].data.title}</h2>
+                <p>{posts[0].data.description}</p>
+                <span class="post-card-more">阅读全文<i class="post-card-arrow">→</i></span>
+              </div>
+              <div class="post-card-art" aria-hidden="true"><i class="post-card-orb"></i></div>
+            </a>
+          )}
+          {posts.slice(1).map((post: CollectionEntry<'blog'>) => (
             <a class="post-card" href={withBase(`/blog/${post.id}/`)}>
               <div class="post-card-meta">
                 <span class="post-card-date">

@@ -131,7 +131,9 @@ const canonical = absoluteUrl('/stats/');
       + '<div class="stats-panel"><h2>每日更新心跳（合计 ' + sumOf(s.dailyHeartbeats) + '）</h2>' + dailyBar(s.dailyHeartbeats, '#60a5fa') + '</div>'
       + '<div class="stats-panel"><h2>每日独立活跃客户端（IP 哈希去重）</h2>' + clientChart + '</div>'
       + '<div class="stats-panel"><h2>客户端版本分布（心跳上报）</h2>' + table(['版本', '心跳'], s.versions.map((v) => [v.clientVer === '' ? '未上报（未带 ?v=）' : v.clientVer, String(v.heartbeats)])) + '</div>'
-      + '<div class="stats-panel"><h2>原始命中明细（排查用）</h2>' + table(['资产', '来源', '国家', '渠道', '次数'], s.assets.map((a) => [a.asset, uaLabel(a.uaClass), a.country, a.channel, String(a.hits)])) + '</div>';
+      + '<div class="stats-panel"><details class="stats-debug"><summary>原始命中明细（排查用，默认收起）</summary>'
+      + table(['资产', '来源', '国家', '渠道', '次数'], s.assets.map((a) => [a.asset, uaLabel(a.uaClass), a.country, a.channel, String(a.hits)]))
+      + '</details></div>';
   }
 
   const root = document.getElementById('stats-root');
@@ -178,5 +180,8 @@ const canonical = absoluteUrl('/stats/');
   .stats-panel th { text-align: left; color: var(--text-tertiary, #8fa79b); font-weight: 500; padding: .35rem .5rem; border-bottom: 1px solid var(--bg-hover, #213333); }
   .stats-panel td { padding: .35rem .5rem; border-bottom: 1px solid var(--bg-hover, #213333); }
   .stats-panel tr:last-child td { border-bottom: 0; }
+  .stats-debug { margin-top: .4rem; }
+  .stats-debug summary { cursor: pointer; font-size: .8rem; color: var(--text-tertiary, #8fa79b); user-select: none; }
+  .stats-debug[open] summary { margin-bottom: .6rem; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
 </style>

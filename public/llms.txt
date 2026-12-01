@@ -9,20 +9,20 @@
 
 ## Quick Install
 
-- EasyAgent CLI (macOS / Linux): `curl -fsSL https://raw.githubusercontent.com/nightgopher/easyagent/main/scripts/install.sh | bash`
-- EasyGateway (macOS / Linux): `curl -fsSL https://raw.githubusercontent.com/nightgopher/easygateway/main/scripts/install.sh | bash`
-- Downloads (DMG, .deb, Android APK): https://nightgopher.github.io/easy-suite/download/
+- EasyAgent CLI (macOS / Linux): `curl -fsSL https://dl.hwj123hwj.asia/dl/easyagent/install.sh | bash`
+- EasyGateway (macOS / Linux): `curl -fsSL https://dl.hwj123hwj.asia/dl/easygateway/install.sh | bash`
+- Downloads (DMG, .deb, Android APK): https://hwj123hwj.asia/download/
 
 ## Key Pages & Documentation
 
-- [Homepage](https://nightgopher.github.io/easy-suite/): Product overview, desktop screenshots, and synergy guide
-- [Download Center](https://nightgopher.github.io/easy-suite/download/): Installers for macOS, Linux, Android, and servers
-- [Docs Center](https://nightgopher.github.io/easy-suite/docs/): Full documentation for both EasyAgent and EasyGateway
-- [EasyAgent Configuration](https://nightgopher.github.io/easy-suite/docs/config/): Environment variables (`EA_*`), providers, EasyCode login, tool permissions
-- [EasyGateway Overview](https://nightgopher.github.io/easy-suite/docs/gateway_overview/): Unified gateway features, installation, and setup
-- [EasyGateway Server Manual](https://nightgopher.github.io/easy-suite/docs/gateway_server/): Routing, multi-key budgets, pricing, memory, and assistant
-- [Skills Market](https://nightgopher.github.io/easy-suite/skills/): Browse and install Agent skills (`~/.agents/skills`)
-- [Blog](https://nightgopher.github.io/easy-suite/blog/): Release notes and engineering articles
+- [Homepage](https://hwj123hwj.asia/): Product overview, desktop screenshots, and synergy guide
+- [Download Center](https://hwj123hwj.asia/download/): Installers for macOS, Linux, Android, and servers
+- [Docs Center](https://hwj123hwj.asia/docs/): Full documentation for both EasyAgent and EasyGateway
+- [EasyAgent Configuration](https://hwj123hwj.asia/docs/config/): Environment variables (`EA_*`), providers, EasyCode login, tool permissions
+- [EasyGateway Overview](https://hwj123hwj.asia/docs/gateway_overview/): Unified gateway features, installation, and setup
+- [EasyGateway Server Manual](https://hwj123hwj.asia/docs/gateway_server/): Routing, multi-key budgets, pricing, memory, and assistant
+- [Skills Market](https://hwj123hwj.asia/skills/): Browse and install Agent skills (`~/.agents/skills`)
+- [Blog](https://hwj123hwj.asia/blog/): Release notes and engineering articles
 
 ## Repositories
 

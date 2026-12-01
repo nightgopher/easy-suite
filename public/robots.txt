@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nightgopher.github.io/easy-suite/sitemap-index.xml
+Sitemap: https://hwj123hwj.asia/sitemap-index.xml

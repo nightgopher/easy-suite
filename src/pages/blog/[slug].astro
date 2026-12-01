@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { withBase, absoluteUrl, OG_IMAGE, CANONICAL_ORIGIN } from '../../lib/site';
+import { withBase, absoluteUrl, OG_IMAGE } from '../../lib/site';
 import { formatDate } from '../../lib/format';
 
 export async function getStaticPaths() {
@@ -38,7 +38,7 @@ const schema = {
   image: OG_IMAGE,
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
   author,
-  publisher: { '@type': 'Organization', name: 'Easy Suite', url: `${CANONICAL_ORIGIN}/easy-suite/` },
+  publisher: { '@type': 'Organization', name: 'Easy Suite', url: absoluteUrl('/') },
 };
 ---
 <Base

@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { CANONICAL_ORIGIN, withBase } from '../lib/site';
+import { absoluteUrl, withBase } from '../lib/site';
 
 const author = { '@type': 'Person', name: 'nightgopher', url: 'https://github.com/nightgopher' };
 
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', name: 'Easy Suite', url: `${CANONICAL_ORIGIN}/easy-suite/`, inLanguage: 'zh-CN' },
+    { '@type': 'WebSite', name: 'Easy Suite', url: absoluteUrl('/'), inLanguage: 'zh-CN' },
     {
       '@type': 'SoftwareSourceCode',
       name: 'EasyAgent',
@@ -235,7 +235,7 @@ const schema = {
         </div>
         <div class="codebox">
           <div class="codebox-head"><span>macOS / Linux 一键安装 CLI</span><button class="copy-btn" type="button" data-copy>复制</button></div>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/nightgopher/easyagent/main/scripts/install.sh | bash
+<pre><code>curl -fsSL https://dl.hwj123hwj.asia/dl/easyagent/install.sh | bash
 easyagent easycode login   # 或配置 EA_BASE_URL 后直接运行 easyagent</code></pre>
         </div>
       </article>
@@ -325,7 +325,7 @@ easyagent easycode login   # 或配置 EA_BASE_URL 后直接运行 easyagent</co
         </div>
         <div class="codebox">
           <div class="codebox-head"><span>Linux / macOS</span><button class="copy-btn" type="button" data-copy>复制</button></div>
-<pre><code>curl -fsSL https://raw.githubusercontent.com/nightgopher/easygateway/main/scripts/install.sh | bash</code></pre>
+<pre><code>curl -fsSL https://dl.hwj123hwj.asia/dl/easygateway/install.sh | bash</code></pre>
         </div>
       </article>
     </div>

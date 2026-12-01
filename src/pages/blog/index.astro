@@ -9,6 +9,12 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
+/* 粗略阅读时长：去空白后按 ~420 字/分钟估算 */
+function readMinutes(post: CollectionEntry<'blog'>) {
+  const chars = (post.body ?? '').replace(/\s+/g, '').length;
+  return Math.max(1, Math.round(chars / 420));
+}
+
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
@@ -48,14 +54,19 @@ const schema = {
           {posts.map((post: CollectionEntry<'blog'>) => (
             <a class="post-card" href={withBase(`/blog/${post.id}/`)}>
               <div class="post-card-meta">
-                <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                <span class="post-card-date">
+                  <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                  <span class="post-card-sep">·</span>约 {readMinutes(post)} 分钟
+                </span>
                 {post.data.tags.length > 0 && (
-                  <span class="post-card-tags">{post.data.tags.map((t) => `#${t}`).join('  ')}</span>
+                  <span class="post-card-tags">
+                    {post.data.tags.map((t) => <span class="tag-chip">{t}</span>)}
+                  </span>
                 )}
               </div>
               <h2>{post.data.title}</h2>
               <p>{post.data.description}</p>
-              <span class="post-card-more">阅读全文 →</span>
+              <span class="post-card-more">阅读全文<i class="post-card-arrow">→</i></span>
             </a>
           ))}
         </div>

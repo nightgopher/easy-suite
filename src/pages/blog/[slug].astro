@@ -57,7 +57,7 @@ const schema = {
             {post.data.updatedDate && (
               <span>更新于 {formatDate(post.data.updatedDate)}</span>
             )}
-            {post.data.tags.map((tag) => <span class="post-tag">#{tag}</span>)}
+            {post.data.tags.map((tag) => <span class="post-tag">{tag}</span>)}
           </div>
           <h1>{post.data.title}</h1>
           <p class="post-desc">{post.data.description}</p>

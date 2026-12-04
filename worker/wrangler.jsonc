@@ -18,6 +18,13 @@
       "dataset": "easy_suite_dl"
     }
   ],
+  // 反馈表单存储（/feedback）。namespace FEEDBACK，id 2026-12-04 创建。
+  "kv_namespaces": [
+    {
+      "binding": "FEEDBACK_KV",
+      "id": "5a9639544cc14680a16b814430941a64"
+    }
+  ],
   "routes": [
     { "pattern": "dl.hwj123hwj.asia", "custom_domain": true }
   ]

@@ -70,7 +70,7 @@ const schema = {
           name: '怎么反馈 Bug 或提建议？',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: '通过官网反馈页（/feedback/）直达 GitHub Issue：结构化模板引导补齐版本号、复现步骤与脱敏日志，EasyAgent / EasyGateway / 官网三个入口各自分流，处理结果公开可查。',
+            text: '到官网反馈页（/feedback/）填表单即可，无需注册任何账号，提交直达作者。有 GitHub 账号的开发者也可以走结构化 Issue 模板（Bug / 功能建议分流），处理进度公开可查。',
           },
         },
         {
@@ -376,6 +376,40 @@ easyagent easycode login   # 或配置 EA_BASE_URL 后直接运行 easyagent</co
 </section>
 
 <!-- ===== 常见问题 ===== -->
+<!-- ===== 真实在用 ===== -->
+<section class="cases" id="cases">
+  <div class="container">
+    <div class="synergy-head">
+      <p class="eyebrow"><span class="dot"></span>不止写代码 · Evidence before status</p>
+      <h2>真实在用</h2>
+    </div>
+    <div class="cases-grid">
+      <article class="case-card case-wide">
+        <h3>这个官网，由 EasyAgent 自己维护</h3>
+        <p>文档与版本记录构建期自动同步、分发看板定时快照、分享卡构建期生成、线上故障当天定位修复——你看到的每个页面背后，都是一条公开仓库里可查证的自动化链路。</p>
+        <div class="case-links">
+          <a href={withBase('/blog/bootstrapped-by-easyagent/')}>案例全文 →</a>
+          <a href={withBase('/stats/')}>公开看板 ↗</a>
+        </div>
+      </article>
+      <article class="case-card">
+        <h3>技能广场，全部真实在役</h3>
+        <p>X 日报、公众号运营、语音转写、模型比价……每个技能都来自日常使用中的真实需求打磨，详情页已补上使用场景，真实产出案例陆续补充。</p>
+        <div class="case-links">
+          <a href={withBase('/skills/')}>逛技能广场 →</a>
+        </div>
+      </article>
+      <article class="case-card">
+        <h3>更多案例在路上</h3>
+        <p>借助专家把内容运营、计费审计、音视频处理这些非编程的日常工作真正接过来——沉淀出可复现的案例就发出来。你有"实打实有用"的故事？</p>
+        <div class="case-links">
+          <a href={withBase('/feedback/')}>投喂案例 →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="faq" id="faq">
   <div class="container">
     <div class="synergy-head">
@@ -401,7 +435,7 @@ easyagent easycode login   # 或配置 EA_BASE_URL 后直接运行 easyagent</co
       </article>
       <article class="faq-card">
         <h3>怎么反馈 Bug 或提建议？</h3>
-        <p>到 <a href={withBase('/feedback/')}><strong>反馈页</strong></a> 选择产品入口直达 GitHub Issue：结构化模板引导补齐版本号、复现步骤与脱敏日志，处理结果公开可查。</p>
+        <p>到 <a href={withBase('/feedback/')}><strong>反馈页</strong></a> 填表单即可，无需注册任何账号，提交直达作者；开发者也可走 GitHub Issue 结构化模板，进度公开可查。</p>
       </article>
       <article class="faq-card">
         <h3>有用户交流群吗？</h3>

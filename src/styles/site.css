@@ -824,6 +824,46 @@ code {
   color: var(--text-secondary);
 }
 
+/* ---------- 真实在用（案例） ---------- */
+
+.cases { padding: 72px 0 20px; }
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.case-card {
+  padding: 24px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(19, 33, 34, 0.52);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.case-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border);
+  background: var(--bg-hover);
+}
+.case-card h3 {
+  font-size: 16.5px;
+  margin: 0 0 10px;
+  color: var(--text-primary);
+}
+.case-card p {
+  margin: 0 0 14px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+.case-wide { grid-column: span 2; }
+.case-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.case-links a { font-size: 13px; color: var(--text-primary); }
+.case-links a:hover { color: #34d399; }
+@media (max-width: 853px) {
+  .cases-grid { grid-template-columns: 1fr; }
+  .case-wide { grid-column: auto; }
+}
+
 /* ---------- 进场动画 ---------- */
 
 /* 无滚动显隐动画：内容始终可见，动效只保留 hover 过渡与光标闪烁 */

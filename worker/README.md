@@ -12,6 +12,8 @@ EasyAgent / EasyGateway 的统一分发入口：302 分流 + 更新清单代理 
 | `GET /dl/<repo>/latest/<asset>?ch=<渠道>` | 最新版资产 302；latest 解析缓存 1 小时 |
 | `GET /dl/<repo>/<tag>/<asset>` | 指定版本资产 302；资产名支持 `{v}` 占位符（替换为去掉 v 前缀的版本号） |
 | `GET /upd/<repo>/<manifest>.json?v=<客户端版本>` | 更新清单代理（回源 GitHub latest，边缘缓存 10 分钟）+ 心跳统计 |
+| `POST /feedback` | 官网反馈表单收单：蜜罐 + IP 当日哈希限频（5 条/天）→ 存 KV + 推飞书 webhook；跨域只放行主站/www |
+| `GET /feedback` | 302 到官网反馈页（`/feedback/`） |
 | `GET /healthz` | 健康检查 |
 | `GET /stats` | **分发看板**：下载/心跳总量、每日趋势、资产明细、客户端版本分布（服务端渲染，零外部依赖） |
 | `GET /stats.json` | 看板数据 JSON 版（程序化消费） |
@@ -70,6 +72,24 @@ npm install
 npm run dev          # http://localhost:8787，本地 dev 无真实 cf.country，分流全走 GitHub
 npm run typecheck
 npm run deploy       # 需先 npx wrangler login（或 CLOUDFLARE_API_TOKEN）
+```
+
+## 反馈表单（/feedback）运维
+
+官网 `/feedback/` 表单（无需账号）POST 到本 Worker 收单：蜜罐字段挡机器人、
+IP 当日哈希限频 5 条/天，KV（binding `FEEDBACK_KV`）存原始反馈，
+飞书群机器人（secret `FEISHU_WEBHOOK_URL`）实时推送。任一环节失败不假装成功：
+存储不可用时返回 503，前端引导改走 GitHub Issue / 交流群。
+
+```bash
+# 首次启用（一次性）：创建 KV 并把返回的 id 填进 wrangler.jsonc
+npx wrangler kv namespace create FEEDBACK
+# 配置飞书群自定义机器人 webhook（群设置 → 群机器人 → 自定义机器人，安全选项选"自定义关键词"填"反馈"）
+npx wrangler secret put FEISHU_WEBHOOK_URL
+
+# 查看反馈（飞书 webhook 未配置或想看完整记录时）
+npx wrangler kv key list --binding FEEDBACK_KV --prefix "fb:" --remote
+npx wrangler kv key get "fb:<key>" --binding FEEDBACK_KV --remote
 ```
 
 ### 首次上线步骤（一次性）

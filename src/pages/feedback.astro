@@ -3,14 +3,17 @@ import Base from '../layouts/Base.astro';
 import { OG_IMAGE, absoluteUrl } from '../lib/site';
 
 /**
- * 反馈页：三个仓库的 Issue 直达入口（结构化模板分流）+ 交流群。
+ * 反馈页：站内表单为主通道（无需任何账号，提交到 dl Worker /feedback），
+ * GitHub Issue 为开发者通道（结构化模板），另有交流群入口。
  * 群建好后填 GROUP.url（飞书入群链接或 QQ 群链接），页面自动从「筹备中」切换为可点击入口。
  */
 const GROUP = {
   platform: '飞书',
   name: 'Agent 学习交流群',
-  url: '',
+  url: 'https://applink.feishu.cn/client/chat/chatter/add_by_link?link_token=687l7f98-cc14-4fc4-869a-7c3ad175c8df',
 };
+
+const FEEDBACK_ENDPOINT = 'https://dl.hwj123hwj.asia/feedback';
 
 const CHANNELS = [
   {
@@ -18,7 +21,6 @@ const CHANNELS = [
     name: 'EasyAgent',
     cls: 'btn-agent',
     desc: '桌面、Android、Web、TUI、飞书端的使用问题与功能建议。',
-    topics: ['安装与启动失败', '会话 / 工具审批异常', '多端远程操作', '功能建议'],
     repo: 'nightgopher/easyagent',
   },
   {
@@ -26,7 +28,6 @@ const CHANNELS = [
     name: 'EasyGateway',
     cls: 'btn-gateway',
     desc: '网关接入、协议兼容、渠道调度与桌面管理端的问题与建议。',
-    topics: ['三协议接入异常', '渠道与预算调度', '部署 / 自更新', '功能建议'],
     repo: 'nightgopher/easygateway',
   },
   {
@@ -34,7 +35,6 @@ const CHANNELS = [
     name: '官网与技能市场',
     cls: '',
     desc: '本站页面报错、下载链接失效、技能页或文档展示问题。',
-    topics: ['页面报错 / 样式', '下载与分发链接', '技能页信息有误', '内容建议'],
     repo: 'nightgopher/easy-suite',
   },
 ];
@@ -46,7 +46,7 @@ const canonical = absoluteUrl('/feedback/');
 ---
 <Base
   title="反馈与交流 · Easy Suite — EasyAgent × EasyGateway"
-  description="向 EasyAgent 与 EasyGateway 反馈问题或提交建议：GitHub Issue 结构化模板直达（Bug / 功能建议分流），另有 Agent 学习交流群入口。"
+  description="向 EasyAgent 与 EasyGateway 反馈问题或提交建议：站内表单无需任何账号，提交直达作者；开发者可走 GitHub Issue 结构化模板；另有 Agent 学习交流群。"
   schema={{
     '@context': 'https://schema.org', '@type': 'WebPage',
     name: 'Easy Suite 反馈与交流', inLanguage: 'zh-CN', url: canonical, image: OG_IMAGE,
@@ -54,43 +54,78 @@ const canonical = absoluteUrl('/feedback/');
 >
 <main class="fb-page">
   <section class="container">
-    <p class="fb-eyebrow"><span class="dot"></span>开源 · MIT · 每条 Issue 公开可见、有回复</p>
+    <p class="fb-eyebrow"><span class="dot"></span>开源 · MIT · 每条反馈都有人看</p>
     <h1>反馈与交流</h1>
     <p class="fb-sub">
-      问题和建议都通过 GitHub Issue 收集：模板会引导你补齐版本号、复现步骤与脱敏日志，处理结果公开可查。
-      不确定发到哪个仓库？按下面的产品分流即可。
+      填下面的表单就行，<strong>不需要注册任何账号</strong>，提交直达作者。
+      开发者朋友也可以走 GitHub Issue（结构化模板），处理进度公开可查。
     </p>
   </section>
 
+  <!-- ===== 表单（主通道） ===== -->
   <section class="container fb-section">
-    <div class="fb-grid">
-      {CHANNELS.map((c) => (
-        <article class="fb-card">
-          <h2>{c.name}</h2>
-          <p class="fb-desc">{c.desc}</p>
-          <ul class="fb-topics">
-            {c.topics.map((t) => <li>{t}</li>)}
-          </ul>
-          <div class="fb-actions">
-            <a class={`btn ${c.cls}`} href={issueNew(c.repo, 'bug_report.yml')} target="_blank" rel="noopener" data-umami-event={`feedback-${c.id}-bug`}>报 Bug</a>
-            <a class="btn btn-ghost" href={issueNew(c.repo, 'feature_request.yml')} target="_blank" rel="noopener" data-umami-event={`feedback-${c.id}-feature`}>提建议</a>
+    <div class="fb-formpanel">
+      <form id="fbForm" data-endpoint={FEEDBACK_ENDPOINT} novalidate>
+        <div class="fb-row">
+          <div class="fb-field">
+            <span class="fb-label">类型</span>
+            <div class="fb-seg" role="radiogroup" aria-label="反馈类型">
+              <label><input type="radio" name="kind" value="bug" checked><span>🐛 问题</span></label>
+              <label><input type="radio" name="kind" value="idea"><span>💡 建议</span></label>
+              <label><input type="radio" name="kind" value="other"><span>💬 其他</span></label>
+            </div>
           </div>
-          <a class="fb-minor" href={issueList(c.repo)} target="_blank" rel="noopener">浏览已有 Issue →</a>
-        </article>
-      ))}
+          <div class="fb-field">
+            <span class="fb-label">产品</span>
+            <div class="fb-seg" role="radiogroup" aria-label="相关产品">
+              <label><input type="radio" name="product" value="easyagent" checked><span>EasyAgent</span></label>
+              <label><input type="radio" name="product" value="easygateway"><span>EasyGateway</span></label>
+              <label><input type="radio" name="product" value="site"><span>官网 / 技能广场</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="fb-field">
+          <label class="fb-label" for="fbMessage">发生了什么 / 想要什么</label>
+          <textarea id="fbMessage" name="message" rows="6" required minlength="5" maxlength="3000"
+            placeholder="问题：做了什么操作、出现了什么、用的哪个版本？能附上脱敏日志或复现步骤，修复会快很多。&#10;建议：什么场景下需要、期望的行为是什么？"></textarea>
+          <span class="fb-hint">5–3000 字 · 涉及日志请先脱敏（移除 API Key、token、内网地址）</span>
+        </div>
+        <div class="fb-field">
+          <label class="fb-label" for="fbContact">联系方式 <em>选填</em></label>
+          <input id="fbContact" name="contact" type="text" maxlength="120" autocomplete="off"
+            placeholder="微信 / QQ / 邮箱，随意填一个能找到你的；仅用于回复，不会公开">
+        </div>
+        <!-- 蜜罐：视觉隐藏，机器人会填 -->
+        <input type="text" name="website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" class="fb-hp">
+        <div class="fb-actions">
+          <button type="submit" class="btn btn-agent" id="fbSubmit">提交反馈</button>
+          <span class="fb-hint">无需账号 · 每人每天最多 5 条 · 提交后作者会尽快查看</span>
+        </div>
+        <p class="fb-error" id="fbError" hidden></p>
+      </form>
+      <div class="fb-done" id="fbDone" hidden>
+        <h2>已收到，谢谢！🎉</h2>
+        <p>反馈已直达作者，通常会尽快查看；留了联系方式的话会直接回复你。</p>
+        <p>想即时讨论？<a href="#group">进交流群</a>，或再来一条 <a href="javascript:location.reload()">继续提交</a>。</p>
+      </div>
     </div>
   </section>
 
   <section class="container fb-section">
     <div class="fb-two">
       <article class="fb-panel">
-        <h2>提 Issue 的小建议</h2>
-        <ul class="fb-tips">
-          <li><strong>先搜索</strong>已有 Issue，避免重复提交；</li>
-          <li><strong>带上版本号</strong>与运行平台，模板里已留好字段；</li>
-          <li><strong>复现步骤</strong>尽量从干净状态开始写，无法稳定复现时写明频率；</li>
-          <li><strong>日志先脱敏</strong>：移除 API Key、token、配对码、内网地址与本机个人路径。</li>
-        </ul>
+        <h2>开发者通道：GitHub Issue</h2>
+        <p class="fb-desc">有 GitHub 账号的话，Issue 模板能引导补齐版本号、复现步骤与脱敏日志，处理进度公开可查。</p>
+        <div class="fb-gh">
+          {CHANNELS.map((c) => (
+            <div class="fb-ghrow">
+              <strong>{c.name}</strong>
+              <a href={issueNew(c.repo, 'bug_report.yml')} target="_blank" rel="noopener" data-umami-event={`feedback-${c.id}-bug`}>报 Bug</a>
+              <a href={issueNew(c.repo, 'feature_request.yml')} target="_blank" rel="noopener" data-umami-event={`feedback-${c.id}-feature`}>提建议</a>
+              <a class="fb-minor" href={issueList(c.repo)} target="_blank" rel="noopener">已有 Issue →</a>
+            </div>
+          ))}
+        </div>
       </article>
       <article class="fb-panel" id="group">
         <h2>交流群</h2>
@@ -103,7 +138,7 @@ const canonical = absoluteUrl('/feedback/');
           </>
         ) : (
           <>
-            <p class="fb-desc">{GROUP.platform}学习交流群正在筹备中，入口会在本页第一时间更新；在此之前，Issue 是最快的响应渠道。</p>
+            <p class="fb-desc">{GROUP.platform}学习交流群正在筹备中，入口会在本页第一时间更新；在此之前，上面的表单是最快的响应渠道。</p>
             <span class="chip chip-dim">筹备中</span>
           </>
         )}
@@ -113,49 +148,139 @@ const canonical = absoluteUrl('/feedback/');
 </main>
 </Base>
 
+<script>
+  /* 反馈表单：无账号提交到 dl Worker /feedback；成功切完成面板，失败给出备用通道 */
+  const form = document.getElementById('fbForm') as HTMLFormElement | null;
+  const done = document.getElementById('fbDone');
+  const errorBox = document.getElementById('fbError');
+  const submitBtn = document.getElementById('fbSubmit') as HTMLButtonElement | null;
+
+  function track(name: string) {
+    try { (window as unknown as { umami?: { track: (n: string) => void } }).umami?.track(name); } catch { /* 统计失败不影响表单 */ }
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!done || !errorBox || !submitBtn) return;
+    const data = new FormData(form);
+    const payload = {
+      kind: String(data.get('kind') || ''),
+      product: String(data.get('product') || ''),
+      message: String(data.get('message') || ''),
+      contact: String(data.get('contact') || ''),
+      website: String(data.get('website') || ''),
+    };
+    const message = String(data.get('message') || '').trim();
+    errorBox.hidden = true;
+    if (message.length < 5 || message.length > 3000) {
+      errorBox.textContent = '请填写 5–3000 字的问题或建议描述。';
+      errorBox.hidden = false;
+      track('feedback-form-invalid');
+      return;
+    }
+    submitBtn.disabled = true;
+    submitBtn.textContent = '提交中…';
+    track('feedback-form-submit');
+    try {
+      const response = await fetch(form.dataset.endpoint || '', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const body = (await response.json().catch(() => ({}))) as { error?: string };
+      if (response.ok && (body as { ok?: boolean }).ok) {
+        form.hidden = true;
+        done.hidden = false;
+        track('feedback-form-success');
+        return;
+      }
+      errorBox.textContent = response.status === 429
+        ? '今天提交的条数到上限了（每天 5 条），明天再来，或直接去 GitHub Issue / 交流群。'
+        : '提交失败，可能是网络问题；重试一次，或改走 GitHub Issue / 交流群，内容不会丢。';
+      errorBox.hidden = false;
+      track('feedback-form-error');
+    } catch {
+      errorBox.textContent = '网络异常，提交没成功；重试一次，或改走 GitHub Issue / 交流群。';
+      errorBox.hidden = false;
+      track('feedback-form-error');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '提交反馈';
+    }
+  });
+</script>
+
 <style>
   .fb-page { padding: 6.5rem 0 5rem; }
   .fb-eyebrow { font-size: .8rem; color: var(--muted, #7a8699); display: flex; align-items: center; gap: .5rem; }
   .fb-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; display: inline-block; }
   .fb-page h1 { font-size: 2.2rem; margin: .6rem 0 1rem; }
   .fb-sub { color: var(--text-secondary, #9fb0b3); max-width: 46rem; line-height: 1.75; margin: 0; font-size: .95rem; }
-  .fb-section { margin-top: 2.6rem; }
+  .fb-sub strong { color: var(--text-primary, #e6efef); }
+  .fb-section { margin-top: 2.2rem; }
 
-  .fb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .fb-card {
-    padding: 24px;
-    border-radius: 14px;
-    border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
-    background: rgba(19, 33, 34, .52);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .fb-card h2 { font-size: 1.05rem; margin: 0; }
-  .fb-desc { margin: 0; font-size: .85rem; line-height: 1.7; color: var(--text-secondary, #9fb0b3); }
-  .fb-topics { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-  .fb-topics li {
-    font-size: .72rem; color: var(--text-secondary, #9fb0b3);
-    border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
-    border-radius: 999px; padding: 3px 10px;
-  }
-  .fb-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
-  .fb-actions .btn { font-size: .82rem; padding: 8px 16px; }
-  .fb-minor { font-size: .78rem; color: var(--muted, #7a8699); }
-
-  .fb-two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
-  .fb-panel {
-    padding: 24px;
+  .fb-formpanel, .fb-panel {
+    padding: 26px;
     border-radius: 14px;
     border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
     background: rgba(19, 33, 34, .52);
   }
-  .fb-panel h2 { font-size: 1.05rem; margin: 0 0 12px; }
-  .fb-tips { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; font-size: .85rem; line-height: 1.7; color: var(--text-secondary, #9fb0b3); }
-  .fb-panel .fb-desc { margin-bottom: 14px; }
+  .fb-formpanel h2, .fb-panel h2 { font-size: 1.05rem; margin: 0 0 12px; }
+
+  .fb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .fb-field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .fb-label { font-size: .82rem; color: var(--text-primary, #e6efef); }
+  .fb-label em { font-style: normal; color: var(--muted, #7a8699); font-size: .72rem; }
+  .fb-hint { font-size: .72rem; color: var(--muted, #7a8699); line-height: 1.6; }
+
+  .fb-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+  .fb-seg label { cursor: pointer; }
+  .fb-seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .fb-seg span {
+    display: inline-block; font-size: .8rem; padding: 6px 14px; border-radius: 999px;
+    border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
+    color: var(--text-secondary, #9fb0b3); transition: all .15s ease;
+  }
+  .fb-seg input:checked + span { background: var(--bg-tertiary, #1a2c2d); border-color: #34d399; color: var(--text-primary, #e6efef); }
+  .fb-seg input:focus-visible + span { outline: 2px solid #34d399; outline-offset: 2px; }
+
+  .fb-formpanel textarea, .fb-formpanel input[type="text"] {
+    width: 100%; box-sizing: border-box;
+    background: var(--bg-secondary, #132122); color: var(--text-primary, #e6efef);
+    border: 1px solid var(--border-subtle, rgba(255,255,255,.08)); border-radius: 10px;
+    padding: 12px 14px; font-size: .88rem; line-height: 1.7; font-family: inherit;
+    resize: vertical;
+  }
+  .fb-formpanel textarea:focus, .fb-formpanel input[type="text"]:focus { outline: none; border-color: #34d399; }
+  .fb-formpanel textarea::placeholder, .fb-formpanel input::placeholder { color: var(--muted, #7a8699); }
+
+  .fb-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+  .fb-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .fb-actions .btn { font-size: .85rem; padding: 9px 22px; cursor: pointer; border: none; }
+  .fb-actions .btn:disabled { opacity: .6; cursor: wait; }
+  .fb-error { color: #f87171; font-size: .82rem; margin: 12px 0 0; }
+
+  .fb-done h2 { margin: 0 0 10px; }
+  .fb-done p { margin: 6px 0; font-size: .88rem; line-height: 1.7; color: var(--text-secondary, #9fb0b3); }
+  .fb-done a { color: #34d399; }
+
+  .fb-two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; }
+  .fb-desc { margin: 0 0 14px; font-size: .85rem; line-height: 1.7; color: var(--text-secondary, #9fb0b3); }
+  .fb-gh { display: grid; gap: 10px; }
+  .fb-ghrow {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    padding: 10px 0; border-top: 1px solid var(--border-subtle, rgba(255,255,255,.08));
+    font-size: .82rem;
+  }
+  .fb-ghrow:first-child { border-top: none; }
+  .fb-ghrow strong { font-size: .85rem; min-width: 9em; }
+  .fb-ghrow a { color: var(--text-primary, #e6efef); font-size: .8rem; }
+  .fb-minor { color: var(--muted, #7a8699); }
 
   @media (max-width: 900px) {
-    .fb-grid, .fb-two { grid-template-columns: 1fr; }
+    .fb-two, .fb-row { grid-template-columns: 1fr; }
     .fb-page h1 { font-size: 1.8rem; }
+    .fb-ghrow strong { min-width: 6em; }
   }
 </style>

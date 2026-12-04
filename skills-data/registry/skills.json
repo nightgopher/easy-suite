@@ -10,7 +10,11 @@
    "Audio",
    "Utility"
   ],
-  "scenarios": [],
+  "scenarios": [
+   "音视频文件批量转写为文字",
+   "会议 / 访谈录音转写",
+   "自动抽取视频音轨后识别"
+  ],
   "aliases": [
    "转录",
    "语音识别",
@@ -32,7 +36,10 @@
   "tags": [
    "Utility"
   ],
-  "scenarios": [],
+  "scenarios": [
+   "夜间自动扫描会话数据生成工作日报",
+   "项目感知与知识库 wiki 维护"
+  ],
   "aliases": [],
   "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill butler",
   "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/butler",
@@ -172,7 +179,10 @@
    "Social",
    "Douyin"
   ],
-  "scenarios": [],
+  "scenarios": [
+   "首次扫码登录后按账号管理发布",
+   "短视频批量上传到指定抖音账号"
+  ],
   "aliases": [
    "抖音上传",
    "上传视频",
@@ -261,7 +271,11 @@
    "Research",
    "Analysis"
   ],
-  "scenarios": [],
+  "scenarios": [
+   "147+ 供应商的模型定价对比",
+   "选型时查上下文上限与模态支持",
+   "追踪降价与新模型发布"
+  ],
   "aliases": [
    "LLM价格",
    "模型定价",
@@ -314,7 +328,11 @@
    "Content",
    "Writing"
   ],
-  "scenarios": [],
+  "scenarios": [
+   "热点 → 选题 → 写作 → 配图 → 封面 → 排版全链路",
+   "公众号文章起草与推送草稿箱",
+   "发布前人工终审，不自动群发"
+  ],
   "aliases": [
    "公众号运营",
    "写公众号文章",
@@ -409,7 +427,10 @@
    "Analysis",
    "Research"
   ],
-  "scenarios": [],
+  "scenarios": [
+   "真实行情数据生成决策看板",
+   "技术面 + 消息面的个股分析"
+  ],
   "aliases": [],
   "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill stock-analysis",
   "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/stock-analysis",
@@ -451,7 +472,11 @@
    "Audio",
    "Utility"
   ],
-  "scenarios": [],
+  "scenarios": [
+   "文章转配音音频",
+   "视频旁白批量合成",
+   "多后端按需切换（策略模式）"
+  ],
   "aliases": [
    "配音",
    "语音合成",
@@ -545,7 +570,11 @@
    "WeChat",
    "Knowledge"
   ],
-  "scenarios": [],
+  "scenarios": [
+   "搜书与书架管理",
+   "导出划线笔记做知识整理",
+   "书评素材收集"
+  ],
   "aliases": [],
   "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill weread-skills",
   "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/weread-skills",

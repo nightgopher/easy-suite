@@ -9,6 +9,7 @@
  *   /dl/<repo>/latest/<asset>                 最新版资产 302（latest 解析有 1h 缓存）
  *   /dl/<repo>/<tag>/<asset>                  指定版本资产 302
  *   /upd/<repo>/<manifest>.json               更新清单代理 + 心跳（客户端可带 ?v=&os=&arch=）
+ *   /feedback                                 POST 官网反馈表单收单（KV 存储 + 飞书推送）；GET 302 反馈页
  *   /healthz                                  健康检查
  *   /                                         302 到官网
  *
@@ -28,6 +29,10 @@ export interface Env {
   AE_QUERY_TOKEN?: string;
   /** AE 所在账号 id（secret 或 var），/stats 查询用 */
   AE_ACCOUNT_ID?: string;
+  /** 反馈存储（KV）；绑定缺失时跳过存储与限频，仅尝试 webhook */
+  FEEDBACK_KV?: KVNamespace;
+  /** 飞书群自定义机器人 webhook（secret）；缺失时只存不推 */
+  FEISHU_WEBHOOK_URL?: string;
 }
 
 interface Target {
@@ -95,6 +100,14 @@ export default {
     try {
       if (path === '' || path === '/') return redirect(env.SITE_ORIGIN || 'https://hwj123hwj.asia');
       if (path === '/healthz') return text('ok');
+
+      // 官网反馈表单：POST 收单（存 KV + 推飞书），GET 302 回反馈页。
+      // 跨域来源只放行主站/ www（表单从官网提交到 dl 域名）。
+      if (path === '/feedback') {
+        if (request.method === 'POST') return submitFeedback(request, env, ctx);
+        if (request.method === 'OPTIONS') return feedbackPreflight(request, env);
+        return redirect(`${(env.SITE_ORIGIN || 'https://hwj123hwj.asia').replace(/\/+$/, '')}/feedback/`);
+      }
 
       let m: RegExpMatchArray | null;
 
@@ -207,9 +220,157 @@ async function serveInstall(request: Request, env: Env, repo: string, url: URL):
   });
 }
 
+/* ── /feedback：官网反馈表单收单（2026-12-04 起）──────────────────────────
+ * 无账号提交：蜜罐字段挡机器人 + IP 当日哈希限频挡刷，KV 存原始反馈，
+ * 飞书群 webhook 实时推送。存储/推送任何一步失败都不给用户假成功：
+ * KV 不可写时返回 503，前端提示改走 GitHub Issue 或交流群。 */
+
+const FEEDBACK_KINDS = new Set(['bug', 'idea', 'other']);
+const FEEDBACK_PRODUCTS = new Set(['easyagent', 'easygateway', 'site']);
+const FEEDBACK_MSG_MIN = 5;
+const FEEDBACK_MSG_MAX = 3000;
+const FEEDBACK_CONTACT_MAX = 120;
+const FEEDBACK_RATE_LIMIT = 5; // 每 IP 每日条数
+const FEEDBACK_BODY_MAX = 16 * 1024; // 请求体上限
+
+interface FeedbackEntry {
+  kind: string;
+  product: string;
+  message: string;
+  contact: string;
+  ipHash: string;
+  ua: string;
+  country: string;
+  at: string;
+}
+
+/** 表单跨域：只放行主站与 www（严格相等匹配，不带路径） */
+function feedbackAllowedOrigin(request: Request, env: Env): string | null {
+  const origin = request.headers.get('origin') ?? '';
+  const base = (env.SITE_ORIGIN || 'https://hwj123hwj.asia').replace(/\/+$/, '');
+  const allowed = [base, base.replace(/^https:\/\//, 'https://www.')];
+  return allowed.includes(origin) ? origin : null;
+}
+
+function feedbackPreflight(request: Request, env: Env): Response {
+  const origin = feedbackAllowedOrigin(request, env);
+  if (!origin) return json({ error: 'forbidden' }, 403);
+  return new Response(null, {
+    status: 204,
+    headers: {
+      'access-control-allow-origin': origin,
+      'access-control-allow-methods': 'POST, OPTIONS',
+      'access-control-allow-headers': 'content-type',
+      'access-control-max-age': '86400',
+    },
+  });
+}
+
+function feedbackJson(body: unknown, status: number, origin: string | null): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      ...(origin ? { 'access-control-allow-origin': origin } : {}),
+      'cache-control': 'no-store',
+    },
+  });
+}
+
+async function submitFeedback(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  const origin = feedbackAllowedOrigin(request, env);
+  if (!origin) return json({ error: 'forbidden' }, 403);
+
+  const contentLength = Number(request.headers.get('content-length') ?? 0);
+  if (contentLength > FEEDBACK_BODY_MAX) return feedbackJson({ error: 'too large' }, 413, origin);
+
+  let payload: Record<string, unknown>;
+  try {
+    payload = JSON.parse(await request.text()) as Record<string, unknown>;
+  } catch {
+    return feedbackJson({ error: 'invalid json' }, 400, origin);
+  }
+
+  // 蜜罐：正常用户看不到 website 字段，机器人乱填——假成功直接吞掉
+  if (String(payload.website ?? '') !== '') return feedbackJson({ ok: true }, 200, origin);
+
+  const kind = String(payload.kind ?? '');
+  const product = String(payload.product ?? '');
+  const message = String(payload.message ?? '').trim();
+  const contact = String(payload.contact ?? '').trim().slice(0, FEEDBACK_CONTACT_MAX);
+  if (!FEEDBACK_KINDS.has(kind) || !FEEDBACK_PRODUCTS.has(product)) {
+    return feedbackJson({ error: 'invalid kind or product' }, 400, origin);
+  }
+  if (message.length < FEEDBACK_MSG_MIN || message.length > FEEDBACK_MSG_MAX) {
+    return feedbackJson({ error: 'message length out of range', min: FEEDBACK_MSG_MIN, max: FEEDBACK_MSG_MAX }, 400, origin);
+  }
+
+  const ip = request.headers.get('cf-connecting-ip') ?? '';
+  const ipHash = ip ? (await sha256Hex(ip + new Date().toISOString().slice(0, 10))).slice(0, 12) : '';
+  const entry: FeedbackEntry = {
+    kind,
+    product,
+    message: message.slice(0, FEEDBACK_MSG_MAX),
+    contact,
+    ipHash,
+    ua: (request.headers.get('user-agent') ?? '').slice(0, 128),
+    country: requestCountry(request),
+    at: new Date().toISOString(),
+  };
+
+  if (!env.FEEDBACK_KV) return feedbackJson({ error: 'storage unavailable' }, 503, origin);
+
+  // 限频：key 含当日日期，TTL 兜底过期；读写竞态最多放多几条，不追求精确
+  const rlKey = `rl:${ipHash}:${entry.at.slice(0, 10)}`;
+  try {
+    const current = Number((await env.FEEDBACK_KV.get(rlKey)) ?? '0');
+    if (current >= FEEDBACK_RATE_LIMIT) {
+      return feedbackJson({ error: 'rate limited' }, 429, origin);
+    }
+    await env.FEEDBACK_KV.put(rlKey, String(current + 1), { expirationTtl: 90000 });
+  } catch {
+    // 限频失败不拦截正常反馈，继续走存储
+  }
+
+  const fbKey = `fb:${entry.at.replace(/[:.]/g, '-')}:${crypto.randomUUID().slice(0, 8)}`;
+  try {
+    await env.FEEDBACK_KV.put(fbKey, JSON.stringify(entry));
+  } catch {
+    return feedbackJson({ error: 'storage failed' }, 503, origin);
+  }
+
+  // 推送失败不影响收单回执；飞书 webhook 未配置时只存不推
+  if (env.FEISHU_WEBHOOK_URL) ctx.waitUntil(notifyFeishu(env.FEISHU_WEBHOOK_URL, entry));
+
+  return feedbackJson({ ok: true }, 200, origin);
+}
+
+const KIND_LABELS: Record<string, string> = { bug: '问题', idea: '建议', other: '其他' };
+const PRODUCT_LABELS: Record<string, string> = { easyagent: 'EasyAgent', easygateway: 'EasyGateway', site: '官网/技能广场' };
+
+/** 飞书自定义机器人文本消息；失败静默（反馈已落 KV，不丢） */
+async function notifyFeishu(webhookUrl: string, entry: FeedbackEntry): Promise<void> {
+  try {
+    const at = entry.at.replace('T', ' ').slice(0, 16) + ' UTC';
+    const text = [
+      '📩 官网新反馈',
+      `类型：${KIND_LABELS[entry.kind] ?? entry.kind} · 产品：${PRODUCT_LABELS[entry.product] ?? entry.product}`,
+      `内容：${entry.message.slice(0, 800)}${entry.message.length > 800 ? '…（完整内容见 KV）' : ''}`,
+      entry.contact ? `联系方式：${entry.contact}` : '联系方式：（未留）',
+      `时间：${at} · 来源：${entry.country || '未知'} · IP哈希：${entry.ipHash || '无'}`,
+    ].join('\n');
+    await fetch(webhookUrl, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ msg_type: 'text', content: { text } }),
+    });
+  } catch {
+    // webhook 挂了不重试：KV 里有完整记录
+  }
+}
+
 /** latest tag 解析，边缘缓存 1 小时 */
-async function latestTag(ctx: ExecutionContext, repo: string): Promise<string | null> {
-  const target = TARGETS[repo];
+async function latestTag(ctx: ExecutionContext, repo: string): Promise<string | null> {  const target = TARGETS[repo];
   const cache = caches.default;
   const cacheKey = new Request(`https://easy-suite-dl.cache/latest-tag/${repo}`);
   const hit = await cache.match(cacheKey);

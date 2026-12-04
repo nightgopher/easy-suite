@@ -1,0 +1,27 @@
+name: 官网 Bug
+description: 页面报错、样式异常、链接失效等网站本身的问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        反馈官网（hwj123hwj.asia）本身的问题。EasyAgent / EasyGateway 的使用问题请到对应仓库提交。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题现象
+      description: 什么问题（报错 / 样式异常 / 链接失效 / 内容有误）？
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: 页面地址
+      description: 出问题的页面 URL。
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: 补充信息
+      description: 浏览器 / 设备、截图说明等；没有可留空。

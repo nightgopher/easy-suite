@@ -1,0 +1,161 @@
+---
+import Base from '../layouts/Base.astro';
+import { OG_IMAGE, absoluteUrl } from '../lib/site';
+
+/**
+ * 反馈页：三个仓库的 Issue 直达入口（结构化模板分流）+ 交流群。
+ * 群建好后填 GROUP.url（飞书入群链接或 QQ 群链接），页面自动从「筹备中」切换为可点击入口。
+ */
+const GROUP = {
+  platform: '飞书',
+  name: 'Agent 学习交流群',
+  url: '',
+};
+
+const CHANNELS = [
+  {
+    id: 'easyagent',
+    name: 'EasyAgent',
+    cls: 'btn-agent',
+    desc: '桌面、Android、Web、TUI、飞书端的使用问题与功能建议。',
+    topics: ['安装与启动失败', '会话 / 工具审批异常', '多端远程操作', '功能建议'],
+    repo: 'nightgopher/easyagent',
+  },
+  {
+    id: 'easygateway',
+    name: 'EasyGateway',
+    cls: 'btn-gateway',
+    desc: '网关接入、协议兼容、渠道调度与桌面管理端的问题与建议。',
+    topics: ['三协议接入异常', '渠道与预算调度', '部署 / 自更新', '功能建议'],
+    repo: 'nightgopher/easygateway',
+  },
+  {
+    id: 'easy-suite',
+    name: '官网与技能市场',
+    cls: '',
+    desc: '本站页面报错、下载链接失效、技能页或文档展示问题。',
+    topics: ['页面报错 / 样式', '下载与分发链接', '技能页信息有误', '内容建议'],
+    repo: 'nightgopher/easy-suite',
+  },
+];
+
+const issueNew = (repo: string, template: string) =>
+  `https://github.com/${repo}/issues/new?template=${template}`;
+const issueList = (repo: string) => `https://github.com/${repo}/issues`;
+const canonical = absoluteUrl('/feedback/');
+---
+<Base
+  title="反馈与交流 · Easy Suite — EasyAgent × EasyGateway"
+  description="向 EasyAgent 与 EasyGateway 反馈问题或提交建议：GitHub Issue 结构化模板直达（Bug / 功能建议分流），另有 Agent 学习交流群入口。"
+  schema={{
+    '@context': 'https://schema.org', '@type': 'WebPage',
+    name: 'Easy Suite 反馈与交流', inLanguage: 'zh-CN', url: canonical, image: OG_IMAGE,
+  }}
+>
+<main class="fb-page">
+  <section class="container">
+    <p class="fb-eyebrow"><span class="dot"></span>开源 · MIT · 每条 Issue 公开可见、有回复</p>
+    <h1>反馈与交流</h1>
+    <p class="fb-sub">
+      问题和建议都通过 GitHub Issue 收集：模板会引导你补齐版本号、复现步骤与脱敏日志，处理结果公开可查。
+      不确定发到哪个仓库？按下面的产品分流即可。
+    </p>
+  </section>
+
+  <section class="container fb-section">
+    <div class="fb-grid">
+      {CHANNELS.map((c) => (
+        <article class="fb-card">
+          <h2>{c.name}</h2>
+          <p class="fb-desc">{c.desc}</p>
+          <ul class="fb-topics">
+            {c.topics.map((t) => <li>{t}</li>)}
+          </ul>
+          <div class="fb-actions">
+            <a class={`btn ${c.cls}`} href={issueNew(c.repo, 'bug_report.yml')} target="_blank" rel="noopener" data-umami-event={`feedback-${c.id}-bug`}>报 Bug</a>
+            <a class="btn btn-ghost" href={issueNew(c.repo, 'feature_request.yml')} target="_blank" rel="noopener" data-umami-event={`feedback-${c.id}-feature`}>提建议</a>
+          </div>
+          <a class="fb-minor" href={issueList(c.repo)} target="_blank" rel="noopener">浏览已有 Issue →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="container fb-section">
+    <div class="fb-two">
+      <article class="fb-panel">
+        <h2>提 Issue 的小建议</h2>
+        <ul class="fb-tips">
+          <li><strong>先搜索</strong>已有 Issue，避免重复提交；</li>
+          <li><strong>带上版本号</strong>与运行平台，模板里已留好字段；</li>
+          <li><strong>复现步骤</strong>尽量从干净状态开始写，无法稳定复现时写明频率；</li>
+          <li><strong>日志先脱敏</strong>：移除 API Key、token、配对码、内网地址与本机个人路径。</li>
+        </ul>
+      </article>
+      <article class="fb-panel" id="group">
+        <h2>交流群</h2>
+        {GROUP.url ? (
+          <>
+            <p class="fb-desc">{GROUP.platform}群，与作者和其他用户直接交流 Agent 使用、配置与二开经验。</p>
+            <div class="fb-actions">
+              <a class="btn btn-agent" href={GROUP.url} target="_blank" rel="noopener" data-umami-event="feedback-join-group">加入{GROUP.platform}群</a>
+            </div>
+          </>
+        ) : (
+          <>
+            <p class="fb-desc">{GROUP.platform}学习交流群正在筹备中，入口会在本页第一时间更新；在此之前，Issue 是最快的响应渠道。</p>
+            <span class="chip chip-dim">筹备中</span>
+          </>
+        )}
+      </article>
+    </div>
+  </section>
+</main>
+</Base>
+
+<style>
+  .fb-page { padding: 6.5rem 0 5rem; }
+  .fb-eyebrow { font-size: .8rem; color: var(--muted, #7a8699); display: flex; align-items: center; gap: .5rem; }
+  .fb-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; display: inline-block; }
+  .fb-page h1 { font-size: 2.2rem; margin: .6rem 0 1rem; }
+  .fb-sub { color: var(--text-secondary, #9fb0b3); max-width: 46rem; line-height: 1.75; margin: 0; font-size: .95rem; }
+  .fb-section { margin-top: 2.6rem; }
+
+  .fb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .fb-card {
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
+    background: rgba(19, 33, 34, .52);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .fb-card h2 { font-size: 1.05rem; margin: 0; }
+  .fb-desc { margin: 0; font-size: .85rem; line-height: 1.7; color: var(--text-secondary, #9fb0b3); }
+  .fb-topics { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .fb-topics li {
+    font-size: .72rem; color: var(--text-secondary, #9fb0b3);
+    border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
+    border-radius: 999px; padding: 3px 10px;
+  }
+  .fb-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+  .fb-actions .btn { font-size: .82rem; padding: 8px 16px; }
+  .fb-minor { font-size: .78rem; color: var(--muted, #7a8699); }
+
+  .fb-two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+  .fb-panel {
+    padding: 24px;
+    border-radius: 14px;
+    border: 1px solid var(--border-subtle, rgba(255,255,255,.08));
+    background: rgba(19, 33, 34, .52);
+  }
+  .fb-panel h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .fb-tips { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; font-size: .85rem; line-height: 1.7; color: var(--text-secondary, #9fb0b3); }
+  .fb-panel .fb-desc { margin-bottom: 14px; }
+
+  @media (max-width: 900px) {
+    .fb-grid, .fb-two { grid-template-columns: 1fr; }
+    .fb-page h1 { font-size: 1.8rem; }
+  }
+</style>

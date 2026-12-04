@@ -73,6 +73,7 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
       <a href={withBase('/stats/')} class={pagePath.startsWith('/stats') ? 'active' : undefined}>看板</a>
       <a href={withBase('/docs/')} class={pagePath.startsWith('/docs') ? 'active' : undefined}>文档</a>
       <a href={withBase('/blog/')} class={pagePath.startsWith('/blog') ? 'active' : undefined}>博客</a>
+      <a href={withBase('/feedback/')} class={pagePath.startsWith('/feedback') ? 'active' : undefined}>反馈</a>
     </nav>
     <div class="nav-actions">
       <a class="btn btn-ghost" href="https://github.com/nightgopher/easyagent" target="_blank" rel="noopener">
@@ -115,6 +116,7 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
     </div>
     <div class="footer-col">
       <h4>更多</h4>
+      <a href={withBase('/feedback/')}>反馈与交流</a>
       <a href={withBase('/blog/')}>博客</a>
       <a href={withBase('/rss.xml')}>RSS 订阅</a>
       <a href="https://nightgopher.github.io" target="_blank" rel="noopener">个人主页</a>

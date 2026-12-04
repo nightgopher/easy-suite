@@ -65,6 +65,22 @@ const schema = {
             text: '不会。EasyAgent 与 EasyGateway 均采用本地优先架构、MIT 开源。桌面端连接凭据保存在系统钥匙串，网关归档支持脱敏与保留期清理，凭据与密钥永不落库。',
           },
         },
+        {
+          '@type': 'Question',
+          name: '怎么反馈 Bug 或提建议？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '通过官网反馈页（/feedback/）直达 GitHub Issue：结构化模板引导补齐版本号、复现步骤与脱敏日志，EasyAgent / EasyGateway / 官网三个入口各自分流，处理结果公开可查。',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: '有用户交流群吗？',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: '有。Agent 学习交流群的入口集中在官网反馈页（/feedback/），进群可直接与作者和其他用户交流使用、配置与二开经验。',
+          },
+        },
       ],
     },
   ],
@@ -382,6 +398,14 @@ easyagent easycode login   # 或配置 EA_BASE_URL 后直接运行 easyagent</co
       <article class="faq-card">
         <h3>密钥和对话记录存在哪里？</h3>
         <p>全部本地优先、MIT 开源。桌面端连接凭据存在系统钥匙串，网关对话归档支持自动脱敏与保留期清理，凭据与 API Key 永不落库。</p>
+      </article>
+      <article class="faq-card">
+        <h3>怎么反馈 Bug 或提建议？</h3>
+        <p>到 <a href={withBase('/feedback/')}><strong>反馈页</strong></a> 选择产品入口直达 GitHub Issue：结构化模板引导补齐版本号、复现步骤与脱敏日志，处理结果公开可查。</p>
+      </article>
+      <article class="faq-card">
+        <h3>有用户交流群吗？</h3>
+        <p>有，Agent 学习交流群入口集中在 <a href={withBase('/feedback/')}><strong>反馈页</strong></a>，进群可与作者和其他用户直接交流使用、配置与二开经验。</p>
       </article>
     </div>
   </div>

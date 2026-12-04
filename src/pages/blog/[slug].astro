@@ -2,7 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { withBase, absoluteUrl, OG_IMAGE } from '../../lib/site';
+import { withBase, absoluteUrl } from '../../lib/site';
 import { formatDate } from '../../lib/format';
 
 export async function getStaticPaths() {
@@ -24,6 +24,7 @@ const { post, newer, older } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const canonical = absoluteUrl(`/blog/${post.id}/`);
+const ogImage = absoluteUrl(`/og/${post.id}.png`);
 const author = { '@type': 'Person', name: 'nightgopher', url: 'https://github.com/nightgopher' };
 
 const schema = {
@@ -35,7 +36,7 @@ const schema = {
   dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
   keywords: post.data.tags.join(', '),
   inLanguage: 'zh-CN',
-  image: OG_IMAGE,
+  image: ogImage,
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
   author,
   publisher: { '@type': 'Organization', name: 'Easy Suite', url: absoluteUrl('/') },
@@ -47,6 +48,7 @@ const schema = {
   ogType="article"
   publishedTime={post.data.pubDate}
   schema={schema}
+  ogImage={ogImage}
 >
   <main>
     <article class="post">

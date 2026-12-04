@@ -1,5 +1,6 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import { marked } from 'marked';
 import { absoluteUrl } from '../lib/site';
 
 export async function GET(context) {
@@ -15,6 +16,9 @@ export async function GET(context) {
       description: post.data.description,
       pubDate: post.data.pubDate,
       link: absoluteUrl(`/blog/${post.id}/`),
+      /* 全文输出：Reader/weekly 类聚合直接可读；代码块以普通 pre 输出 */
+      content: marked.parse(post.body ?? ''),
+      categories: post.data.tags,
     })),
     customData: '<language>zh-CN</language>',
   });

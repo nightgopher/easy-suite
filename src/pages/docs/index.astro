@@ -1,18 +1,23 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import DocsSearch from '../../components/DocsSearch.astro';
 import { withBase, absoluteUrl, OG_IMAGE } from '../../lib/site';
-import { DOC_DESC, DOC_GROUPS } from '../../lib/docs';
+import { DOC_DESC, DOC_GROUPS, estimateReadMinutes } from '../../lib/docs';
 
 const entries = await getCollection('docs');
 const byId = new Map(entries.map((e) => [e.id.replace(/\.md$/, ''), e]));
 
-const titleOf = async (slug: string, fallback: string) => {
+const metaOf = async (slug: string, fallback: string) => {
   const entry = byId.get(slug);
-  if (!entry) return { text: fallback, desc: '' };
+  if (!entry) return { text: fallback, desc: '', minutes: 1 };
   const { headings } = await render(entry);
   const h1 = headings.find((h) => h.depth === 1);
-  return { text: h1?.text ?? fallback, desc: DOC_DESC[slug] ?? '' };
+  return {
+    text: h1?.text ?? fallback,
+    desc: DOC_DESC[slug] ?? '',
+    minutes: estimateReadMinutes(entry.body),
+  };
 };
 
 const cards = await Promise.all(
@@ -20,11 +25,14 @@ const cards = await Promise.all(
     ...g,
     items: (
       await Promise.all(
-        g.slugs.map(async (slug) => ({ slug, ...(await titleOf(slug, slug)) })),
+        g.slugs.map(async (slug) => ({ slug, ...(await metaOf(slug, slug)) })),
       )
     ).filter((item) => byId.has(item.slug)),
   })),
 );
+
+const primaryGroups = cards.filter((g) => !g.secondary && g.items.length > 0);
+const secondaryGroups = cards.filter((g) => g.secondary && g.items.length > 0);
 
 const canonical = absoluteUrl('/docs/');
 ---
@@ -41,39 +49,67 @@ const canonical = absoluteUrl('/docs/');
       覆盖 <a href="https://github.com/nightgopher/easyagent" target="_blank" rel="noopener">EasyAgent</a> 与
       <a href="https://github.com/nightgopher/easygateway" target="_blank" rel="noopener">EasyGateway</a> 的使用、配置、部署与架构文档，每次站点构建自动拉取最新版。
     </p>
+    <div class="docs-toolbar">
+      <DocsSearch />
+      <div class="docs-filter" role="tablist" aria-label="按产品筛选文档">
+        <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button type="button" class="filter-pill" data-filter="agent" role="tab" aria-selected="false">
+          <span class="group-dot group-dot-agent" aria-hidden="true"></span>EasyAgent
+        </button>
+        <button type="button" class="filter-pill" data-filter="gateway" role="tab" aria-selected="false">
+          <span class="group-dot group-dot-gateway" aria-hidden="true"></span>EasyGateway
+        </button>
+      </div>
+    </div>
   </section>
 
   <section class="container docs-quickstart">
     <h2>两分钟上手：怎么选、怎么连</h2>
     <div class="qs-grid">
-      <a class="qs-card qs-agent" href={withBase('/docs/config/')}>
+      <div class="qs-card qs-agent">
         <span class="qs-tag">只用 EasyAgent</span>
-        <h3>桌面 / 终端 / 飞书直接开用</h3>
-        <p>到 <span class="qs-em">下载页</span> 装桌面端或 CLI，填入 OpenAI / Anthropic / 智谱等模型密钥即可开用，或接入 EasyGateway。</p>
-      </a>
-      <a class="qs-card qs-gateway" href={withBase('/docs/gateway_overview/')}>
+        <h3><a href={withBase('/docs/config/')}>桌面 / 终端 / 飞书直接开用</a></h3>
+        <p>到 <a class="qs-inline-link" href={withBase('/download/')}>下载页</a> 装桌面端或 CLI，填入 OpenAI / Anthropic / 智谱等模型密钥即可开用，或接入 EasyGateway。</p>
+        <div class="qs-links">
+          <a href={withBase('/download/')}>前往下载 →</a>
+          <a href={withBase('/docs/config/')}>配置说明 →</a>
+        </div>
+      </div>
+      <div class="qs-card qs-gateway">
         <span class="qs-tag">只用 EasyGateway</span>
-        <h3>统一入口调度多模型与额度</h3>
+        <h3><a href={withBase('/docs/gateway_overview/')}>统一入口调度多模型与额度</a></h3>
         <p>本地或服务器运行 <code>:4001</code>，把 Claude Code、Codex CLI、Pi 等接入同一端点，自动 fallback 与用量统计。</p>
-      </a>
-      <a class="qs-card qs-synergy" href={withBase('/docs/gateway_server/')}>
+        <div class="qs-links">
+          <a href={withBase('/docs/gateway_overview/')}>网关总览 →</a>
+          <a href={withBase('/docs/gateway_server/')}>服务端手册 →</a>
+        </div>
+      </div>
+      <div class="qs-card qs-synergy">
         <span class="qs-tag">双剑合璧（推荐）</span>
-        <h3>EasyAgent × EasyGateway</h3>
+        <h3><a href={withBase('/docs/gateway_server/')}>EasyAgent × EasyGateway</a></h3>
         <p>Gateway 集中管渠道、多密钥与跨端记忆，EasyAgent 设 <code>EA_BASE_URL=http://localhost:4001</code> 即可共享全套能力。</p>
-      </a>
+        <div class="qs-links">
+          <a href={withBase('/docs/desktop/')}>桌面端配置 →</a>
+          <a href={withBase('/docs/gateway_memory/')}>跨端记忆 →</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  {cards.map((group) => (
-    <section class="container docs-group">
+  {primaryGroups.map((group) => (
+    <section class="container docs-group" data-group-badge={group.badge ?? 'agent'}>
       <h2>
         {group.badge && <span class={`group-dot group-dot-${group.badge}`} aria-hidden="true"></span>}
         {group.title}
+        <span class="group-count">{group.items.length}</span>
       </h2>
       <div class="docs-grid">
         {group.items.map((item) => (
           <a class="docs-card" href={withBase(`/docs/${item.slug}/`)}>
-            <h3>{item.text}</h3>
+            <div class="docs-card-head">
+              <h3>{item.text}</h3>
+              <span class="docs-card-time">{item.minutes} 分钟</span>
+            </div>
             {item.desc && <p>{item.desc}</p>}
           </a>
         ))}
@@ -81,10 +117,55 @@ const canonical = absoluteUrl('/docs/');
     </section>
   ))}
 
+  {secondaryGroups.map((group) => (
+    <section class="container docs-group docs-secondary" data-group-badge={group.badge ?? 'agent'}>
+      <details>
+        <summary class="docs-secondary-summary">
+          <span class="docs-secondary-title">
+            {group.badge && <span class={`group-dot group-dot-${group.badge}`} aria-hidden="true"></span>}
+            {group.title}
+            <span class="group-count">{group.items.length}</span>
+          </span>
+          <span class="docs-secondary-hint">面向贡献者与测试验收，点击展开</span>
+        </summary>
+        <div class="docs-grid docs-secondary-grid">
+          {group.items.map((item) => (
+            <a class="docs-card" href={withBase(`/docs/${item.slug}/`)}>
+              <div class="docs-card-head">
+                <h3>{item.text}</h3>
+                <span class="docs-card-time">{item.minutes} 分钟</span>
+              </div>
+              {item.desc && <p>{item.desc}</p>}
+            </a>
+          ))}
+        </div>
+      </details>
+    </section>
+  ))}
+
   <section class="container docs-changelog-link">
     <a href={withBase('/changelog/')}>查看 EasyAgent 版本更新记录（CHANGELOG）→</a>
   </section>
 </main>
+
+<script>
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.docs-filter .filter-pill'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('.docs-group[data-group-badge]'));
+  pills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const target = pill.dataset.filter ?? 'all';
+      pills.forEach((p) => {
+        const on = p === pill;
+        p.classList.toggle('active', on);
+        p.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      groups.forEach((g) => {
+        const badge = g.dataset.groupBadge ?? 'agent';
+        g.hidden = target !== 'all' && badge !== target;
+      });
+    });
+  });
+</script>
 </Base>
 
 <style>
@@ -95,12 +176,49 @@ const canonical = absoluteUrl('/docs/');
   .docs-sub { max-width: 48rem; color: var(--muted, #8b95a7); line-height: 1.7; }
   .docs-sub a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
-  .docs-quickstart { margin-top: 2.4rem; }
+  .docs-toolbar {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .9rem;
+  }
+  .docs-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .25rem;
+    border-radius: 10px;
+    border: 1px solid rgba(122, 134, 153, .22);
+    background: rgba(122, 134, 153, .06);
+  }
+  .filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .38rem .75rem;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--muted, #8b95a7);
+    font-size: .82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .filter-pill:hover { color: var(--text-primary, #e6f2ed); }
+  .filter-pill.active {
+    background: rgba(52, 211, 153, .16);
+    color: var(--text-primary, #e6f2ed);
+  }
+
+  .docs-quickstart { margin-top: 2.2rem; }
   .docs-quickstart h2 { font-size: 1.15rem; margin-bottom: 1rem; }
   .qs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
   .qs-card {
     border: 1px solid rgba(122, 134, 153, .24); border-radius: 12px;
-    padding: 1.15rem 1.25rem; text-decoration: none; color: inherit;
+    padding: 1.15rem 1.25rem; color: inherit;
     background: rgba(122, 134, 153, .06); transition: border-color .15s, transform .15s;
     display: flex; flex-direction: column; gap: .45rem;
   }
@@ -109,26 +227,71 @@ const canonical = absoluteUrl('/docs/');
   .qs-gateway .qs-tag { color: #38bdf8; }
   .qs-synergy .qs-tag { color: #a7f3d0; }
   .qs-card h3 { font-size: 1rem; margin: 0; }
+  .qs-card h3 a { color: inherit; text-decoration: none; }
+  .qs-card h3 a:hover { color: #34d399; }
   .qs-card p { margin: 0; font-size: .82rem; color: var(--muted, #8b95a7); line-height: 1.65; }
   .qs-card code { font-size: .78em; }
-  .qs-em { color: var(--text-primary, #e6f2ed); }
+  .qs-inline-link { color: var(--text-primary, #e6f2ed); text-decoration: underline; text-underline-offset: 3px; }
+  .qs-inline-link:hover { color: #34d399; }
+  .qs-links {
+    margin-top: auto;
+    padding-top: .45rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .9rem;
+    font-size: .8rem;
+  }
+  .qs-links a { color: var(--text-secondary, #b8c4d4); text-decoration: none; }
+  .qs-links a:hover { color: #34d399; }
 
-  .docs-group { margin-top: 2.8rem; }
+  .docs-group { margin-top: 2.6rem; }
+  .docs-group[hidden] { display: none; }
   .docs-group h2 { font-size: 1.15rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .55rem; }
-  .group-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .group-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
   .group-dot-agent { background: #34d399; }
   .group-dot-gateway { background: #38bdf8; }
+  .group-count {
+    font-size: .72rem;
+    font-weight: 500;
+    padding: .08rem .45rem;
+    border-radius: 999px;
+    background: rgba(122, 134, 153, .16);
+    color: var(--muted, #8b95a7);
+  }
 
-  .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
   .docs-card {
     border: 1px solid rgba(122, 134, 153, .22); border-radius: 12px;
     padding: 1.05rem 1.15rem; text-decoration: none; color: inherit;
-    background: rgba(122, 134, 153, .05); transition: border-color .15s;
-    display: block;
+    background: rgba(122, 134, 153, .05); transition: border-color .15s, background .15s;
+    display: flex; flex-direction: column; gap: .35rem;
   }
-  .docs-card:hover { border-color: #34d399; }
-  .docs-card h3 { font-size: .95rem; margin: 0 0 .3rem; }
+  .docs-card:hover { border-color: #34d399; background: rgba(52, 211, 153, .05); }
+  .docs-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: .6rem; }
+  .docs-card h3 { font-size: .95rem; margin: 0; }
+  .docs-card-time { font-size: .72rem; color: var(--muted, #7a8699); white-space: nowrap; flex-shrink: 0; }
   .docs-card p { margin: 0; font-size: .8rem; color: var(--muted, #8b95a7); line-height: 1.6; }
+
+  .docs-secondary details {
+    border: 1px solid rgba(122, 134, 153, .22);
+    border-radius: 12px;
+    background: rgba(122, 134, 153, .03);
+    padding: .95rem 1.15rem;
+  }
+  .docs-secondary-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .6rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .docs-secondary-summary::-webkit-details-marker { display: none; }
+  .docs-secondary-title { display: inline-flex; align-items: center; gap: .55rem; font-size: 1rem; font-weight: 600; }
+  .docs-secondary-hint { font-size: .78rem; color: var(--muted, #8b95a7); }
+  .docs-secondary-grid { margin-top: 1rem; }
+
   .docs-changelog-link { margin-top: 3rem; font-size: .9rem; }
   .docs-changelog-link a { color: inherit; }
 </style>

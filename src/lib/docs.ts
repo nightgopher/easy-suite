@@ -2,35 +2,37 @@ export interface DocGroup {
   id: string;
   title: string;
   badge?: 'agent' | 'gateway';
+  secondary?: boolean;
   slugs: string[];
 }
 
 export const DOC_NAV_TITLE: Record<string, string> = {
-  // EasyGateway
-  gateway_overview: '网关总览',
-  gateway_server: '服务端手册',
-  gateway_desktop: '桌面管理端',
-  gateway_architecture: '架构总览',
-  gateway_memory: '记忆系统设计',
   // EasyAgent
   readme: '文档总览',
   config: '配置说明',
   desktop: '桌面客户端',
   skill_market: '技能市场',
-  mcp: 'MCP 工具',
   feishu: '飞书接入',
+  mcp: 'MCP 工具',
+  relay_access_design: '扫码远程访问',
   lark_watch: 'Lark Watch',
   mini_deploy: '迷你主机部署',
   security_model: '安全模型',
   architecture: '架构总览',
   api: 'HTTP API 参考',
   internals: '内部机制',
+  substrate: 'Substrate 沙箱',
   contributing: '参与贡献',
   releasing: '版本与发布',
   worktrees: 'Worktree 协作',
-  relay_access_design: '扫码远程访问',
   ios_client_design: 'iOS 端设计',
   qa_android: 'Android QA',
+  // EasyGateway
+  gateway_overview: '网关总览',
+  gateway_server: '服务端手册',
+  gateway_desktop: '桌面管理端',
+  gateway_architecture: '架构总览',
+  gateway_memory: '记忆系统设计',
 };
 
 export const DOC_DESC: Record<string, string> = {
@@ -64,6 +66,18 @@ export const DOC_DESC: Record<string, string> = {
 
 export const DOC_GROUPS: DocGroup[] = [
   {
+    id: 'agent-start',
+    title: 'EasyAgent · 快速开始',
+    badge: 'agent',
+    slugs: ['readme', 'config', 'desktop', 'skill_market'],
+  },
+  {
+    id: 'agent-integrate',
+    title: 'EasyAgent · 接入与部署',
+    badge: 'agent',
+    slugs: ['feishu', 'mcp', 'relay_access_design', 'lark_watch', 'mini_deploy', 'security_model'],
+  },
+  {
     id: 'gateway',
     title: 'EasyGateway 文档',
     badge: 'gateway',
@@ -76,37 +90,47 @@ export const DOC_GROUPS: DocGroup[] = [
     ],
   },
   {
-    id: 'agent-start',
-    title: 'EasyAgent · 开始使用',
-    badge: 'agent',
-    slugs: ['readme', 'config', 'desktop', 'skill_market'],
-  },
-  {
-    id: 'agent-integrate',
-    title: 'EasyAgent · 接入与部署',
-    badge: 'agent',
-    slugs: ['mcp', 'feishu', 'lark_watch', 'mini_deploy', 'security_model', 'substrate'],
-  },
-  {
     id: 'agent-arch',
     title: 'EasyAgent · 架构与接口',
     badge: 'agent',
-    slugs: ['architecture', 'api', 'internals'],
+    slugs: ['architecture', 'api', 'internals', 'substrate'],
   },
   {
     id: 'agent-dev',
-    title: 'EasyAgent · 参与开发与专项',
+    title: '参与开发与测试',
     badge: 'agent',
+    secondary: true,
     slugs: [
       'contributing',
       'releasing',
       'worktrees',
-      'relay_access_design',
       'ios_client_design',
       'qa_android',
     ],
   },
 ];
+
+const AGENT_SOURCE_FILES: Record<string, string> = {
+  api: 'API.md',
+  architecture: 'ARCHITECTURE.md',
+  config: 'CONFIG.md',
+  contributing: 'CONTRIBUTING.md',
+  desktop: 'DESKTOP.md',
+  feishu: 'FEISHU.md',
+  internals: 'INTERNALS.md',
+  ios_client_design: 'IOS_CLIENT_DESIGN.md',
+  lark_watch: 'LARK_WATCH.md',
+  mcp: 'MCP.md',
+  mini_deploy: 'MINI_DEPLOY.md',
+  qa_android: 'QA_ANDROID.md',
+  readme: 'README.md',
+  relay_access_design: 'RELAY_ACCESS_DESIGN.md',
+  releasing: 'RELEASING.md',
+  security_model: 'SECURITY_MODEL.md',
+  skill_market: 'SKILL_MARKET.md',
+  substrate: 'SUBSTRATE.md',
+  worktrees: 'WORKTREES.md',
+};
 
 const GATEWAY_SOURCE_MAP: Record<string, string> = {
   gateway_overview: 'https://github.com/nightgopher/easygateway/blob/main/README.md',
@@ -120,8 +144,22 @@ export function sourceInfoForSlug(slug: string): { label: string; url: string } 
   if (slug in GATEWAY_SOURCE_MAP) {
     return { label: 'easygateway', url: GATEWAY_SOURCE_MAP[slug] };
   }
+  const fileName = AGENT_SOURCE_FILES[slug] ?? `${slug.toUpperCase()}.md`;
   return {
     label: 'easyagent/docs',
-    url: `https://github.com/nightgopher/easyagent/blob/main/docs/${slug.toUpperCase()}.md`,
+    url: `https://github.com/nightgopher/easyagent/blob/main/docs/${fileName}`,
   };
+}
+
+/** 估算中英混排技术文档阅读时间（分钟，最小 1 分钟） */
+export function estimateReadMinutes(body: string | undefined): number {
+  if (!body) return 1;
+  const plain = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  const cjk = (plain.match(/[\u4e00-\u9fff]/g) ?? []).length;
+  const words = (plain.replace(/[\u4e00-\u9fff]/g, ' ').match(/[A-Za-z0-9_]+/g) ?? []).length;
+  const minutes = Math.round(cjk / 400 + words / 220);
+  return Math.max(1, minutes);
 }

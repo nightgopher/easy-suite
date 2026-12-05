@@ -2,8 +2,9 @@
 import type { CollectionEntry } from 'astro:content';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import DocsSearch from '../../components/DocsSearch.astro';
 import { withBase, absoluteUrl, OG_IMAGE } from '../../lib/site';
-import { DOC_GROUPS, DOC_NAV_TITLE, sourceInfoForSlug } from '../../lib/docs';
+import { DOC_GROUPS, DOC_NAV_TITLE, estimateReadMinutes, sourceInfoForSlug } from '../../lib/docs';
 
 export async function getStaticPaths() {
   const entries = await getCollection('docs');
@@ -19,6 +20,7 @@ const { Content, headings } = await render(entry);
 const h1 = headings.find((h) => h.depth === 1);
 const title = h1?.text ?? entry.id.toUpperCase();
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const readMinutes = estimateReadMinutes(entry.body);
 const canonical = absoluteUrl(`/docs/${entry.id}/`);
 const source = sourceInfoForSlug(entry.id);
 
@@ -55,29 +57,51 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
 }}>
 <main class="docs-page">
   <div class="container docs-mobile-nav">
-    <details>
-      <summary>切换文档 · {title}</summary>
-      <div class="docs-mobile-groups">
-        {navGroups.map((g) => (
-          <div>
-            <p class="docs-nav-group-title">{g.title}</p>
-            <ul>
-              {g.items.map((item) => (
-                <li>
-                  <a href={withBase(`/docs/${item.slug}/`)} class={item.slug === entry.id ? 'active' : ''}>
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </details>
+    <div class="docs-mobile-bar">
+      <details class="docs-mobile-drawer">
+        <summary>切换文档 · {title}</summary>
+        <div class="docs-mobile-groups">
+          {navGroups.map((g) => (
+            <div>
+              <p class="docs-nav-group-title">{g.title}</p>
+              <ul>
+                {g.items.map((item) => (
+                  <li>
+                    <a href={withBase(`/docs/${item.slug}/`)} class={item.slug === entry.id ? 'active' : ''}>
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </details>
+      <button type="button" class="docs-mobile-search" data-docs-search-open aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />
+          <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>搜索</span>
+      </button>
+    </div>
+    {toc.length > 0 && (
+      <details class="docs-mobile-toc">
+        <summary>本页目录（{toc.length} 节）</summary>
+        <ul>
+          {toc.map((h) => (
+            <li class={`toc-d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>
+          ))}
+        </ul>
+      </details>
+    )}
   </div>
 
   <div class={`container docs-layout ${toc.length === 0 ? 'no-toc' : ''}`}>
     <aside class="docs-sidebar" aria-label="文档导航">
+      <div class="docs-sidebar-search">
+        <DocsSearch compact placeholder="搜索文档…" />
+      </div>
       {navGroups.map((g) => (
         <div class="docs-nav-group">
           <p class="docs-nav-group-title">{g.title}</p>
@@ -104,6 +128,8 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
               <span>{curGroup.title}</span>
             </>
           )}
+          <span class="sep">·</span>
+          <span>约 {readMinutes} 分钟阅读</span>
         </div>
         <a class="docs-source-link" href={source.url} target="_blank" rel="noopener">GitHub 原文 ({source.label}) ↗</a>
       </div>
@@ -139,7 +165,7 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
 </main>
 
 <script>
-  /* 本页目录 scrollspy：滚动时高亮当前所在小节 */
+  /* 1) 本页目录 scrollspy：滚动时高亮当前所在小节 */
   const toc = document.querySelector('.docs-toc');
   if (toc) {
     const links = Array.from(toc.querySelectorAll<HTMLAnchorElement>('a'));
@@ -165,6 +191,71 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
       if (el) observer.observe(el);
     });
   }
+
+  /* 2) 代码块一键复制按钮 */
+  const copyText = async (text: string): Promise<boolean> => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    }
+  };
+
+  document.querySelectorAll<HTMLPreElement>('.docs-body pre').forEach((pre) => {
+    if (pre.querySelector('.code-copy-btn')) return;
+    pre.classList.add('code-block-wrap');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'code-copy-btn';
+    btn.textContent = '复制';
+    btn.setAttribute('aria-label', '复制代码');
+    btn.addEventListener('click', async () => {
+      const code = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+      if (await copyText(code)) {
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        window.setTimeout(() => {
+          btn.textContent = '复制';
+          btn.classList.remove('copied');
+        }, 1600);
+      }
+    });
+    pre.appendChild(btn);
+  });
+
+  /* 3) 小节标题 hover 锚点链接（点击复制该小节 URL） */
+  document.querySelectorAll<HTMLElement>('.docs-body h2[id], .docs-body h3[id]').forEach((h) => {
+    if (h.querySelector('.heading-anchor')) return;
+    const a = document.createElement('a');
+    a.className = 'heading-anchor';
+    a.href = `#${h.id}`;
+    a.textContent = '#';
+    a.title = '复制本节链接';
+    a.setAttribute('aria-label', `复制「${h.textContent?.trim() ?? ''}」链接`);
+    a.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const url = `${window.location.origin}${window.location.pathname}#${h.id}`;
+      window.history.replaceState(null, '', `#${h.id}`);
+      if (await copyText(url)) {
+        a.textContent = '✓';
+        a.classList.add('copied');
+        window.setTimeout(() => {
+          a.textContent = '#';
+          a.classList.remove('copied');
+        }, 1400);
+      }
+    });
+    h.appendChild(a);
+  });
 </script>
 </Base>
 
@@ -191,9 +282,10 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
   .docs-sidebar {
     position: sticky; top: 62px;
     height: calc(100vh - 62px); overflow: auto;
-    font-size: .82rem; padding: 1.75rem .75rem 2rem 0;
+    font-size: .82rem; padding: 1.5rem .75rem 2rem 0;
     border-right: 1px solid var(--border-subtle);
   }
+  .docs-sidebar-search { margin-bottom: 1.15rem; }
   .docs-nav-group { margin-bottom: 1.25rem; }
   .docs-nav-group-title {
     font-size: .74rem; font-weight: 600; letter-spacing: .04em;
@@ -246,7 +338,7 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
     padding-bottom: .75rem;
     border-bottom: 1px solid var(--border-subtle);
   }
-  .docs-crumb-path { display: flex; align-items: center; gap: .45rem; }
+  .docs-crumb-path { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
   .docs-crumb-path .sep { opacity: .45; }
   .docs-crumb a { color: inherit; text-decoration: none; }
   .docs-crumb a:hover { color: var(--accent-agent); }
@@ -254,23 +346,113 @@ const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1]
 
   .docs-pager { margin-top: 3rem; }
 
+  :global(.docs-body pre.code-block-wrap) {
+    position: relative;
+  }
+  :global(.code-copy-btn) {
+    position: absolute;
+    top: .55rem;
+    right: .6rem;
+    padding: .22rem .55rem;
+    border-radius: 6px;
+    border: 1px solid rgba(122, 134, 153, .32);
+    background: rgba(15, 22, 32, .85);
+    color: var(--text-secondary, #b8c4d4);
+    font-size: .72rem;
+    line-height: 1.3;
+    cursor: pointer;
+    opacity: .72;
+    transition: opacity .15s, border-color .15s, color .15s;
+  }
+  :global(.docs-body pre.code-block-wrap:hover .code-copy-btn),
+  :global(.code-copy-btn:focus-visible),
+  :global(.code-copy-btn.copied) {
+    opacity: 1;
+  }
+  :global(.code-copy-btn:hover),
+  :global(.code-copy-btn.copied) {
+    border-color: var(--accent-agent, #34d399);
+    color: var(--accent-agent, #34d399);
+  }
+
+  :global(.docs-body h2[id]),
+  :global(.docs-body h3[id]) {
+    scroll-margin-top: 84px;
+  }
+  :global(.heading-anchor) {
+    margin-left: .4rem;
+    font-weight: 500;
+    color: var(--text-tertiary, #7a8699);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity .15s, color .15s;
+  }
+  :global(.docs-body h2[id]:hover .heading-anchor),
+  :global(.docs-body h3[id]:hover .heading-anchor),
+  :global(.heading-anchor:focus-visible),
+  :global(.heading-anchor.copied) {
+    opacity: 1;
+  }
+  :global(.heading-anchor:hover),
+  :global(.heading-anchor.copied) {
+    color: var(--accent-agent, #34d399);
+  }
+
   .docs-mobile-nav { display: none; padding-top: 1.25rem; margin-bottom: .25rem; }
-  .docs-mobile-nav details {
+  .docs-mobile-bar { display: flex; align-items: flex-start; gap: .6rem; }
+  .docs-mobile-drawer {
+    flex: 1;
     border: 1px solid var(--border); border-radius: 10px;
     background: var(--bg-secondary); padding: .6rem .9rem;
   }
-  .docs-mobile-nav summary { cursor: pointer; font-size: .86rem; font-weight: 600; }
+  .docs-mobile-drawer summary { cursor: pointer; font-size: .86rem; font-weight: 600; }
   .docs-mobile-groups { margin-top: .8rem; display: grid; gap: .8rem; font-size: .82rem; }
+  .docs-mobile-search {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .62rem .8rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: .84rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .docs-mobile-search svg { width: 15px; height: 15px; }
+  .docs-mobile-search:hover { border-color: var(--accent-agent); color: var(--text-primary); }
+
+  .docs-mobile-toc {
+    display: none;
+    margin-top: .6rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-secondary);
+    padding: .55rem .9rem;
+    font-size: .82rem;
+  }
+  .docs-mobile-toc summary { cursor: pointer; font-weight: 600; color: var(--text-secondary); }
+  .docs-mobile-toc ul { list-style: none; margin: .6rem 0 .2rem; padding: 0; }
+  .docs-mobile-toc li { margin: .2rem 0; }
+  .docs-mobile-toc .toc-d3 { padding-left: 1rem; opacity: .9; }
+  .docs-mobile-toc a { color: var(--text-secondary); text-decoration: none; }
+  .docs-mobile-toc a:hover { color: var(--accent-agent); }
 
   @media (max-width: 1180px) {
     .docs-layout,
     .docs-layout.no-toc { grid-template-columns: 220px minmax(0, 1fr); gap: 2rem; }
     .docs-toc { display: none; }
+    .docs-mobile-nav { display: block; }
+    .docs-mobile-bar { display: none; }
+    .docs-mobile-toc { display: block; margin-top: 0; }
   }
   @media (max-width: 860px) {
     .docs-layout,
     .docs-layout.no-toc { grid-template-columns: minmax(0, 1fr); }
     .docs-sidebar { display: none; }
     .docs-mobile-nav { display: block; }
+    .docs-mobile-bar { display: flex; }
+    .docs-mobile-toc { display: block; margin-top: .6rem; }
   }
 </style>

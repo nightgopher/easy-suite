@@ -17,6 +17,10 @@ interface Entry {
   installCommand?: string;
   githubUrl?: string;
   promptContent?: string;
+  author?: string;
+  upstream?: string;
+  upstreamPath?: string;
+  upstreamSha?: string;
 }
 
 type Kind = 'skill' | 'prompt';
@@ -105,6 +109,16 @@ const showDetailed = Boolean(
     )}
 
     <div class="sd-section sd-links">
+      {entry.upstream && (
+        <a
+          class="btn btn-ghost"
+          href={`https://github.com/${entry.upstream}${entry.upstreamPath ? `/tree/main/${entry.upstreamPath}` : ''}`}
+          target="_blank"
+          rel="noopener"
+        >
+          上游仓库（{entry.upstream}）↗
+        </a>
+      )}
       {entry.githubUrl && (
         <a class="btn btn-ghost" href={entry.githubUrl} target="_blank" rel="noopener">查看技能源码 →</a>
       )}

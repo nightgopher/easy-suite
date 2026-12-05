@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "sync-docs": "node scripts/sync-docs.mjs",
+    "sync-skills": "node scripts/sync-upstream-skills.mjs",
     "build": "node scripts/sync-docs.mjs && astro build",
     "preview": "astro preview",
     "astro": "astro"

@@ -152,32 +152,6 @@
     "upstream": "asadani/content-repurposer-skill"
   },
   {
-    "id": "douyin-upload",
-    "name": "douyin-upload",
-    "displayName": "有头模式：首次登录推荐使用（会生成二维码）",
-    "description": "当你需要登录抖音账号、检查 Cookie、上传视频或发布图文时使用本技能。基于 `uv run douyin` 执行，无需额外自定义脚本。",
-    "detailedDescription": "uv run douyin login --account <account_name> --headed",
-    "emoji": "📦",
-    "tags": [
-      "Video",
-      "Social",
-      "Douyin"
-    ],
-    "scenarios": [
-      "首次扫码登录后按账号管理发布",
-      "短视频批量上传到指定抖音账号"
-    ],
-    "aliases": [
-      "抖音上传",
-      "上传视频",
-      "发布视频"
-    ],
-    "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill douyin-upload",
-    "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/douyin-upload",
-    "sourcePath": "skills/douyin-upload",
-    "lastUpdated": "2026-06-04T12:23:42.000Z"
-  },
-  {
     "id": "drawio-skill",
     "name": "drawio-skill",
     "displayName": "Draw.io Diagrams",
@@ -243,63 +217,6 @@
     "upstream": "pbakaus/impeccable",
     "upstreamPath": "skill",
     "upstreamSha": "f2c7051853848826aac2f4646581d62a732155ad"
-  },
-  {
-    "id": "llm-price-tracker",
-    "name": "llm-price-tracker",
-    "displayName": "LLM Price Tracker",
-    "description": "Track and compare LLM API pricing across 147+ providers. Uses models.dev JSON API as primary source + manual scraping for uncatalogued Chinese providers. Triggers: 查模型价格, 价格对比, model pricing, 降价, 新模型, 供应商查询.",
-    "detailedDescription": "Track LLM API pricing across **147+ providers** via the [models.dev](https://models.dev) community database. Deep metadata: context limits, modalities, reasoning, tool calling, knowledge cutoff, open weights.",
-    "emoji": "📦",
-    "tags": [
-      "Monitoring",
-      "Research",
-      "Analysis"
-    ],
-    "scenarios": [
-      "147+ 供应商的模型定价对比",
-      "选型时查上下文上限与模态支持",
-      "追踪降价与新模型发布"
-    ],
-    "aliases": [
-      "LLM价格",
-      "模型定价",
-      "API价格",
-      "降价",
-      "新模型价格",
-      "供应商对比"
-    ],
-    "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill llm-price-tracker",
-    "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/llm-price-tracker",
-    "sourcePath": "skills/llm-price-tracker",
-    "lastUpdated": "2026-05-02T15:49:31.000Z"
-  },
-  {
-    "id": "memory-organizer",
-    "name": "memory-organizer",
-    "displayName": "Memory Organizer",
-    "description": "长期记忆整理指南。使用当需要清理、组织或重构 MEMORY.md 文件时，或决策哪些信息应该/不应该存储在长期记忆中。提供区分静态知识（长期价值）vs 动态信息（可自动获取）的原则。",
-    "detailedDescription": "长期记忆（MEMORY.md）是 Agent 的\"外部大脑\"，存储决策、配置、经验和长期上下文。但存储过多动态信息会导致记忆臃肿和频繁更新。\n\n本技能提供区分**应该存储**（静态、长期价值）vs **不应该存储**（动态、可自动获取）的原则和示例。",
-    "emoji": "📦",
-    "tags": [
-      "Knowledge",
-      "Productivity",
-      "Planning"
-    ],
-    "scenarios": [
-      "清理或重构 MEMORY.md",
-      "判断某条信息该不该存入长期记忆",
-      "设计长期记忆的结构和归档原则"
-    ],
-    "aliases": [
-      "整理记忆",
-      "MEMORY 管理",
-      "长期记忆"
-    ],
-    "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill memory-organizer",
-    "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/memory-organizer",
-    "sourcePath": "skills/memory-organizer",
-    "lastUpdated": "2026-04-15T02:36:07.000Z"
   },
   {
     "id": "mp-weixin-ops",

@@ -19,21 +19,66 @@ interface Entry {
   scenarios?: string[];
   aliases?: string[];
   installCommand?: string;
+  upstream?: string;
+}
+
+interface CategoryDef {
+  id: string;
+  label: string;
+  ids: string[];
+}
+
+const CATEGORIES: CategoryDef[] = [
+  {
+    id: 'ego-lite',
+    label: 'Ego Lite 自动化',
+    ids: ['chatgpt-web-research', 'easymage', 'x-digest', 'x-follow', 'x-reply', 'linuxdo-digest'],
+  },
+  {
+    id: 'media',
+    label: '音视频与图像',
+    ids: ['asr', 'tts', 'image-provider', 'videocut', 'video-analyze', 'vertex-video-reader', 'short-drama-pipeline'],
+  },
+  {
+    id: 'content',
+    label: '内容与自媒体',
+    ids: ['mp-weixin-ops', 'content-adapt', 'content-repurposer', 'short-video-replicator'],
+  },
+  {
+    id: 'dev',
+    label: '研发与架构',
+    ids: ['impeccable', 'drawio-skill', 'code-review-expert', 'refactor-assistant', 'prompt-engineer'],
+  },
+  {
+    id: 'office',
+    label: '办公与知识',
+    ids: ['butler', 'butler-archive', 'weread-skills', 'officecli-docx', 'stock-analysis'],
+  },
+];
+
+const categoryById = new Map<string, { id: string; label: string }>();
+for (const cat of CATEGORIES) {
+  for (const id of cat.ids) {
+    categoryById.set(id, { id: cat.id, label: cat.label });
+  }
+}
+
+function categoryFor(e: Entry & { kind: 'skill' | 'prompt' }): { id: string; label: string } {
+  const hit = categoryById.get(e.id);
+  if (hit) return hit;
+  return e.kind === 'prompt'
+    ? { id: 'dev', label: '研发与架构' }
+    : { id: 'office', label: '办公与知识' };
 }
 
 const skills = (skillsRaw as Entry[]).map((s) => ({ ...s, kind: 'skill' as const }));
 const prompts = (promptsRaw as Entry[]).map((p) => ({ ...p, kind: 'prompt' as const }));
-const all = [...skills, ...prompts];
+const all = [...skills, ...prompts].map((e) => ({ ...e, category: categoryFor(e) }));
 
-const tagCounts = new Map<string, number>();
-for (const e of all) {
-  for (const t of e.tags ?? []) {
-    tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
-  }
-}
-const sortedTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-const popularTags = sortedTags.filter(([, count]) => count >= 2);
-const extraTags = sortedTags.filter(([, count]) => count < 2);
+const categoryCounts = CATEGORIES.map((cat) => ({
+  ...cat,
+  count: all.filter((e) => e.category.id === cat.id).length,
+})).filter((cat) => cat.count > 0);
 
 const TAG_ICON: Record<string, string> = {
   Audio: '🎙️',
@@ -161,25 +206,13 @@ const canonical = absoluteUrl('/skills/');
       <span class="skills-count" id="skills-count">显示 {all.length} / {all.length}</span>
     </div>
 
-    <div class="skills-filter" id="skills-filter" aria-label="标签筛选">
-      <button type="button" class="skills-tag active" data-tag="">全部标签</button>
-      {popularTags.map(([tag, count]) => (
-        <button type="button" class="skills-tag" data-tag={tag}>
-          {tag}<span class="tag-count">{count}</span>
+    <div class="skills-filter" id="skills-filter" aria-label="分类筛选">
+      <button type="button" class="skills-tag active" data-tag="">全部分类</button>
+      {categoryCounts.map((cat) => (
+        <button type="button" class="skills-tag" data-tag={cat.id}>
+          {cat.label}<span class="tag-count">{cat.count}</span>
         </button>
       ))}
-      {extraTags.length > 0 && (
-        <>
-          <button type="button" class="skills-tag skills-tag-more" id="skills-more-tags" aria-expanded="false">
-            +{extraTags.length} 更多
-          </button>
-          <span class="skills-extra-tags" id="skills-extra-tags" hidden>
-            {extraTags.map(([tag]) => (
-              <button type="button" class="skills-tag" data-tag={tag}>{tag}</button>
-            ))}
-          </span>
-        </>
-      )}
     </div>
   </section>
 
@@ -193,6 +226,8 @@ const canonical = absoluteUrl('/skills/');
           e.name,
           e.displayName,
           e.description,
+          e.category.label,
+          e.upstream ?? '',
           ...(e.tags ?? []),
           ...(e.aliases ?? []),
           ...(e.scenarios ?? []),
@@ -202,7 +237,7 @@ const canonical = absoluteUrl('/skills/');
             class={`skills-card skills-card-${e.kind}`}
             href={withBase(`/skills/${slug}/`)}
             data-kind={e.kind}
-            data-tags={JSON.stringify(e.tags ?? [])}
+            data-tags={JSON.stringify([e.category.id])}
             data-search={searchBlob}
           >
             <div class="sc-head">
@@ -220,8 +255,8 @@ const canonical = absoluteUrl('/skills/');
 
             <div class="sc-foot">
               <div class="skills-tags">
-                {(e.tags ?? []).slice(0, 3).map((t) => <span>{t}</span>)}
-                {(e.tags?.length ?? 0) > 3 && <span class="tag-overflow">+{(e.tags?.length ?? 0) - 3}</span>}
+                <span>{e.category.label}</span>
+                {e.upstream && <span class="tag-overflow">上游托管</span>}
               </div>
               {cmd && (
                 <button
@@ -352,7 +387,7 @@ const canonical = absoluteUrl('/skills/');
 
   .skills-hero {
     position: relative;
-    padding: 7.2rem 0 2.6rem;
+    padding: 7.8rem 0 2.6rem;
     overflow: hidden;
     border-bottom: 1px solid var(--border-subtle);
     background: radial-gradient(ellipse 900px 420px at 15% 0%, rgba(130, 213, 202, 0.08), transparent 65%);

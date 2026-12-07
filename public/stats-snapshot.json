@@ -46,7 +46,7 @@
   },
   {
    "day": "2026-12-07 00:00:00",
-   "hits": 7
+   "hits": 11
   }
  ],
  "dailyInstalls": [
@@ -96,7 +96,7 @@
   },
   {
    "day": "2026-12-07 00:00:00",
-   "hits": 7
+   "hits": 10
   }
  ],
  "dailyHumanInstalls": [
@@ -126,7 +126,7 @@
   },
   {
    "day": "2026-12-07 00:00:00",
-   "hits": 7
+   "hits": 10
   }
  ],
  "dailyHeartbeats": [
@@ -267,6 +267,13 @@
    "hits": 5
   },
   {
+   "asset": "checksums.txt",
+   "country": "US",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
    "asset": "easyagent-native-linux-amd64.deb",
    "country": "US",
    "channel": "site",
@@ -278,13 +285,6 @@
    "country": "RU",
    "channel": "direct",
    "uaClass": "",
-   "hits": 4
-  },
-  {
-   "asset": "checksums.txt",
-   "country": "US",
-   "channel": "site",
-   "uaClass": "browser",
    "hits": 4
   },
   {
@@ -344,6 +344,13 @@
    "hits": 3
   },
   {
+   "asset": "easyagent-linux-amd64",
+   "country": "HK",
+   "channel": "direct",
+   "uaClass": "",
+   "hits": 2
+  },
+  {
    "asset": "easyagent-native-windows-amd64-setup.exe",
    "country": "US",
    "channel": "site",
@@ -373,23 +380,9 @@
   },
   {
    "asset": "easyagent-linux-amd64",
-   "country": "HK",
+   "country": "US",
    "channel": "direct",
-   "uaClass": "",
-   "hits": 2
-  },
-  {
-   "asset": "easyagent-bridge-linux-amd64",
-   "country": "HK",
-   "channel": "direct",
-   "uaClass": "",
-   "hits": 2
-  },
-  {
-   "asset": "checksums.txt",
-   "country": "RU",
-   "channel": "direct",
-   "uaClass": "",
+   "uaClass": "browser",
    "hits": 2
   },
   {
@@ -397,6 +390,13 @@
    "country": "CN",
    "channel": "direct",
    "uaClass": "script",
+   "hits": 2
+  },
+  {
+   "asset": "easyagent-bridge-linux-amd64",
+   "country": "HK",
+   "channel": "direct",
+   "uaClass": "",
    "hits": 2
   },
   {
@@ -410,12 +410,12 @@
  "platforms": [
   {
    "platform": "Linux",
-   "installs": 96,
-   "humanInstalls": 51
+   "installs": 98,
+   "humanInstalls": 53
   },
   {
    "platform": "清单/校验",
-   "installs": 76,
+   "installs": 77,
    "humanInstalls": 0
   },
   {
@@ -430,8 +430,8 @@
   },
   {
    "platform": "Windows",
-   "installs": 7,
-   "humanInstalls": 6
+   "installs": 8,
+   "humanInstalls": 7
   }
  ],
  "heartbeatPlatforms": [
@@ -521,15 +521,15 @@
   }
  ],
  "totals": {
-  "installs": 197,
-  "humanInstalls": 133,
-  "metaHits": 76,
-  "downloads": 273,
+  "installs": 200,
+  "humanInstalls": 136,
+  "metaHits": 77,
+  "downloads": 277,
   "heartbeats": 81,
-  "heartbeats7d": 47,
+  "heartbeats7d": 41,
   "uniqueClients": 24,
-  "uniqueDownloaders": 169,
+  "uniqueDownloaders": 173,
   "countries": 7
  },
- "generatedAt": "2026-12-07 09:57 UTC"
+ "generatedAt": "2026-12-07 23:52 UTC"
 }

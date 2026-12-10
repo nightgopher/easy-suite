@@ -14,7 +14,7 @@ const def = SERIES[seriesId!];
 if (!def) return Astro.redirect(withBase('/blog/'));
 
 const posts = (
-  await getCollection('blog', ({ data }) => !data.draft && data.series === def.id)
+  await getCollection('blog', ({ data }) => (import.meta.env.DEV || !data.draft) && data.series === def.id)
 ).sort((a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0));
 const postByOrder = new Map(posts.map((p) => [p.data.seriesOrder ?? 0, p]));
 

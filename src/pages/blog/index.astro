@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { withBase, absoluteUrl } from '../../lib/site';
 import { formatDate } from '../../lib/format';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 

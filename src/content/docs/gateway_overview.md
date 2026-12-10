@@ -2,6 +2,8 @@
 
 个人 AI 基础设施网关，用 Go 编写：把所有 AI 应用接到一个统一入口，按模型能力调度多个提供商，并提供原生桌面管理端、EasyCode 账号渠道、技能市场、记忆与常驻助理。对外支持 OpenAI Chat Completions、Anthropic Messages、OpenAI Responses API 三套协议，自动 fallback 与熔断恢复。
 
+官网：[hwj123hwj.asia](https://hwj123hwj.asia/) | [下载中心](https://hwj123hwj.asia/download/) | [在线文档](https://hwj123hwj.asia/docs/gateway_overview/)
+
 ## 核心功能
 
 - **统一接入**：一个端点、一套密钥接入 Claude Code、Codex CLI、Pi 等所有 AI 应用；三协议兼容，支持流式、工具调用与多模态。
@@ -15,6 +17,8 @@
 - **技能中心**：custom-skills 仓库清单同步（符号链接落盘），远端技能市场浏览、搜索、安装与卸载，全局与项目两级范围。
 - **记忆与助理**：跨客户端个人记忆层（candidate/active 治理、密钥守门）与流式常驻助理。
 - **归档与导出**：可控的完整对话归档（脱敏、限长、保留期清理），JSONL 增量导出供知识库消费。
+- **配置运维**：providers.yaml 与同目录 `.env` 一起热加载（API key 轮换无需重启）；`profiles` 把路由顺序存成命名方案，一键切换；`gateway config check / export / import` 离线预检与加密配置包迁移；models.dev 目录只补全留空的模型能力、模态、token 上限与单价，写了的永远优先。
+- **套餐额度与会话**：GLM Coding Plan 的额度窗口读取与展示；按客户端会话聚合的请求视图（会话索引随归档维护，历史归档按游标回填）。
 - **原生桌面端**：MyGo Go 原生控件的管理端，管理本机与远程网关，无 WebView、无 Node.js。
 
 ## 一键安装
@@ -22,7 +26,7 @@
 ### Linux / macOS
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nightgopher/easygateway/main/scripts/install.sh | bash
+curl -fsSL https://dl.hwj123hwj.asia/dl/easygateway/install.sh | bash
 ```
 
 安装脚本会自动完成：下载二进制 → 配置 PATH → 引导填入 API Key → 完成。配置向导可逐个启用多个供应商，API Key 会掩码输入。重复运行会自动去除 PATH 中的重复安装项，并可在保留 Master Key 和自定义变量的前提下重新配置供应商。
@@ -129,7 +133,7 @@ gateway provider presets                     # 查看内置 preset
 gateway provider add --models deepseek-chat,deepseek-reasoner deepseek sk-xxx
 ```
 
-它会：把 preset 条目插入 `providers.yaml`（文本级插入，已有注释不动）→ 把 API Key 追加到同目录 `.env` → 提示热重载命令（`kill -HUP <pid>` 或 `POST /admin/config/reload`），无需重启。模型清单用 `--models` 显式给出，preset 不内置易过期的模型目录。
+它会：把 preset 条目插入 `providers.yaml`（文本级插入，已有注释不动）→ 把 API Key 追加到同目录 `.env` → 提示热重载命令（编辑保存自动生效；也可 `kill -HUP <pid>` 或 `POST /admin/config/reload` 手动触发），无需重启。模型清单用 `--models` 显式给出，preset 不内置易过期的模型目录。
 
 也可以手动编辑 `providers.yaml` 文件：
 
@@ -322,6 +326,9 @@ easygateway/
 | `ARCHIVE_ENABLED` | 否 | 对话归档总开关（默认 false）；启用后供知识库增量导出 |
 | `ARCHIVE_MAX_BODY_KB` | 否 | 单条归档 body 安全上限（默认 16384 KB） |
 | `ARCHIVE_RETENTION_DAYS` | 否 | 归档保留天数（默认 90） |
+| `PLAN_QUOTA_INTERVAL_SECONDS` | 否 | 套餐额度窗口的后台刷新间隔（默认 600 秒，`0` 关闭后台刷新） |
+| `MODEL_CATALOG_URL` | 否 | 模型元数据目录地址（默认 models.dev 官方地址）；显式留空表示不联网，只用磁盘缓存或内嵌快照 |
+| `MODEL_CATALOG_PROXY` | 否 | 刷新模型目录时的出口：不填沿用环境代理，`direct` 直连，或代理的绝对 URL |
 | `CIRCUIT_FAILURE_THRESHOLD` | 否 | 连续可重试失败后打开熔断（默认 3） |
 | `CIRCUIT_RECOVERY_SECONDS` | 否 | 熔断恢复探测间隔（默认 30） |
 | `CIRCUIT_SUCCESS_THRESHOLD` | 否 | 半开状态连续成功次数（默认 1） |

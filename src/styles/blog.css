@@ -476,3 +476,12 @@
   .post-nav { grid-template-columns: 1fr; }
   .post-nav-next { text-align: left; }
 }
+
+/* 系列专辑徽章（文章页 meta 区，链接回专辑落地页） */
+.post-tag-series {
+  background: var(--accent-gateway-dim, rgba(96, 165, 250, 0.14));
+  border-color: rgba(96, 165, 250, 0.3);
+  color: var(--accent-gateway, #60a5fa);
+  text-decoration: none;
+}
+a.post-tag-series:hover { border-color: var(--accent-gateway, #60a5fa); }

@@ -1,0 +1,163 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { withBase, absoluteUrl } from '../../../lib/site';
+import { formatDate } from '../../../lib/format';
+import { SERIES } from '../../../lib/series';
+
+export function getStaticPaths() {
+  return Object.keys(SERIES).map((series) => ({ params: { series } }));
+}
+
+const { series: seriesId } = Astro.params;
+const def = SERIES[seriesId!];
+if (!def) return Astro.redirect(withBase('/blog/'));
+
+const posts = (
+  await getCollection('blog', ({ data }) => !data.draft && data.series === def.id)
+).sort((a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0));
+const postByOrder = new Map(posts.map((p) => [p.data.seriesOrder ?? 0, p]));
+
+function readMinutes(body?: string) {
+  const chars = (body ?? '').replace(/\s+/g, '').length;
+  return Math.max(1, Math.round(chars / 420));
+}
+
+const published = def.chapters.filter((c) => postByOrder.has(c.order)).length;
+const canonical = absoluteUrl(`/blog/series/${def.id}/`);
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: def.title,
+  description: def.intro,
+  url: canonical,
+  inLanguage: 'zh-CN',
+  hasPart: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: absoluteUrl(`/blog/${p.id}/`),
+    datePublished: p.data.pubDate.toISOString(),
+  })),
+};
+---
+<Base
+  title={`${def.title} · Easy Suite 博客`}
+  description={def.intro}
+  schema={schema}
+>
+  <main>
+    <section class="blog-hero">
+      <div class="container">
+        <p class="eyebrow"><span class="dot"></span>系列专辑 · {published}/{def.chapters.length} 篇已发布</p>
+        <h1>{def.title}</h1>
+        <p class="blog-sub">{def.subtitle}</p>
+      </div>
+    </section>
+
+    <section class="blog-list">
+      <div class="container">
+        <div class="series-intro">
+          <p>{def.intro}</p>
+          {def.repo && (
+            <p class="series-repo">
+              <a href={def.repo.url} target="_blank" rel="noopener">{def.repo.label} ↗</a>
+            </p>
+          )}
+        </div>
+
+        <ol class="series-list">
+          {def.chapters.map((chapter) => {
+            const post = postByOrder.get(chapter.order);
+            return post ? (
+              <li class="series-item">
+                <a class="series-item-link" href={withBase(`/blog/${post.id}/`)}>
+                  <span class="series-order" aria-hidden="true">{String(chapter.order).padStart(2, '0')}</span>
+                  <span class="series-item-main">
+                    <span class="series-item-title">{chapter.title}</span>
+                    <span class="series-item-desc">{chapter.description}</span>
+                    <span class="series-item-meta">
+                      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+                      <span>·</span>
+                      <span>约 {readMinutes(post.body)} 分钟</span>
+                    </span>
+                  </span>
+                  <span class="series-item-status series-status-published">已发布</span>
+                </a>
+              </li>
+            ) : (
+              <li class="series-item series-item-planned">
+                <span class="series-order" aria-hidden="true">{String(chapter.order).padStart(2, '0')}</span>
+                <span class="series-item-main">
+                  <span class="series-item-title">{chapter.title}</span>
+                  <span class="series-item-desc">{chapter.description}</span>
+                </span>
+                <span class="series-item-status">写作中</span>
+              </li>
+            );
+          })}
+        </ol>
+
+        <p class="series-back"><a href={withBase('/blog/')}>← 返回博客列表</a></p>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .series-intro {
+    max-width: 720px;
+    margin: 0 auto 28px;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text-secondary, #5a5d63);
+  }
+  .series-repo { margin-top: 12px; }
+  .series-list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 860px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .series-item-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1px solid var(--border, #262b36);
+    border-radius: 12px;
+    background: var(--surface, #171a21);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .16s ease, transform .16s ease;
+  }
+  .series-item-link:hover { border-color: var(--accent-agent, #34d399); transform: translateY(-1px); }
+  .series-item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; border: 1px dashed var(--border, #262b36); border-radius: 12px; opacity: .75; }
+  .series-order {
+    font-family: var(--font-mono, monospace);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-agent, #34d399);
+    min-width: 34px;
+    line-height: 1.3;
+  }
+  .series-item-main { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .series-item-title { font-size: 16px; font-weight: 650; }
+  .series-item-desc { font-size: 13px; color: var(--text-tertiary, #8b93a7); line-height: 1.6; }
+  .series-item-meta { font-size: 12px; color: var(--text-tertiary, #8b93a7); display: flex; gap: 6px; }
+  .series-item-status {
+    flex-shrink: 0;
+    font-size: 11.5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border, #262b36);
+    color: var(--text-tertiary, #8b93a7);
+    white-space: nowrap;
+  }
+  .series-status-published { border-color: rgba(52, 211, 153, .35); color: var(--accent-agent, #34d399); }
+  .series-back { max-width: 860px; margin: 24px auto 0; font-size: 13px; }
+  .series-back a { color: var(--text-tertiary, #8b93a7); text-decoration: none; }
+  .series-back a:hover { color: var(--accent-agent, #34d399); }
+</style>

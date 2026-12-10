@@ -191,6 +191,19 @@ Coding 提供 `work_get` / `work_report`；业务 Agent 在用户跟进其会话
 业务 Agent 的知识引用也必须来自已绑定来源：`files` 项可带 `source_id`，其 `scope` 为 `knowledge`。
 SQLite 中的文档和 FTS5 表是可重建索引，Markdown 原文继续由用户维护。
 
+可选语义检索默认关闭，通过 `GET/PUT /knowledge/embeddings` 配置当前主机。接口接受
+`enabled`、`endpoint`、`model`、可选 `api_key`；`clear_key: true` 用于清除密钥，
+GET 和 PUT 响应仅返回 `has_key`，不会返回密钥。`POST /knowledge/embeddings/test` 使用固定样本文本检查已保存的配置，不上传知识文档。默认预设为硅基流动的
+`https://api.siliconflow.cn/v1/embeddings` 和 `BAAI/bge-m3`；服务与模型的可用性和费用
+以供应商实际套餐为准。仅接受 HTTPS，切换地址不会复用旧密钥，密钥存储在主机的
+`agents/agents.sqlite` 中，文件由主机账号保护。
+
+启用后，Agent 的 `kb_search` 会向配置服务发送查询以及该 Agent 绑定来源的文档内容，
+首次检索需建立向量缓存；文档变更后会重新生成。关键词检索继续参与结果。语义检索每个来源
+最多 200 个文档、400 KB UTF-8 内容和 100 万个向量数值；超出时明确报错，需缩小来源目录。直接浏览来源的
+`/knowledge/sources/{source}/search` 保持关键词检索。禁用语义检索或切换模型会删除向量缓存。
+
+
 
 ## Agent 独立记忆
 
@@ -526,8 +539,12 @@ GET /health
 | POST | `/settings/feishu/qr/poll` | 使用 `device_code` 轮询注册结果，不自动保存凭据 |
 | POST | `/settings/feishu/qr/confirm` | 使用当前 `device_code` 确认保存已完成注册的凭据 |
 | POST | `/settings/feishu/bridge/restart` | 非托管主机启动/重启进程内桥接；systemd 托管主机返回 409 |
-| POST | `/feishu/relay` | 看门狗托付任务给进程内桥接：`{session_id, prompt, request_id?, title?, preview?}`，以 `larkwatch` 渠道运行并由扫码绑定的机器人发流式卡片；核心受理即返回 `{"status":"accepted"}`（会话忙转插话时为 `steered`）。桥接未在本进程运行返回 503 `bridge_unavailable`，未受理返回 409 `not_admitted` |
+| GET | `/feishu/relay/capabilities?session_id=…` | 只读预检；`image_inputs: true` 表示绑定桥接可在主人私聊回传、指定会话模型明确支持图片。无明确支持不应上传；会话忙或桥接不可用时等待重试 |
+| POST | `/feishu/relay` | 文本巡检托付给绑定桥接：`{session_id, prompt, request_id?, title?, preview?}`。受理为 `accepted`；会话忙时可转插话 `steered` |
+| POST | `/feishu/relay/images` | 含图片的批次使用独立入口，携带 `image_count`、`image_only`、按顺序排列的会话 `attachment_ids` 及稳定的 `request_id`。503 `bridge_unavailable` 或 409 `not_admitted` 保留待发，不转文本插话；409 `image_inputs_unavailable` 表示图片未被受理，可按未查看处理 |
 | POST | `/asr/transcribe` | 上传音频并转写，需配置语音服务 |
+| GET / PUT | `/settings/model-services` | 读取或局部更新 ASR 和 Jev 连接；不回显密钥，显式 `clear_asr_api_key` / `clear_jev_api_key` 清除密钥。`jev_observe_triage` 默认 false，开启即同意向判断模型服务发送被观察消息 |
+| POST | `/triage` | 判断一批消息；观察开关关闭时不会请求上游。结果仅供观察，不拦截消息或替代审批 |
 
 飞书管理接口要求服务令牌（`EA_SERVER_API_KEY`，兼容 `EA_API_KEY`）；systemd 托管模式还需要托管文件路径，非托管模式使用已保存本机凭据。扫码注册不用于托管主机。使用前参见 [飞书接入](../feishu/)。
 

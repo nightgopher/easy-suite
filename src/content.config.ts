@@ -10,6 +10,9 @@ const blog = defineCollection({
     updatedDate: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // 系列专辑（可选）：series 为系列 id（src/lib/series.ts 注册表），seriesOrder 为章序
+    series: z.string().optional(),
+    seriesOrder: z.number().int().optional(),
   }),
 });
 

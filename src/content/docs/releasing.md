@@ -46,7 +46,7 @@ git push origin refs/tags/v0.1.1-rc.1
 1. 严格版本格式；附注 tag；HEAD 与 tag 一致；提交已进入 main；版本高于现有版本；对应 CHANGELOG 节非空。
 2. 复用完整 Verify：Go 测试/vet、Bubble Tea、Web、更新器、发布脚本、iOS 测试/构建和 Android 单测 / Lint / Debug 构建；发布还必须等待同一 SHA 的 API 31/34/35 UI 测试矩阵通过，并按 [Android 验收清单](../qa_android/) 记录候选版本和人工检查。Release build check 另在 Apple Silicon runner 构建原生客户端并执行实际 bundle 健康检查，在 Linux runner 使用一次性密钥演练签名 Release APK。
 3. 同一 SHA 在四台 Ubuntu runner 并行构建 Linux/macOS、amd64/arm64 的核心与桥接共 8 个程序，注入相同版本。各平台产物校验源码元数据，PR 再汇总校验完整核心清单。核心、桌面、Android 构建与测试在版本校验后并行开始，发布入口等待所有检查和构建成功。原生 DMG 在 Apple Silicon runner 构建，核验包版本与 tag 一致、Bundle ID 为 `com.hwj.easyagent`，并启动实际 bundle 核心检查健康响应和子进程回收。
-4. v0.21.0 起汇集 8 个核心及桥接程序、1 个原生 DMG、2 项桌面签名更新资产、1 个签名 Android APK 和 1 个 ZIP 备用包、2 个 Linux 桌面 deb、2 个 Linux 用户级自更新 tar.gz 及配套 install 脚本与签名清单、2 个服务端 deb，加上 `release.json` 与 `checksums.txt`，共 25 项资产；v0.19.2 至 v0.20.0 保留历史的 15 项，v0.19.0 至 v0.19.1 为 14 项，v0.16.0 至 v0.18.1 为 13 项。`core_only` 清单不能发布；缺少必需文件、空文件、额外旧 Electron 文件或校验失败均阻止发布。Linux 桌面 deb 由独立的 Linux runner 并行构建（amd64 直接执行包内核心校验版本，arm64 依赖同一 prepare 流水线与 deb 元数据校验），签名更新清单使用与 macOS 相同的 `MYGO_UPDATER_PRIVATE_KEY` 并在打包目录内复核签名与 URL。服务端 deb 复用核心 job 已构建并校验过 vcs 元数据的两个 Linux 二进制。Android 构建另校验应用标识、版本、最低系统版本、非 Debug 属性与固定证书指纹；ZIP 须仅包含与独立 APK 字节完全一致的 `easyagent-android.apk`。v0.51.0 起新增 MyGo Android 客户端 APK 1 项（`easyagent-mygo-android.apk`，`mygo-android` job 构建，与 Kotlin APK 并存分发；v0.53.0 起使用固定 Android 发布证书签名），达 27 项资产；此后资产变化须同步 `release.py` 清单与本段计数。
+4. v0.21.0 起汇集 8 个核心及桥接程序、1 个原生 DMG、2 项桌面签名更新资产、1 个签名 Android APK 和 1 个 ZIP 备用包、2 个 Linux 桌面 deb、2 个 Linux 用户级自更新 tar.gz 及配套 install 脚本与签名清单、2 个服务端 deb，加上 `release.json` 与 `checksums.txt`，共 25 项资产；v0.19.2 至 v0.20.0 保留历史的 15 项，v0.19.0 至 v0.19.1 为 14 项，v0.16.0 至 v0.18.1 为 13 项。`core_only` 清单不能发布；缺少必需文件、空文件、额外旧 Electron 文件或校验失败均阻止发布。Linux 桌面 deb 由独立的 Linux runner 并行构建（amd64 直接执行包内核心校验版本，arm64 依赖同一 prepare 流水线与 deb 元数据校验），签名更新清单使用与 macOS 相同的 `MYGO_UPDATER_PRIVATE_KEY` 并在打包目录内复核签名与 URL。服务端 deb 复用核心 job 已构建并校验过 vcs 元数据的两个 Linux 二进制。Android 构建另校验应用标识、版本、最低系统版本、非 Debug 属性与固定证书指纹；ZIP 须仅包含与独立 APK 字节完全一致的 `easyagent-android.apk`。v0.51.0 至 v0.61.x 期间曾并存分发 MyGo Android APK（`easyagent-mygo-android.apk`）；v0.62.0 起正式退役 MyGo Android 产物，Android 客户端统一收敛至原生 Kotlin `mobile-native/`（`easyagent-android.apk` + `easyagent-android.zip`），总资产数相应调整为 28 项；此后资产变化须同步 `release.py` 清单与本段计数。
 5. 先建草稿，上传全部资产，核对 GitHub 返回的各文件 digest，再一次性公开；已公开版本拒绝重传。失败只保留草稿供检查，不公开半套文件。
 
 发布相关脚本变更还会运行 `Release build check`：在临时仓库创建仅供测试的 tag，实际构建所有核心目标与原生桌面目标，不向 GitHub 推送测试 tag，也不创建 Release。
@@ -69,7 +69,7 @@ gh variable delete EASYAGENT_MACOS_ARM_RUNNER --repo nightgopher/easyagent
 
 ## 安装与核验
 
-macOS 桌面从 Release 下载 `easyagent-native-darwin-arm64.dmg`（Apple Silicon）。原生客户端支持签名自动更新，也可通过 DMG 手动更新；从 v0.17.2 起安装包使用固定证书签名以保留系统授权；v0.17.1 及此前公开包使用 ad hoc 测试签名。自 v0.30.1 起使用 Apple Developer ID Application 证书签名（对外用户可直接通过 Gatekeeper 安装，首次打开仍需确认一次）；公证（notarization）接入后可免除该确认。固定签名与 GitHub SHA-256 校验均不代替 Apple 的开发者认证和公证。
+macOS 桌面从 Release 下载 `easyagent-native-darwin-arm64.dmg`（Apple Silicon）。原生客户端支持签名自动更新，也可通过 DMG 手动更新；从 v0.17.2 起安装包使用固定证书签名以保留系统授权；v0.17.1 及此前公开包使用 ad hoc 测试签名。自 v0.30.1 起使用 Apple Developer ID Application 证书签名，v0.30.3 起已接入 Apple 公证（notarization），对外用户可直接通过 Gatekeeper 安装与启动。固定签名与 GitHub SHA-256 校验均不代替 Apple 的开发者认证和公证。
 
 Linux 桌面自 v0.21.0 起随正式 Release 发布：Debian/Ubuntu 服务器或桌面机直接安装 `easyagent-native-linux-<架构>.deb`（系统级安装到 /opt/easyagent，应用菜单与 `easyagent-desktop` 命令入口；运行需 libgtk-3 与 libwebkit2gtk-4.1，包依赖已声明）；偏好用户级安装或需要应用内自动更新时，下载 `easyagent-<版本>-linux-<架构>.tar.gz` 配套 `easyagent-native-install-linux-<架构>.sh`，客户端通过签名清单 `update-linux-<架构>.json` 自更新。包内 UI 可执行为 `easyagent`、核心为 `easyagent-core`（同目录），`EASYAGENT_NATIVE_CORE` 仍可显式指定核心。历史上的 native-preview 预览 Release 保留原样但不再更新。
 
@@ -131,7 +131,7 @@ Electron 的本机固定签名、自动下载重签名、自动安装和回滚�
 
 ### macOS 固定代码身份
 
-v0.17.1 及此前的公开原生包使用 ad hoc 代码签名；其身份绑定具体构建，可能使更新后的屏幕录制、辅助功能授权失效。从 v0.17.2 起正式构建使用 `desktop-native/mygo.json` 中固定的 `macos.signingIdentity` 证书指纹，由 MyGo 在生成 DMG 和签名更新归档之前签署主应用和嵌套 Helper。构建后分别校验签名及指定要求，拒绝 ad hoc 或不同证书。自 v0.30.1 起该固定身份为 Apple 的 **Developer ID Application** 证书（Team 35WYZL83HW），外部用户可直接通过 Gatekeeper 校验安装；公证（notarization）待接入，接入前用户首次打开仍需右键「打开」确认一次。
+v0.17.1 及此前的公开原生包使用 ad hoc 代码签名；其身份绑定具体构建，可能使更新后的屏幕录制、辅助功能授权失效。从 v0.17.2 起正式构建使用 `desktop-native/mygo.json` 中固定的 `macos.signingIdentity` 证书指纹，由 MyGo 在生成 DMG 和签名更新归档之前签署主应用和嵌套 Helper。构建后分别校验签名及指定要求，拒绝 ad hoc 或不同证书。自 v0.30.1 起该固定身份为 Apple 的 **Developer ID Application** 证书（Team 35WYZL83HW），v0.30.3 起已接入 Apple 公证（notarization），外部用户可直接通过 Gatekeeper 校验安装与启动。
 
 `Release` 的原生构建需要 `MACOS_CERTIFICATE`（包含私钥的 PKCS#12 文件的 Base64）和 `MACOS_CERTIFICATE_PASSWORD` 两项 Actions Secret。证书必须匹配配置中的公开指纹；私钥不进入源码、日志或发布资产。`MYGO_UPDATER_PRIVATE_KEY` 仍用于 Ed25519 更新包校验，与 macOS 代码签名证书相互独立。CI 在临时钥匙串中导入证书，构建结束后恢复搜索列表并删除临时钥匙串；不修改系统证书信任。
 

@@ -26,7 +26,7 @@ version: 1.0.0
 
 | 内容类型 | 去向（固定路径） |
 |---|---|
-| 机器相关的一切（服务部署、配置、坑、事件） | `~/Projects/personal/hwj/my-cloud-resources/machines/<机器名>.md` |
+| 机器相关的一切（服务部署、配置、坑、事件） | `~/Projects/personal/hwj/personal-vault/my-cloud-resources/machines/<机器名>.md` |
 | 新机器建档 | 同上，复制 `machines/_template.md` 起稿 |
 | 云资源清单变更（新购/释放/换 IP/域名/节点条目） | `my-cloud-resources/cloud-resources.md` |
 | 账号级信息（注册商、到期日、平台账号变更） | `my-cloud-resources/accounts.md` |
@@ -65,7 +65,7 @@ version: 1.0.0
 ### 3. 先 pull 再写
 知识库是多设备共写的，动手前必须：
 ```bash
-cd ~/Projects/personal/hwj/my-cloud-resources
+cd ~/Projects/personal/hwj/personal-vault/my-cloud-resources
 https_proxy=http://127.0.0.1:7890 http_proxy=http://127.0.0.1:7890 git pull --rebase origin main
 ```
 冲突时人工合并，保持双方内容（别的管家写的东西和你的一样重要）。

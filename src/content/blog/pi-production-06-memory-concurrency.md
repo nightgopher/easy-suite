@@ -5,7 +5,7 @@ pubDate: 2026-12-11
 tags: [pi, 记忆设计, 并发, 生产实践, 教学系列]
 series: pi-production
 seriesOrder: 6
-draft: true
+draft: false
 ---
 
 演示 Agent 的时候有个经典尴尬：上午总经理说「华南的缺口补一下，周五前给方案」，下午你问它「上次答应的补齐了吗」——它答不上来。因为「上次」发生在另一个会话里，而会话历史不是组织记忆。

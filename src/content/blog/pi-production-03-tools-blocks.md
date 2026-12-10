@@ -5,7 +5,7 @@ pubDate: 2026-12-11
 tags: [pi, 工具设计, 生产实践, 教学系列]
 series: pi-production
 seriesOrder: 3
-draft: true
+draft: false
 ---
 
 上一章把地图画完，这一章开始填最核心的一格：**工具层**。

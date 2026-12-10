@@ -5,7 +5,7 @@ pubDate: 2026-12-11
 tags: [pi, Agent 架构, 生产实践, 教学系列]
 series: pi-production
 seriesOrder: 2
-draft: true
+draft: false
 ---
 
 装好 pi，配个模型，十分钟就能在终端里聊起来。但如果这就是「生产级」，那生产也太便宜了。

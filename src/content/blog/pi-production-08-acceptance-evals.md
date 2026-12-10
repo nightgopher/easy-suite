@@ -5,7 +5,7 @@ pubDate: 2026-12-11
 tags: [pi, 评测, 验收, 生产实践, 教学系列]
 series: pi-production
 seriesOrder: 8
-draft: true
+draft: false
 ---
 
 「我试了几次，感觉挺好的。」——生产事故的序言，十有八九是这句。

@@ -5,7 +5,7 @@ pubDate: 2026-12-11
 tags: [pi, CI/CD, HTTPS, 密钥管理, 生产实践, 教学系列]
 series: pi-production
 seriesOrder: 9
-draft: true
+draft: false
 ---
 
 前面八章把系统做「对」了，这一章把它上「线」。目标形态一句话：**push 一次代码，一分钟内自动上线，全程不需要人碰服务器。** 系列到这里收尾，文末放九章全景回顾。

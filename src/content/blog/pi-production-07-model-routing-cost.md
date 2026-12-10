@@ -5,7 +5,7 @@ pubDate: 2026-12-11
 tags: [pi, 模型路由, 成本, EasyGateway, 生产实践, 教学系列]
 series: pi-production
 seriesOrder: 7
-draft: true
+draft: false
 ---
 
 Agent 上线第一周，最惊喜的是效果；第一个月，最惊喜的是账单。生产级绕不开一条经济曲线：**如果每个请求都走旗舰模型，成本随用量线性上涨，而其中大量请求根本用不着旗舰的智力。**

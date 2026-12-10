@@ -5,7 +5,7 @@ pubDate: 2026-12-11
 tags: [pi, MCP, 系统集成, 生产实践, 教学系列]
 series: pi-production
 seriesOrder: 5
-draft: true
+draft: false
 ---
 
 「我们公司已经有 ERP / 数仓 / 内部 API 了，Agent 怎么接上去？」——这是落地时被问最多的一个问题。答案分两层：**接什么**（块包装既有系统）和**怎么接**（自定义工具 vs MCP，本篇给取舍标准）。

@@ -4,10 +4,27 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { withBase, absoluteUrl } from '../../lib/site';
 import { formatDate } from '../../lib/format';
+import { SERIES } from '../../lib/series';
 
-const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const allPosts = (
+  await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)
+).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+/* 系列专辑:注册表 × 已发布文章,聚合出进度 */
+const seriesCards = Object.values(SERIES).map((def) => {
+  const posts = allPosts
+    .filter((p) => p.data.series === def.id)
+    .sort((a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0));
+  return {
+    def,
+    published: posts.length,
+    total: def.chapters.length,
+    latest: posts[posts.length - 1] ?? null,
+  };
+});
+
+/* 平铺列表只放不归属系列的散篇,系列文章在上方专辑卡里聚合 */
+const standalone = allPosts.filter((p) => !p.data.series);
 
 /* 粗略阅读时长：去空白后按 ~420 字/分钟估算 */
 function readMinutes(post: CollectionEntry<'blog'>) {
@@ -22,7 +39,7 @@ const schema = {
   url: absoluteUrl('/blog/'),
   inLanguage: 'zh-CN',
   description: 'EasyAgent 与 EasyGateway 的产品动态、使用技巧与构建思路。',
-  blogPost: posts.map((post) => ({
+  blogPost: allPosts.map((post) => ({
     '@type': 'BlogPosting',
     headline: post.data.title,
     url: absoluteUrl(`/blog/${post.id}/`),
@@ -42,38 +59,75 @@ const schema = {
       <div class="container">
         <p class="eyebrow"><span class="dot"></span>Easy Suite 博客</p>
         <h1>产品动态与技术文章</h1>
-        <p class="blog-sub">记录 EasyAgent 与 EasyGateway 的迭代进展、使用技巧与构建思路。</p>
+        <p class="blog-sub">系列专辑收录成体系的深度内容；下方为不归属系列的独立文章。</p>
       </div>
     </section>
 
-    <!-- ===== 文章列表 ===== -->
-    <section class="blog-list">
+    <!-- ===== 系列专辑 ===== -->
+    {seriesCards.length > 0 && (
+      <section class="blog-list series-section" aria-label="系列专辑">
+        <div class="container">
+          <div class="series-section-head">
+            <p class="eyebrow"><span class="dot"></span>系列专辑</p>
+            <h2>成体系的深度内容</h2>
+          </div>
+          <div class="post-grid">
+            {seriesCards.map(({ def, published, total, latest }) => (
+              <a class="post-card post-card-series" href={withBase(`/blog/series/${def.id}/`)}>
+                <div class="post-card-meta">
+                  <span class="post-card-date">
+                    <span class="tag-chip tag-chip-series">系列专辑</span>
+                    {latest && (
+                      <>
+                        <time datetime={latest.data.pubDate.toISOString()}>{formatDate(latest.data.pubDate)}</time>
+                        <span class="post-card-sep">·</span>
+                      </>
+                    )}
+                    <span>{published}/{total} 篇已发布</span>
+                  </span>
+                </div>
+                <h2>{def.title}</h2>
+                <p>{def.subtitle}</p>
+                <span class="post-card-more">查看专辑<i class="post-card-arrow">→</i></span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- ===== 独立文章列表 ===== -->
+    <section class="blog-list" aria-label="独立文章">
       <div class="container">
-        {posts.length === 0 && <p class="blog-empty">还没有文章，敬请期待。</p>}
+        <div class="series-section-head">
+          <p class="eyebrow"><span class="dot"></span>独立文章</p>
+          <h2>最新文章</h2>
+        </div>
+        {standalone.length === 0 && <p class="blog-empty">还没有独立文章,敬请期待。</p>}
         <div class="post-grid">
-          {posts.length > 0 && (
-            <a class="post-card post-card-featured" href={withBase(`/blog/${posts[0].id}/`)}>
+          {standalone.length > 0 && (
+            <a class="post-card post-card-featured" href={withBase(`/blog/${standalone[0].id}/`)}>
               <div class="post-card-main">
                 <div class="post-card-meta">
                   <span class="post-card-date">
                     <span class="tag-chip tag-chip-new">最新</span>
-                    <time datetime={posts[0].data.pubDate.toISOString()}>{formatDate(posts[0].data.pubDate)}</time>
-                    <span class="post-card-sep">·</span>约 {readMinutes(posts[0])} 分钟
+                    <time datetime={standalone[0].data.pubDate.toISOString()}>{formatDate(standalone[0].data.pubDate)}</time>
+                    <span class="post-card-sep">·</span>约 {readMinutes(standalone[0])} 分钟
                   </span>
-                  {posts[0].data.tags.length > 0 && (
+                  {standalone[0].data.tags.length > 0 && (
                     <span class="post-card-tags">
-                      {posts[0].data.tags.map((t) => <span class="tag-chip">{t}</span>)}
+                      {standalone[0].data.tags.map((t) => <span class="tag-chip">{t}</span>)}
                     </span>
                   )}
                 </div>
-                <h2>{posts[0].data.title}</h2>
-                <p>{posts[0].data.description}</p>
+                <h2>{standalone[0].data.title}</h2>
+                <p>{standalone[0].data.description}</p>
                 <span class="post-card-more">阅读全文<i class="post-card-arrow">→</i></span>
               </div>
               <div class="post-card-art" aria-hidden="true"><i class="post-card-orb"></i></div>
             </a>
           )}
-          {posts.slice(1).map((post: CollectionEntry<'blog'>) => (
+          {standalone.slice(1).map((post: CollectionEntry<'blog'>) => (
             <a class="post-card" href={withBase(`/blog/${post.id}/`)}>
               <div class="post-card-meta">
                 <span class="post-card-date">
@@ -96,3 +150,15 @@ const schema = {
     </section>
   </main>
 </Base>
+
+<style>
+  .series-section-head { margin-bottom: 18px; }
+  .series-section-head h2 { font-size: clamp(20px, 2.4vw, 26px); margin: 0 0 4px; }
+  .series-section-head .eyebrow { margin-bottom: 8px; }
+  .tag-chip-series {
+    background: rgba(96, 165, 250, 0.14);
+    color: var(--accent-gateway, #60a5fa);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+  }
+  .post-card-series { border-style: solid; }
+</style>

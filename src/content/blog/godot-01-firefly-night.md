@@ -3,6 +3,8 @@ title: Godot 入门（一）用一盏灯做出 45 秒生存游戏《萤火守夜
 description: 下载能直接运行的 Godot 4.8 工程，带小兔躲开夜灵。动手改移动速度、亮灯节奏和升级规则，再给游戏加一个提前获胜的条件。
 pubDate: 2026-12-12
 tags: [Godot, GDScript, 游戏开发, 入门教程]
+series: godot-gamedev
+seriesOrder: 1
 ---
 
 做这个小游戏时，我碰到的第一个设计问题是，小兔站着不动，居然也能赢。

@@ -3,6 +3,8 @@ title: 提示注入与 Agent 安全边界：哪些检查真的挡得住
 description: 给 Agent 配上工具审批、路径限制、危险命令识别，就安全了吗？逐项区分「安全边界」与「只是提醒」，并给出一套远程部署的加固组合。
 pubDate: 2026-12-01
 tags: [Agent 工程, 安全]
+series: easyagent-engineering
+seriesOrder: 2
 ---
 
 EasyAgent 能读写文件、执行命令，把这样的程序跑在你自己的机器上，第一个要回答的问题就是：**模型被骗了怎么办？**

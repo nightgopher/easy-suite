@@ -3,6 +3,8 @@ title: 跨设备写代码到一半怎么接力？EasyAgent 的 /handoff 与本�
 description: 在家攒了 5 个本地 commit 却连不上公司 GitLab，换到公司电脑怎么无缝接着干？拆解 EasyAgent v0.61.1「定向交接单 + git bundle/patch 附件传输」的两步设计与安全边界。
 pubDate: 2026-12-05
 tags: [EasyAgent, 工程实践]
+series: easyagent-engineering
+seriesOrder: 5
 ---
 
 写代码时遇到过一个很现实的卡点：在家用 Mac 让 Agent 改了半天，测试全绿，本地攒了 5 个 commit，准备收尾时发现公司内网连不上、GitLab 整站 504，必须切到公司电脑继续。

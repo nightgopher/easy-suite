@@ -23,7 +23,21 @@ function readMinutes(body?: string) {
   return Math.max(1, Math.round(chars / 420));
 }
 
-const published = def.chapters.filter((c) => postByOrder.has(c.order)).length;
+const chapterOrders = new Set(def.chapters.map((c) => c.order));
+const extraChapters = posts
+  .filter((p) => p.data.seriesOrder && !chapterOrders.has(p.data.seriesOrder))
+  .map((p) => ({
+    order: p.data.seriesOrder!,
+    title: p.data.title,
+    description: p.data.description,
+  }));
+const allChapters = [...def.chapters, ...extraChapters].sort((a, b) => a.order - b.order);
+const published = allChapters.filter((c) => postByOrder.has(c.order)).length;
+const progressLabel = def.ongoing
+  ? `已发布 ${published} 篇 · 持续更新`
+  : published === allChapters.length
+    ? `${published}/${allChapters.length} 篇已完结`
+    : `${published}/${allChapters.length} 篇已发布`;
 const canonical = absoluteUrl(`/blog/series/${def.id}/`);
 const schema = {
   '@context': 'https://schema.org',
@@ -48,7 +62,7 @@ const schema = {
   <main>
     <section class="blog-hero">
       <div class="container">
-        <p class="eyebrow"><span class="dot"></span>系列专辑 · {published}/{def.chapters.length} 篇已发布</p>
+        <p class="eyebrow"><span class="dot"></span>{def.badge ?? '系列专题'} · {progressLabel}</p>
         <h1>{def.title}</h1>
         <p class="blog-sub">{def.subtitle}</p>
       </div>
@@ -60,13 +74,13 @@ const schema = {
           <p>{def.intro}</p>
           {def.repo && (
             <p class="series-repo">
-              <a href={def.repo.url} target="_blank" rel="noopener">{def.repo.label} ↗</a>
+              <a href={def.repo.url} target="_blank" rel="noopener">配套仓库：{def.repo.label} ↗</a>
             </p>
           )}
         </div>
 
         <ol class="series-list">
-          {def.chapters.map((chapter) => {
+          {allChapters.map((chapter) => {
             const post = postByOrder.get(chapter.order);
             return post ? (
               <li class="series-item">

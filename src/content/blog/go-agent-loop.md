@@ -3,6 +3,8 @@ title: 用 Go 写一个 Agent 循环：对话、工具调用与事件流
 description: EasyAgent 的桌面、Android、Web、TUI、飞书五种形态共享同一个 Agent 循环。拆解它的双层结构、事件流设计与流式终态契约。
 pubDate: 2026-12-01
 tags: [Agent 工程, 构建思路]
+series: easyagent-engineering
+seriesOrder: 1
 ---
 
 「Agent 循环」是所有 AI 编程助手的发动机：把用户输入发给模型，模型要调工具就执行工具，结果喂回去，直到模型给出最终回答。

@@ -3,6 +3,8 @@ title: 从零写一个 Agent 技能：拆解微信读书助手
 description: 技能就是一个 SKILL.md 加若干参考文档。以微信读书助手为样本，拆解 description 怎么写才会被触发、few-shot 怎么给、坑怎么沉淀成规则。
 pubDate: 2026-12-01
 tags: [使用技巧, Agent 工程]
+series: easyagent-engineering
+seriesOrder: 3
 ---
 
 Agent 技能（Skill）听起来玄，拆开看就是**一个目录、一份 SKILL.md、可选的参考文档和脚本**。没有框架、没有注册中心：把目录放进技能目录（个人级 `~/.agents/skills/`，兼容 `~/.claude/skills/`；项目级 `<workspace>/.agents/skills/`，优先级更高），下一轮对话自动生效。

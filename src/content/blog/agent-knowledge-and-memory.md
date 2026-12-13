@@ -3,6 +3,8 @@ title: Agent 知识库与独立记忆怎么管？EasyAgent + Quiet.md 的三层�
 description: 为什么把「本地知识来源」和「Agent 独立记忆」分开？为什么知识来源默认只读？拆解 EasyAgent v0.62.3 的三层知识模型、两级写入授权与 Quiet.md 一键联动工作流。
 pubDate: 2026-12-06
 tags: [EasyAgent, 知识管理, 工程实践]
+series: easyagent-engineering
+seriesOrder: 6
 ---
 
 给 AI Agent 接个人知识库，用久了很容易踩进两个坑：

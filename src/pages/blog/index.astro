@@ -10,15 +10,22 @@ const allPosts = (
   await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft)
 ).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
-/* 系列专辑:注册表 × 已发布文章,聚合出进度 */
+/* 系列专题:注册表 × 已发布文章,聚合出进度 */
 const seriesCards = Object.values(SERIES).map((def) => {
   const posts = allPosts
     .filter((p) => p.data.series === def.id)
     .sort((a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0));
+  const total = Math.max(def.chapters.length, posts.length);
+  const statusText = def.ongoing
+    ? `${posts.length} 篇 · 持续更新`
+    : posts.length === total
+      ? `${posts.length}/${total} 篇已完结`
+      : `${posts.length}/${total} 篇已发布`;
   return {
     def,
     published: posts.length,
-    total: def.chapters.length,
+    total,
+    statusText,
     latest: posts[posts.length - 1] ?? null,
   };
 });
@@ -58,47 +65,42 @@ const schema = {
     <section class="blog-hero">
       <div class="container">
         <p class="eyebrow"><span class="dot"></span>EasyAgent 博客</p>
-        <h1>产品动态与技术文章</h1>
-        <p class="blog-sub">系列专辑收录成体系的深度内容；下方为不归属系列的独立文章。</p>
+        <h1>专题与技术文章</h1>
+        <p class="blog-sub">按专题持续沉淀成体系的工程实践——从用 pi 造生产级 Agent、从零构建 EasyAgent，到 Godot 游戏开发实战；下方为独立随笔与案例。</p>
       </div>
     </section>
 
-    <!-- ===== 系列专辑 ===== -->
+    <!-- ===== 系列专题 ===== -->
     {seriesCards.length > 0 && (
-      <section class="blog-list series-section" aria-label="系列专辑">
+      <section class="blog-list series-section" aria-label="系列专题">
         <div class="container">
           <div class="series-section-head">
-            <p class="eyebrow"><span class="dot"></span>系列专辑</p>
-            <h2>成体系的深度内容</h2>
+            <p class="eyebrow"><span class="dot"></span>系列专题 · {seriesCards.length} 个专栏</p>
+            <h2>按专题系统阅读</h2>
           </div>
-          <div class="post-grid">
-            {seriesCards.map(({ def, published, total, latest }) => (
-              <a class="post-card post-card-series post-card-series-featured" href={withBase(`/blog/series/${def.id}/`)}>
-                <div class="post-card-main">
+          <div class="series-grid">
+            {seriesCards.map(({ def, statusText, latest }) => {
+              const accent = def.accent ?? 'gateway';
+              return (
+                <a class={`post-card series-card series-accent-${accent}`} href={withBase(`/blog/series/${def.id}/`)}>
                   <div class="post-card-meta">
-                    <span class="post-card-date">
-                      <span class="tag-chip tag-chip-series">系列专辑</span>
-                      {latest && (
-                        <>
-                          <time datetime={latest.data.pubDate.toISOString()}>{formatDate(latest.data.pubDate)}</time>
-                          <span class="post-card-sep">·</span>
-                        </>
-                      )}
-                      <span>{published === total ? `${published}/${total} 篇已完结` : `${published}/${total} 篇已发布`}</span>
-                    </span>
+                    <span class={`tag-chip tag-chip-${accent}`}>{def.badge ?? '系列专题'}</span>
+                    <span class="series-status-text">{statusText}</span>
                   </div>
                   <h2>{def.title}</h2>
                   <p class="series-card-sub">{def.subtitle}</p>
                   <p>{def.intro}</p>
-                  <span class="post-card-more">查看全部 {total} 章<i class="post-card-arrow">→</i></span>
-                </div>
-                <div class="series-card-side" aria-hidden="true">
-                  <span class="series-card-num">{published}/{total}</span>
-                  <span class="series-card-label">全动手章节 · 附线上源码</span>
-                  {def.repo && <span class="series-card-repo">{def.repo.label}</span>}
-                </div>
-              </a>
-            ))}
+                  <div class="series-card-foot">
+                    {latest && (
+                      <span class="series-updated">
+                        更新于 <time datetime={latest.data.pubDate.toISOString()}>{formatDate(latest.data.pubDate)}</time>
+                      </span>
+                    )}
+                    <span class="post-card-more">进入专题<i class="post-card-arrow">→</i></span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -160,71 +162,90 @@ const schema = {
 </Base>
 
 <style>
+  .series-section { padding-bottom: 36px; }
   .series-section-head { margin-bottom: 18px; }
   .series-section-head h2 { font-size: clamp(20px, 2.4vw, 26px); margin: 0 0 4px; }
   .series-section-head .eyebrow { margin-bottom: 8px; }
-  .tag-chip-series {
+
+  .series-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .series-card {
+    height: 100%;
+  }
+  .series-card .post-card-meta {
+    justify-content: space-between;
+  }
+  .series-status-text {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+  }
+  .tag-chip-gateway {
     background: rgba(157, 180, 255, 0.14);
     color: var(--accent-gateway, #9db4ff);
     border: 1px solid rgba(157, 180, 255, 0.32);
   }
-  .post-card-series { border-style: solid; }
-  .post-card-series-featured {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: stretch;
-    gap: 28px;
-    padding: 28px 30px;
+  .tag-chip-agent {
+    background: var(--accent-agent-dim);
+    color: var(--accent-agent);
+    border: 1px solid rgba(130, 213, 202, 0.32);
   }
-  .post-card-series-featured::before {
-    width: 76px;
-    opacity: 0.9;
+  .tag-chip-warm {
+    background: rgba(231, 197, 131, 0.14);
+    color: #e7c583;
+    border: 1px solid rgba(231, 197, 131, 0.32);
+  }
+  .series-accent-gateway::before {
     background: linear-gradient(90deg, var(--accent-gateway), rgba(157, 180, 255, 0));
   }
-  .post-card-series-featured .post-card-main {
-    flex: 1 1 auto;
-    min-width: 0;
+  .series-accent-gateway:hover {
+    border-color: rgba(157, 180, 255, 0.45);
+  }
+  .series-accent-gateway .series-card-sub,
+  .series-accent-gateway .post-card-more {
+    color: var(--accent-gateway);
+  }
+  .series-accent-agent .series-card-sub {
+    color: var(--accent-agent);
+  }
+  .series-accent-warm::before {
+    background: linear-gradient(90deg, #e7c583, rgba(231, 197, 131, 0));
+  }
+  .series-accent-warm:hover {
+    border-color: rgba(231, 197, 131, 0.45);
+  }
+  .series-accent-warm .series-card-sub,
+  .series-accent-warm .post-card-more {
+    color: #e7c583;
+  }
+  .series-card-sub {
+    font-size: 13px !important;
+    flex-grow: 0 !important;
+    -webkit-line-clamp: 2 !important;
+    line-clamp: 2 !important;
+  }
+  .series-card-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-subtle);
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
     gap: 10px;
   }
-  .post-card-series-featured h2 { font-size: 22px; }
-  .series-card-sub {
-    font-size: 13.5px !important;
-    color: var(--accent-gateway, #9db4ff) !important;
-    flex-grow: 0 !important;
-    -webkit-line-clamp: 1 !important;
-  }
-  .series-card-side {
-    flex: 0 0 220px;
-    border-left: 1px solid var(--border-subtle);
-    padding-left: 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
-  }
-  .series-card-num {
-    font-family: var(--font-mono);
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--accent-gateway, #9db4ff);
-    line-height: 1.15;
-  }
-  .series-card-label {
-    font-size: 13px;
-    color: var(--text-secondary);
-  }
-  .series-card-repo {
+  .series-card-foot .post-card-more { margin-top: 0; }
+  .series-updated {
     font-family: var(--font-mono);
     font-size: 11.5px;
     color: var(--text-tertiary);
-    margin-top: 4px;
-    word-break: break-all;
   }
-  @media (max-width: 780px) {
-    .post-card-series-featured { flex-direction: column; gap: 18px; padding: 24px; }
-    .series-card-side { border-left: none; border-top: 1px solid var(--border-subtle); padding-left: 0; padding-top: 16px; flex: none; }
+  @media (max-width: 1000px) {
+    .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .series-grid { grid-template-columns: 1fr; }
   }
 </style>

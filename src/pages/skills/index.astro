@@ -30,21 +30,6 @@ interface CategoryDef {
 
 const CATEGORIES: CategoryDef[] = [
   {
-    id: 'ego-lite',
-    label: 'Ego Lite 自动化',
-    ids: ['chatgpt-web-research', 'easymage', 'x-digest', 'x-follow', 'x-reply', 'linuxdo-digest'],
-  },
-  {
-    id: 'media',
-    label: '音视频与图像',
-    ids: ['asr', 'tts', 'image-provider', 'videocut', 'video-analyze', 'vertex-video-reader', 'short-drama-pipeline'],
-  },
-  {
-    id: 'content',
-    label: '内容与自媒体',
-    ids: ['mp-weixin-ops', 'content-adapt', 'content-repurposer', 'short-video-replicator'],
-  },
-  {
     id: 'dev',
     label: '研发与架构',
     ids: ['impeccable', 'drawio-skill', 'code-review-expert', 'refactor-assistant', 'prompt-engineer'],
@@ -53,6 +38,21 @@ const CATEGORIES: CategoryDef[] = [
     id: 'office',
     label: '办公与知识',
     ids: ['butler', 'butler-archive', 'weread-skills', 'officecli-docx', 'stock-analysis'],
+  },
+  {
+    id: 'content',
+    label: '内容与自媒体',
+    ids: ['mp-weixin-ops', 'content-adapt', 'content-repurposer', 'short-video-replicator'],
+  },
+  {
+    id: 'media',
+    label: '音视频与图像',
+    ids: ['asr', 'tts', 'image-provider', 'videocut', 'video-analyze', 'vertex-video-reader', 'short-drama-pipeline'],
+  },
+  {
+    id: 'ego-lite',
+    label: '浏览器自动化',
+    ids: ['chatgpt-web-research', 'easymage', 'x-digest', 'x-follow', 'x-reply', 'linuxdo-digest'],
   },
 ];
 
@@ -220,7 +220,7 @@ const canonical = absoluteUrl('/skills/');
     <div class="skills-grid" id="skills-grid">
       {all.map((e) => {
         const slug = `${e.kind === 'prompt' ? 'prompt-' : ''}${e.id}`;
-        const cmd = e.installCommand ?? (e.kind === 'prompt' ? `custom-skills use ${e.id}` : '');
+        const cmd = e.installCommand ?? '';
         const searchBlob = [
           e.id,
           e.name,

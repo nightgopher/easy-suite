@@ -1,10 +1,11 @@
 # EasyAgent
 
-> An open-source agent for investigating bugs, editing code, organizing information and following up on tasks from desktop, Android or Feishu.
+> An open-source agent workbench and production engineering practice for investigating bugs, editing code, organizing workflows, and building Agent-friendly business systems.
 
-## Product
+## Product & Practice
 
 - **EasyAgent**: Personal AI coding assistant and agent workbench written in Go. Supports native desktop (MyGo for macOS, Windows, Linux), Android (Kotlin / Jetpack Compose), Web workspace, terminal TUI, Feishu bot integration, MCP (stdio / Streamable HTTP / SSE / OAuth), and a reusable Go SDK (`sdk/`).
+- **Production Agent Practice (pi series + agent-symbiosis)**: A 9-chapter hands-on engineering guide on building Agent-friendly production systems on top of the minimal `pi` core — covering typed capability blocks, server-bound tool authorization, legacy system integration, externalized ledger memory, model routing, acceptance evals, and CI/CD delivery.
 
 ## Quick Install
 
@@ -13,13 +14,15 @@
 
 ## Key Pages & Documentation
 
-- [Homepage](https://hwj123hwj.asia/): Product overview, desktop screenshots, and practical examples
-- [Download Center](https://hwj123hwj.asia/download/): Installers for macOS, Linux, Android, and servers
-- [EasyAgent Configuration](https://hwj123hwj.asia/docs/config/): Environment variables (`EA_*`), providers, EasyCode login, tool permissions
+- [Homepage](https://hwj123hwj.asia/): EasyAgent overview, production Agent practice, and real-world cases
+- [Production Agent Series (pi)](https://hwj123hwj.asia/blog/series/pi-production/): 9-chapter hands-on guide to building Agent-friendly production systems
+- [Download Center](https://hwj123hwj.asia/download/): Installers for macOS, Linux, Windows, Android, and servers
+- [EasyAgent Configuration](https://hwj123hwj.asia/docs/config/): Environment variables (`EA_*`), providers, login, tool permissions
 - [Skills Market](https://hwj123hwj.asia/skills/): Browse and install Agent skills (`~/.agents/skills`)
 - [Blog](https://hwj123hwj.asia/blog/): Release notes and engineering articles
 
 ## Repositories
 
 - [nightgopher/easyagent](https://github.com/nightgopher/easyagent)
+- [nightgopher/agent-symbiosis](https://github.com/nightgopher/agent-symbiosis)
 - [nightgopher/easy-suite](https://github.com/nightgopher/easy-suite)

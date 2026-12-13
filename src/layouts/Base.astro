@@ -66,13 +66,11 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
       <span class="brand-text">Easy<em>Agent</em></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="站内导航">
-      <a href={withBase('/#easyagent')} class="link-agent">产品演示</a>
-      <a href={withBase('/#cases')}>使用场景</a>
+      <a href={withBase('/blog/series/pi-production/')} class={pagePath.startsWith('/blog/series') ? 'active link-gateway' : 'link-gateway'}>生产实践</a>
       <a href={withBase('/download/')} class={pagePath.startsWith('/download') ? 'active' : undefined}>下载</a>
       <a href={withBase('/skills/')} class={pagePath.startsWith('/skills') ? 'active' : undefined}>技能</a>
-      <a href={withBase('/stats/')} class={pagePath.startsWith('/stats') ? 'active' : undefined}>看板</a>
       <a href={withBase('/docs/')} class={pagePath.startsWith('/docs') ? 'active' : undefined}>文档</a>
-      <a href={withBase('/blog/')} class={pagePath.startsWith('/blog') ? 'active' : undefined}>博客</a>
+      <a href={withBase('/blog/')} class={pagePath.startsWith('/blog') && !pagePath.startsWith('/blog/series') ? 'active' : undefined}>博客</a>
       <a href={withBase('/feedback/')} class={pagePath.startsWith('/feedback') ? 'active' : undefined}>反馈</a>
     </nav>
     <div class="nav-actions">
@@ -94,13 +92,14 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
   <div class="container footer-grid">
     <div class="footer-brand">
       <span class="brand-text">Easy<em>Agent</em></span>
-      <p>用 Agent 解决实际问题。<br>由 <a href="https://github.com/nightgopher" target="_blank" rel="noopener">@nightgopher</a> 维护。</p>
+      <p>开源 Agent 工作台与生产级 Agent 工程实践。<br>由 <a href="https://github.com/nightgopher" target="_blank" rel="noopener">@nightgopher</a> 维护。</p>
     </div>
     <div class="footer-col">
-      <h4>项目</h4>
-      <a href={withBase('/download/')}>下载页</a>
+      <h4>项目与实践</h4>
+      <a href={withBase('/download/')}>下载 EasyAgent</a>
+      <a href={withBase('/blog/series/pi-production/')}>用 pi 构建生产级 Agent</a>
       <a href="https://github.com/nightgopher/easyagent" target="_blank" rel="noopener">EasyAgent 仓库</a>
-      <a href="https://github.com/nightgopher/easyagent/releases/latest" target="_blank" rel="noopener">EasyAgent Releases</a>
+      <a href="https://github.com/nightgopher/agent-symbiosis" target="_blank" rel="noopener">agent-symbiosis 样板</a>
     </div>
     <div class="footer-col">
       <h4>文档</h4>
@@ -207,7 +206,7 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
   });
 
   /* ---- 版本号在线刷新（GitHub API，失败时保留写死的兜底值） ---- */
-  const FALLBACK: Record<string, string> = { easyagent: "v0.38.0" };
+  const FALLBACK: Record<string, string> = { easyagent: "v0.57.0" };
   document.querySelectorAll("[data-repo]").forEach((el) => {
     const repo = el.getAttribute("data-repo");
     if (!repo || !FALLBACK[repo]) return;

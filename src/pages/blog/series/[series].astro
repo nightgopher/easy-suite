@@ -121,20 +121,33 @@ const schema = {
     flex-direction: column;
     gap: 12px;
   }
+  .series-item { display: block; }
   .series-item-link {
     display: flex;
     align-items: flex-start;
     gap: 16px;
     padding: 18px 20px;
-    border: 1px solid var(--border, #262b36);
+    border: 1px solid var(--border-subtle, #223636);
     border-radius: 12px;
-    background: var(--surface, #171a21);
+    background: var(--bg-tertiary, #1a2c2d);
     color: inherit;
     text-decoration: none;
-    transition: border-color .16s ease, transform .16s ease;
+    transition: border-color .16s ease, transform .16s ease, background .16s ease;
   }
-  .series-item-link:hover { border-color: var(--accent-agent, #34d399); transform: translateY(-1px); }
-  .series-item { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; border: 1px dashed var(--border, #262b36); border-radius: 12px; opacity: .75; }
+  .series-item-link:hover {
+    border-color: rgba(130, 213, 202, 0.45);
+    background: var(--bg-hover, #213333);
+    transform: translateY(-1px);
+  }
+  .series-item-planned {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 1px dashed var(--border, #2a4142);
+    border-radius: 12px;
+    opacity: .72;
+  }
   .series-order {
     font-family: var(--font-mono, monospace);
     font-size: 20px;

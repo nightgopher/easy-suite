@@ -281,6 +281,8 @@ code {
 }
 .chip .ver { color: var(--text-primary); font-weight: 500; }
 .chip-dim { color: var(--text-tertiary); }
+.chip-link { transition: border-color 0.2s, color 0.2s; }
+.chip-link:hover { border-color: rgba(157, 180, 255, 0.45); color: var(--text-primary); }
 
 /* Hero 右侧控制台 */
 
@@ -485,6 +487,9 @@ code {
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
+.feature-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
 
 .card {
   background: var(--bg-tertiary);
@@ -605,6 +610,84 @@ code {
 .card-links a:hover { color: var(--text-primary); }
 .product-agent .card-links a:hover { color: var(--accent-agent); }
 .product-gateway .card-links a:hover { color: var(--accent-gateway); }
+
+/* ---------- 生产实践（pi 专辑） ---------- */
+
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+.practice-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-tertiary);
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.practice-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22px;
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-gateway), rgba(157, 180, 255, 0));
+  opacity: 0.7;
+  transition: width 0.2s ease, opacity 0.2s ease;
+}
+.practice-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(157, 180, 255, 0.45);
+  background: var(--bg-hover);
+}
+.practice-card:hover::before { width: 76px; opacity: 1; }
+.practice-step {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--accent-gateway);
+}
+.practice-card h3 {
+  font-size: 16.5px;
+  color: var(--text-primary);
+  margin: 0;
+}
+.practice-card p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0;
+  flex: 1;
+}
+.practice-more {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--accent-gateway);
+}
+.practice-cta-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 18px;
+}
+.practice-text-link {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  border-bottom: 1px dashed var(--border-strong);
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.practice-text-link:hover {
+  color: var(--accent-gateway);
+  border-bottom-color: var(--accent-gateway);
+}
 
 /* ---------- 协同 ---------- */
 
@@ -888,6 +971,8 @@ code {
   .hero { padding-top: 130px; }
   .hero-sub { max-width: none; }
   .feature-grid { grid-template-columns: repeat(2, 1fr); }
+  .feature-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .practice-grid { grid-template-columns: 1fr; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 26px 18px; }
   .synergy-grid { grid-template-columns: 1fr; }
   .faq-grid { grid-template-columns: 1fr; }
@@ -913,6 +998,7 @@ code {
   .hero-cta .btn { flex: 1; justify-content: center; }
 
   .feature-grid { grid-template-columns: 1fr; }
+  .feature-grid-3 { grid-template-columns: 1fr; }
   .card-cta { grid-template-columns: 1fr; }
   .cta-info .card-links { flex-direction: row; gap: 8px 18px; }
   .stats-grid { grid-template-columns: 1fr 1fr; padding: 26px 20px; }

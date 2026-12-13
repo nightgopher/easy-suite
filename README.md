@@ -1,14 +1,14 @@
-# Easy Suite
+# EasyAgent 官网（easy-suite）
 
-EasyAgent 与 EasyGateway 的官方网站（Astro 静态站点）：
+EasyAgent 官方网站、技能市场与生产级 Agent 工程实践站（Astro 静态站点）：
 
 - **主站（EdgeOne Pages，国内直连免备案）**：**https://hwj123hwj.asia/**（同时绑定 `https://www.hwj123hwj.asia/`）
 - **镜像（GitHub Pages）**：https://nightgopher.github.io/easy-suite/
 
-- [EasyAgent](https://github.com/nightgopher/easyagent) — Go 驱动的个人 AI 编程助手与 Agent 工作台（桌面 / Android / Web / TUI / 飞书 / MCP）
-- [EasyGateway](https://github.com/nightgopher/easygateway) — 个人 AI 基础设施网关（三协议兼容、能力调度、账号渠道、技能中心、记忆与助理）
-
-官网自带博客（`/blog/`，产品动态与技术文章）与 RSS 订阅（`/rss.xml`）。
+核心承载内容：
+- [EasyAgent](https://github.com/nightgopher/easyagent) — Go 驱动的开源个人 AI 编程助手与 Agent 工作台（桌面 / Android / Web / TUI / 飞书 / MCP）
+- [用 pi 构建生产级 Agent](/blog/series/pi-production/) × [agent-symbiosis](https://github.com/nightgopher/agent-symbiosis) — 构建 Agent 友好业务系统的九章实战与开源样板
+- 技能市场（`/skills/`，本体同仓维护于 `skills/`）、文档中心（`/docs/`）、博客（`/blog/`）与 RSS 订阅（`/rss.xml`）
 
 ## 结构
 

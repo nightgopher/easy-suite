@@ -73,22 +73,30 @@ const schema = {
           </div>
           <div class="post-grid">
             {seriesCards.map(({ def, published, total, latest }) => (
-              <a class="post-card post-card-series" href={withBase(`/blog/series/${def.id}/`)}>
-                <div class="post-card-meta">
-                  <span class="post-card-date">
-                    <span class="tag-chip tag-chip-series">系列专辑</span>
-                    {latest && (
-                      <>
-                        <time datetime={latest.data.pubDate.toISOString()}>{formatDate(latest.data.pubDate)}</time>
-                        <span class="post-card-sep">·</span>
-                      </>
-                    )}
-                    <span>{published}/{total} 篇已发布</span>
-                  </span>
+              <a class="post-card post-card-series post-card-series-featured" href={withBase(`/blog/series/${def.id}/`)}>
+                <div class="post-card-main">
+                  <div class="post-card-meta">
+                    <span class="post-card-date">
+                      <span class="tag-chip tag-chip-series">系列专辑</span>
+                      {latest && (
+                        <>
+                          <time datetime={latest.data.pubDate.toISOString()}>{formatDate(latest.data.pubDate)}</time>
+                          <span class="post-card-sep">·</span>
+                        </>
+                      )}
+                      <span>{published === total ? `${published}/${total} 篇已完结` : `${published}/${total} 篇已发布`}</span>
+                    </span>
+                  </div>
+                  <h2>{def.title}</h2>
+                  <p class="series-card-sub">{def.subtitle}</p>
+                  <p>{def.intro}</p>
+                  <span class="post-card-more">查看全部 {total} 章<i class="post-card-arrow">→</i></span>
                 </div>
-                <h2>{def.title}</h2>
-                <p>{def.subtitle}</p>
-                <span class="post-card-more">查看专辑<i class="post-card-arrow">→</i></span>
+                <div class="series-card-side" aria-hidden="true">
+                  <span class="series-card-num">{published}/{total}</span>
+                  <span class="series-card-label">全动手章节 · 附线上源码</span>
+                  {def.repo && <span class="series-card-repo">{def.repo.label}</span>}
+                </div>
               </a>
             ))}
           </div>
@@ -156,9 +164,67 @@ const schema = {
   .series-section-head h2 { font-size: clamp(20px, 2.4vw, 26px); margin: 0 0 4px; }
   .series-section-head .eyebrow { margin-bottom: 8px; }
   .tag-chip-series {
-    background: rgba(96, 165, 250, 0.14);
-    color: var(--accent-gateway, #60a5fa);
-    border: 1px solid rgba(96, 165, 250, 0.3);
+    background: rgba(157, 180, 255, 0.14);
+    color: var(--accent-gateway, #9db4ff);
+    border: 1px solid rgba(157, 180, 255, 0.32);
   }
   .post-card-series { border-style: solid; }
+  .post-card-series-featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 28px;
+    padding: 28px 30px;
+  }
+  .post-card-series-featured::before {
+    width: 76px;
+    opacity: 0.9;
+    background: linear-gradient(90deg, var(--accent-gateway), rgba(157, 180, 255, 0));
+  }
+  .post-card-series-featured .post-card-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .post-card-series-featured h2 { font-size: 22px; }
+  .series-card-sub {
+    font-size: 13.5px !important;
+    color: var(--accent-gateway, #9db4ff) !important;
+    flex-grow: 0 !important;
+    -webkit-line-clamp: 1 !important;
+  }
+  .series-card-side {
+    flex: 0 0 220px;
+    border-left: 1px solid var(--border-subtle);
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+  .series-card-num {
+    font-family: var(--font-mono);
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--accent-gateway, #9db4ff);
+    line-height: 1.15;
+  }
+  .series-card-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+  .series-card-repo {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-tertiary);
+    margin-top: 4px;
+    word-break: break-all;
+  }
+  @media (max-width: 780px) {
+    .post-card-series-featured { flex-direction: column; gap: 18px; padding: 24px; }
+    .series-card-side { border-left: none; border-top: 1px solid var(--border-subtle); padding-left: 0; padding-top: 16px; flex: none; }
+  }
 </style>

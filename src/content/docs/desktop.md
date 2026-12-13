@@ -5,7 +5,7 @@ EasyAgent 的唯一维护中桌面客户端是 `desktop-native/`，使用 Go / M
 ## 快速上手
 
 1. **安装应用**：Apple Silicon Mac 从 GitHub Release 下载 `easyagent-native-darwin-arm64.dmg`，拖入 `/Applications/EasyAgent.app` 启动。应用内置签名自更新，可在「设置」中检查更新或开启后台下载（存在活动任务、待审批操作或未保存文件时会阻止退出与更新重启）。
-2. **连接模型**：打开后默认连接「此 Mac」本地核心；进入「设置 → 模型连接」填入 OpenAI / Anthropic / 智谱等 API 密钥，或接入本地/远程 EasyGateway（`http://localhost:4001`）。模型配置也支持沿用 CLI 默认值，详见[配置说明](../config/)。
+2. **连接模型**：打开后默认连接「此 Mac」本地核心；进入「设置 → 模型连接」填入 OpenAI / Anthropic / 智谱等 API 密钥，或接入本地/远程 模型网关（`http://localhost:4001`）。模型配置也支持沿用 CLI 默认值，详见[配置说明](../config/)。
 3. **开始对话**：选择工作区目录即可开始编程或日常协作；如需在终端直接使用 `easyagent` 命令，可在「设置 → 通用 → 命令行」一键安装。
 
 ## 核心功能一览

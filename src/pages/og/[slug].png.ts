@@ -26,7 +26,12 @@ function titleWeight(text: string) {
 
 export const getStaticPaths: GetStaticPaths = async () => {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  return [
+    { params: { slug: 'easyagent' }, props: { home: true, post: { data: {
+      title: '用 Agent 解决手头的实际问题', tags: ['排查故障', '整理资料', '跟进任务'],
+    } } } },
+    ...posts.map((post) => ({ params: { slug: post.id }, props: { post } })),
+  ];
 };
 
 export const GET: APIRoute = async ({ props }) => {
@@ -105,7 +110,7 @@ export const GET: APIRoute = async ({ props }) => {
                                   letterSpacing: '7px',
                                   color: '#82d5ca',
                                 },
-                                children: 'EASY SUITE 博客',
+                                children: props.home ? 'EasyAgent' : 'EASYAGENT 博客',
                               },
                             },
                           ],
@@ -157,7 +162,7 @@ export const GET: APIRoute = async ({ props }) => {
                         type: 'div',
                         props: {
                           style: { display: 'flex', fontSize: '25px', color: '#8fa79b' },
-                          children: 'hwj123hwj.asia/blog',
+                          children: props.home ? 'hwj123hwj.asia' : 'hwj123hwj.asia/blog',
                         },
                       },
                     ],

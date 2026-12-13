@@ -33,10 +33,10 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
 <meta name="description" content={description}>
 <link rel="canonical" href={canonical}>
 <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')}>
-<link rel="alternate" type="application/rss+xml" title="Easy Suite 博客" href={withBase('/rss.xml')}>
+<link rel="alternate" type="application/rss+xml" title="EasyAgent 博客" href={withBase('/rss.xml')}>
 <meta name="generator" content={Astro.generator}>
 <meta property="og:type" content={ogType}>
-<meta property="og:site_name" content="Easy Suite">
+<meta property="og:site_name" content="EasyAgent">
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={canonical}>
@@ -59,15 +59,15 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
 <!-- ===== 导航 ===== -->
 <header class="nav" id="top">
   <div class="container nav-inner">
-    <a class="brand" href={withBase('/')} aria-label="Easy Suite 首页">
+    <a class="brand" href={withBase('/')} aria-label="EasyAgent 首页">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H20v13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 6.5V17a3 3 0 0 0 3 3h13a0 0 0 0 1 0 0 3 3 0 0 0-3-3H7a3 3 0 0 0-3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".55"/></svg>
       </span>
-      <span class="brand-text">Easy<em>Suite</em></span>
+      <span class="brand-text">Easy<em>Agent</em></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="站内导航">
-      <a href={withBase('/#easyagent')} class="link-agent">EasyAgent</a>
-      <a href={withBase('/#easygateway')} class="link-gateway">EasyGateway</a>
+      <a href={withBase('/#easyagent')} class="link-agent">产品演示</a>
+      <a href={withBase('/#cases')}>使用场景</a>
       <a href={withBase('/download/')} class={pagePath.startsWith('/download') ? 'active' : undefined}>下载</a>
       <a href={withBase('/skills/')} class={pagePath.startsWith('/skills') ? 'active' : undefined}>技能</a>
       <a href={withBase('/stats/')} class={pagePath.startsWith('/stats') ? 'active' : undefined}>看板</a>
@@ -93,16 +93,14 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
 <footer class="footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <span class="brand-text">Easy<em>Suite</em></span>
-      <p>Go 驱动的个人 AI 基础设施。<br>由 <a href="https://github.com/nightgopher" target="_blank" rel="noopener">@nightgopher</a> 维护。</p>
+      <span class="brand-text">Easy<em>Agent</em></span>
+      <p>用 Agent 解决实际问题。<br>由 <a href="https://github.com/nightgopher" target="_blank" rel="noopener">@nightgopher</a> 维护。</p>
     </div>
     <div class="footer-col">
       <h4>项目</h4>
       <a href={withBase('/download/')}>下载页</a>
       <a href="https://github.com/nightgopher/easyagent" target="_blank" rel="noopener">EasyAgent 仓库</a>
       <a href="https://github.com/nightgopher/easyagent/releases/latest" target="_blank" rel="noopener">EasyAgent Releases</a>
-      <a href="https://github.com/nightgopher/easygateway" target="_blank" rel="noopener">EasyGateway 仓库</a>
-      <a href="https://github.com/nightgopher/easygateway/releases/latest" target="_blank" rel="noopener">EasyGateway Releases</a>
     </div>
     <div class="footer-col">
       <h4>文档</h4>
@@ -111,8 +109,6 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
       <a href={withBase('/changelog/')}>版本更新记录</a>
       <a href="https://github.com/nightgopher/easyagent/blob/main/docs/README.md" target="_blank" rel="noopener">EasyAgent 文档索引（GitHub）</a>
       <a href="https://github.com/nightgopher/easyagent/blob/main/docs/CONFIG.md" target="_blank" rel="noopener">EasyAgent 配置</a>
-      <a href="https://github.com/nightgopher/easygateway/blob/main/go-gateway/README.md" target="_blank" rel="noopener">EasyGateway 网关文档</a>
-      <a href="https://github.com/nightgopher/easygateway/blob/main/desktop/README.md" target="_blank" rel="noopener">EasyGateway 桌面端</a>
     </div>
     <div class="footer-col">
       <h4>更多</h4>
@@ -124,7 +120,7 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
     </div>
   </div>
   <div class="container footer-bottom">
-    <p>© 2026 nightgopher · EasyAgent &amp; EasyGateway · MIT License</p>
+    <p>© 2026 nightgopher · EasyAgent · MIT License</p>
   </div>
 </footer>
 
@@ -211,7 +207,7 @@ const canonical = `${CANONICAL_ORIGIN}${PRIMARY_PATH_BASE}${suffix}`;
   });
 
   /* ---- 版本号在线刷新（GitHub API，失败时保留写死的兜底值） ---- */
-  const FALLBACK: Record<string, string> = { easyagent: "v0.38.0", easygateway: "v0.3.18" };
+  const FALLBACK: Record<string, string> = { easyagent: "v0.38.0" };
   document.querySelectorAll("[data-repo]").forEach((el) => {
     const repo = el.getAttribute("data-repo");
     if (!repo || !FALLBACK[repo]) return;

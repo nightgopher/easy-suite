@@ -136,12 +136,12 @@ function summarize(raw: string): string {
 const canonical = absoluteUrl('/skills/');
 ---
 <Base
-  title="技能市场 · Easy Suite"
-  description={`EasyAgent / EasyGateway 技能市场：${skills.length} 个技能与 ${prompts.length} 个提示词的浏览与一键安装，与 EasyGateway 技能中心、EasyAgent 技能目录共用 ~/.agents/skills。`}
+  title="技能市场 · EasyAgent"
+  description={`EasyAgent 技能市场：${skills.length} 个技能与 ${prompts.length} 个提示词的浏览与一键安装。`}
   schema={{
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Easy Suite 技能市场',
+    name: 'EasyAgent 技能市场',
     inLanguage: 'zh-CN',
     url: canonical,
     image: OG_IMAGE,
@@ -159,8 +159,8 @@ const canonical = absoluteUrl('/skills/');
         </p>
         <h1>技能市场</h1>
         <p class="skills-sub">
-          为 EasyAgent 与 EasyGateway 打造的即装即用技能与提示词集合。所有技能本体与清单同仓维护于
-          <a href="https://github.com/nightgopher/easy-suite/tree/main/skills" target="_blank" rel="noopener">nightgopher/easy-suite</a>，安装后桌面端、TUI、Web 与网关技能中心同步生效。
+          为 EasyAgent 打造的即装即用技能与提示词集合。所有技能本体与清单同仓维护于
+          <a href="https://github.com/nightgopher/easy-suite/tree/main/skills" target="_blank" rel="noopener">nightgopher/easy-suite</a>，安装后桌面端、TUI、Web 同步生效。
         </p>
       </div>
       <div class="skills-install-hint">
@@ -748,7 +748,7 @@ const canonical = absoluteUrl('/skills/');
   }
   @media (max-width: 680px) {
     .skills-hero { padding-top: 6rem; }
-    .skills-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: minmax(0, 1fr); }
     .skills-count { margin-left: 0; }
   }
 </style>

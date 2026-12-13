@@ -15,7 +15,7 @@
 | 零信任出口 | 沙箱内零凭证;出站流量过策略执行点(PEP),按 per-actor 的 EgressPolicy 放行;HTTPS 经 MITM 审查 | 被提示注入的 agent 手里没有密钥,打不通未授权通道 |
 | 成本密度 | 空闲即冻结,10~30x 超额复用,只为"思考时刻"付费 | 一千个挂起的会话 ≈ 对象存储里的一堆快照 |
 
-而 EasyGateway 在这套形态里天然就是**模型平面**:沙箱里的 Actor 出网策略指向网关,密钥留在网关侧,Agent 本体无凭据。
+而 模型网关 在这套形态里天然就是**模型平面**:沙箱里的 Actor 出网策略指向网关,密钥留在网关侧,Agent 本体无凭据。
 
 ## 结论先行
 
@@ -157,7 +157,7 @@ kubectl ate get actors -a easyagent-demo                              # WORKER P
 | 密钥边界 | `EA_*` 环境变量/.env 进进程与配置文件 | 沙箱零凭证,PEP 按出口策略注入 | 被注入的 agent 无物可窃 |
 | 出口管控 | `EA_ENABLE_WEB` 等粗粒度开关 | per-Actor 策略文件,主机名+端口粒度,可热更新(乐观锁) | 策略即代码,可审计 |
 | 状态持久化 | 会话存本地文件,进程死即依赖磁盘 | 快照三层保真(内存/文件/rootfs),跨 worker 迁移 | 冻结-复活-迁移成为调度原语 |
-| 模型接入 | EasyGateway(地址+密钥在配置里) | 出口策略指向网关,网关持密钥 | **EasyGateway 已天然是这套形态的模型平面** |
+| 模型接入 | 模型网关(地址+密钥在配置里) | 出口策略指向网关,网关持密钥 | **模型网关 已天然是这套形态的模型平面** |
 
 ## 企业级差距:EasyAgent 还缺什么
 
@@ -166,13 +166,13 @@ kubectl ate get actors -a easyagent-demo                              # WORKER P
 1. **控制面**:租户/Actor 的生命周期管理、策略下发、快照存储——Substrate 证明了这套东西的复杂度(ateapi + PostgreSQL + Envoy + 证书体系),自研前应先评估直接采用。
 2. **策略化出口**:把 `EA_ENABLE_WEB` 的布尔开关升级为 per-实例的域名/端口策略文件,并让网关类凭据退出沙箱(凭证注入)。这一步不需要 Substrate,普通容器 + Envoy 也能做,是性价比最高的中间站。
 3. **快照会话**:对话与工具状态的可冻结性,依赖"不依赖进程外实时连接"的设计约束——本地执行的 bash 工具天然兼容,长连接类工具(MCP SSE、SSH)需要重连协议。
-4. **密钥治理**:`EA_SERVER_API_KEY` 已是服务令牌与上游密钥分离的雏形,继续沿"凭据边界"思路把模型密钥从 Agent 侧剥离到网关侧即可——EasyGateway 补上 per-租户配额与审计后,模型平面即就绪。
+4. **密钥治理**:`EA_SERVER_API_KEY` 已是服务令牌与上游密钥分离的雏形,继续沿"凭据边界"思路把模型密钥从 Agent 侧剥离到网关侧即可——模型网关 补上 per-租户配额与审计后,模型平面即就绪。
 
-近期结论:EasyAgent 保持个人助手定位不变;上述第 2、4 点与 EasyGateway 的演进天然重合,可作为网关路线的一部分推进;完整 Fleet 形态等真实多租户需求出现再立项,届时 Substrate 是首选参照与候选运行时。
+近期结论:EasyAgent 保持个人助手定位不变;上述第 2、4 点与 模型网关 的演进天然重合,可作为网关路线的一部分推进;完整 Fleet 形态等真实多租户需求出现再立项,届时 Substrate 是首选参照与候选运行时。
 
 ## 复现环境
 
 - Substrate main(2026-11),kind 集群 Kubernetes v1.37,/dev/kvm 直通(gVisor + microVM 双沙箱类)
 - EasyAgent v0.56 起(`--mode serve --listen :8080`),镜像 `debian:bookworm-slim` + `ca-certificates` + MITM CA
 - 资源占用:Actor 500m / 384Mi;worker 1C/1Gi ×3 与 counter demo 混布;宿主 16C/14GB(桌面机)可承载
-- 关联文档:[安全模型](../security_model/) · [配置](../config/) · [EasyGateway](https://hwj123hwj.asia/docs/gateway_overview/)
+- 关联文档:[安全模型](../security_model/) · [配置](../config/)

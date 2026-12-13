@@ -1,4 +1,5 @@
 ---
+draft: true
 title: 一个端点兼容三种协议：个人 AI 网关的协议层设计
 description: Claude Code 说 Anthropic Messages，Codex CLI 说 Responses，OpenAI 系说 Chat Completions。EasyGateway 用一层协议兼容把三者收进同一个端点，这篇讲它的设计。
 pubDate: 2026-12-01

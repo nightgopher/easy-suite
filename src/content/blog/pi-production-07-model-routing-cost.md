@@ -2,7 +2,7 @@
 title: 用 pi 构建生产级 Agent（七）：模型路由与成本控制
 description: 全走旗舰模型，账单会教你做人。「难题给强模型、简单任务给便宜模型」的路由组实践：thinkingLevel、网关 fallback 与熔断，以及怎么把成本变成可观测的指标。
 pubDate: 2026-12-11
-tags: [pi, 模型路由, 成本, EasyGateway, 生产实践, 教学系列]
+tags: [pi, 模型路由, 成本, 生产实践, 教学系列]
 series: pi-production
 seriesOrder: 7
 draft: false
@@ -37,7 +37,7 @@ group/smart-split —— "难题给强模型,简单的给便宜模型"
 
 对 pi 来说路由组就是一个普通模型（OpenAI 兼容端点），`MODEL=magpie/group/smart-split` 一配，路由决策发生在网关侧，pi 与业务代码零感知。这是「把智能路由下沉到基础设施」的思路。
 
-自己组网关的话，[EasyGateway](https://github.com/nightgopher/easygateway)（也是 MIT 开源）就是干这个的：统一 OpenAI Chat / Responses / Anthropic Messages 三协议入口，按能力调度模型链，**遇 429 或上游故障自动 fallback 与熔断恢复**。pi 接它只需要把 Provider 的 baseUrl 指过去（或在扩展里 `registerProvider`），业务零改动——顺便还把「单家供应商锁死」的问题一起解了。
+使用网关时，可以通过 Provider 的 baseUrl 接入。先明确哪些模型可以互相替代，再测试限流时的行为，尤其要检查备用模型的价格。
 
 ## 让成本可观测：先度量，再优化
 
@@ -45,7 +45,7 @@ group/smart-split —— "难题给强模型,简单的给便宜模型"
 
 1. **每次对话记录用量**。pi 会话能拿到助手消息的 usage（输入 / 输出 / 缓存 token）。agent-symbiosis 的审计日志已经记了每次工具调用的耗时与摘要；生产化时把 `getLastAssistantUsage()` 的结果并进审计行，成本就落到了「每次提问」粒度。
 2. **按场景归因**。工具调用次数 × 模型档位 = 场景成本。比如「这个月差多少」一次要调 2-4 个块，块结果越大、上下文越肥，成本越高——给块的出参设合理的摘要粒度（`summary` 字段进上下文，全量 JSON 只给模型必要部分）本身就是省钱手段。
-3. **为路由设门槛**。路由组不是免票：便宜模型答不上的问题会 fallback 到贵模型，fallback 率就是你的「省了多少 / 花了多少」仪表盘指标。EasyGateway 的调度日志天然提供这个数。
+3. **为路由设门槛**。路由组不是免票：便宜模型答不上的问题会 fallback 到贵模型，fallback 率就是你的「省了多少 / 花了多少」仪表盘指标。可以从调度日志统计这个比例。
 
 一个实用的起步策略：**先用便宜档上线跑一周**，从审计日志里找「答得差」的 case，把它们定向升级到强模型档——反向优化比正向猜准得多。
 
@@ -62,6 +62,6 @@ MODEL=bigmodel/glm-5.3       pnpm dev:server   # 再问同样的问题
 ## 小结与自查
 
 - 成本控制第一步是承认「不是每个请求都需要旗舰模型」；
-- pi 侧：`MODEL` + `thinkingLevel`；基础设施侧：路由组或网关（EasyGateway）做 fallback 与熔断；
+- pi 侧：`MODEL` + `thinkingLevel`；基础设施侧：路由组或网关做 fallback 与熔断；
 - 度量先行：usage 进审计、按场景归因、盯 fallback 率；
 - 自查：你现在这个 Agent，如果明天用户量 ×100，账单 ×几？（答案不该是 100。）

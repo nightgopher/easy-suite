@@ -9,7 +9,7 @@ if (!entry) throw new Error('changelog 快照缺失：先运行 scripts/sync-doc
 const { Content } = await render(entry);
 const canonical = absoluteUrl('/changelog/');
 ---
-<Base title="版本更新记录 · Easy Suite" description="EasyAgent 与 EasyGateway 的版本更新记录（CHANGELOG）：新功能、修复与发布说明，自动同步自 easyagent 仓库。" schema={{
+<Base title="版本更新记录 · EasyAgent" description="EasyAgent 的版本更新记录（CHANGELOG）：新功能、修复与发布说明，自动同步自 easyagent 仓库。" schema={{
   '@context': 'https://schema.org', '@type': 'WebPage',
   name: 'EasyAgent 版本更新记录', inLanguage: 'zh-CN', url: canonical, image: OG_IMAGE,
 }}>

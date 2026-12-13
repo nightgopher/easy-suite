@@ -4,10 +4,17 @@ import { absoluteUrl, withBase } from '../lib/site';
 
 const author = { '@type': 'Person', name: 'nightgopher', url: 'https://github.com/nightgopher' };
 
+const questions = [
+  ['第一次用，先做什么？', '安装桌面端，连接模型，选择一个项目文件夹。可以先问「请读一下 README，告诉我怎样启动这个项目，先别改文件」。'],
+  ['怎样检查它做了什么？', '在会话中查看工具调用和执行结果。修改代码时，可以要求它列出改动的文件、运行过的测试和仍未解决的问题。'],
+  ['离开电脑后如何继续？', '保持电脑开机并运行 EasyAgent，配对 Android 客户端或绑定飞书机器人，就能查看进度并继续对话。'],
+  ['哪些内容会发给模型？', '使用云端模型时，提问和处理任务所需的上下文会发送给你选择的服务。请先检查文件范围和工具权限，避免提交敏感资料。'],
+];
+
 const schema = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', name: 'Easy Suite', url: absoluteUrl('/'), inLanguage: 'zh-CN' },
+    { '@type': 'WebSite', name: 'EasyAgent', url: absoluteUrl('/'), inLanguage: 'zh-CN' },
     {
       '@type': 'SoftwareSourceCode',
       name: 'EasyAgent',
@@ -20,75 +27,17 @@ const schema = {
       softwareVersion: 'v0.57.0',
     },
     {
-      '@type': 'SoftwareSourceCode',
-      name: 'EasyGateway',
-      description: '个人 AI 基础设施网关：三协议兼容、能力调度、账号渠道、技能中心、记忆与助理',
-      url: 'https://github.com/nightgopher/easygateway',
-      codeRepository: 'https://github.com/nightgopher/easygateway',
-      programmingLanguage: 'Go',
-      license: 'https://github.com/nightgopher/easygateway/blob/main/LICENSE',
-      author,
-      softwareVersion: 'v0.3.24',
-    },
-    {
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'EasyAgent 和 EasyGateway 是什么关系？需要两个都装吗？',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: '两者可以独立使用，也可以配合。只用 EasyAgent 就能直连 OpenAI / Anthropic / 智谱模型；只用 EasyGateway 可以为 Claude Code、Codex CLI、Pi 提供统一入口、GPT 订阅复用与多模型 fallback。把 EasyAgent 的 EA_BASE_URL 指向 EasyGateway (:4001)，即可共享路由调度、用量统计与技能库。',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'EasyGateway 和 LiteLLM 等网关有什么区别？',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'EasyGateway 使用 Go 编写为单二进制，内存占用约 18 MB、启动时间小于 1 秒，原生同时兼容 OpenAI Chat Completions、OpenAI Responses 与 Anthropic Messages 三套协议，并附带 MyGo 原生桌面管理端、多密钥 token 限额、技能同步与跨客户端记忆层。',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'EasyAgent 支持哪些端和远程控制方式？',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: '支持 macOS/Linux 原生桌面客户端、Android 手机端（Jetpack Compose）、Web 工作区、终端 TUI 与飞书长连接机器人。离开电脑时可通过 Android 端或飞书查看进度、审批工具调用并接收文件交付。',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: '密钥、对话历史和代码数据会上传到第三方吗？',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: '不会。EasyAgent 与 EasyGateway 均采用本地优先架构、MIT 开源。桌面端连接凭据保存在系统钥匙串，网关归档支持脱敏与保留期清理，凭据与密钥永不落库。',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: '怎么反馈 Bug 或提建议？',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: '到官网反馈页（/feedback/）填表单即可，无需注册任何账号，提交直达作者。有 GitHub 账号的开发者也可以走结构化 Issue 模板（Bug / 功能建议分流），处理进度公开可查。',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: '有用户交流群吗？',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: '有。Agent 学习交流群的入口集中在官网反馈页（/feedback/），进群可直接与作者和其他用户交流使用、配置与二开经验。',
-          },
-        },
-      ],
+      mainEntity: questions.map(([name, text]) => ({
+        '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+      })),
     },
   ],
 };
 ---
 <Base
-  title="Easy Suite · EasyAgent × EasyGateway — 个人 AI 基础设施"
-  description="Go 驱动的个人 AI 基础设施：EasyAgent 把编程 Agent 带到桌面、Android、Web、终端与飞书；EasyGateway 统一入口、按能力调度多 Provider 的 AI 网关。开源，MIT。"
+  title="EasyAgent · 用 Agent 解决实际问题"
+  description="让 EasyAgent 帮你排查故障、整理资料、跟进项目。在电脑上开始任务，在手机或飞书里查看进度、确认操作和核对结果。"
   schema={schema}
 >
 <main>
@@ -96,12 +45,10 @@ const schema = {
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="dot"></span>Go 构建 · 全栈开源 · MIT License</p>
-      <h1>把你的编程 Agent，<br>装进<span class="grad-agent">桌面、手机</span>和<span class="grad-gateway">飞书</span></h1>
+      <p class="eyebrow"><span class="dot"></span>EasyAgent · 开源个人助手</p>
+      <h1>用 Agent 解决<br><span class="grad-agent">手头的实际问题</span></h1>
       <p class="hero-sub">
-        <strong>EasyAgent</strong> 让你像聊天一样读写代码、审批工具并保留可续历史；
-        <strong>EasyGateway</strong> 用一个本地端点统一接入并调度所有模型与额度。
-        本地优先，开箱即用。
+        把报错日志、会议记录或项目文件交给 EasyAgent。让它定位故障、列出待办，或直接修改代码并运行测试。你可以随时查看过程，确认下一步。
       </p>
       <div class="hero-cta">
         <a class="btn btn-agent" href={withBase('/download/')}>
@@ -110,12 +57,11 @@ const schema = {
         </a>
         <a class="btn btn-gateway" href={withBase('/docs/')}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          两分钟上手
+          入门指南
         </a>
       </div>
       <div class="hero-meta">
         <span class="chip" data-repo="easyagent"><i class="dot dot-agent"></i>EasyAgent <b class="ver">v0.57.0</b></span>
-        <span class="chip" data-repo="easygateway"><i class="dot dot-gateway"></i>EasyGateway <b class="ver">v0.3.24</b></span>
         <span class="chip chip-dim">macOS · Windows · Linux · Android · Web</span>
       </div>
     </div>
@@ -141,16 +87,6 @@ const schema = {
   <div class="hero-glow hero-glow-gateway" aria-hidden="true"></div>
 </section>
 
-<!-- ===== 数据条 ===== -->
-<section class="stats">
-  <div class="container stats-grid">
-    <div class="stat"><b>5+</b><span>原生与多端形态（桌面 · Android · Web · TUI · 飞书）</span></div>
-    <div class="stat"><b>3</b><span>网关兼容协议（OpenAI Chat / Responses · Anthropic Messages）</span></div>
-    <div class="stat"><b>~18 MB</b><span>EasyGateway 内存占用，启动 &lt;1s</span></div>
-    <div class="stat"><b>MIT</b><span>全栈 Go 开源，凭据与会话留在本机</span></div>
-  </div>
-</section>
-
 <!-- ===== EasyAgent ===== -->
 <section class="product product-agent" id="easyagent">
   <div class="container">
@@ -161,7 +97,7 @@ const schema = {
         </span>
         <div>
           <h2>EasyAgent</h2>
-          <p class="p-tagline">你的编程 Agent，读起来就像对话</p>
+          <p class="p-tagline">从提出问题到核对结果</p>
         </div>
         <a class="ver-pill ver-pill-agent" data-repo="easyagent" href="https://github.com/nightgopher/easyagent/releases/latest" target="_blank" rel="noopener">v0.57.0</a>
       </div>
@@ -259,151 +195,34 @@ easyagent login   # 支持 Codex 登录，或一键配置 DeepSeek / OpenAI / Cl
   </div>
 </section>
 
-<!-- ===== EasyGateway ===== -->
-<section class="product product-gateway" id="easygateway">
-  <div class="container">
-    <div class="product-head">
-      <div class="product-title">
-        <span class="p-icon p-icon-gateway" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><line x1="7" y1="7.5" x2="7" y2="7.51"/><line x1="7" y1="16.5" x2="7" y2="16.51"/></svg>
-        </span>
-        <div>
-          <h2>EasyGateway</h2>
-          <p class="p-tagline">所有 AI 应用，共用一个本地或云端网关</p>
-        </div>
-        <a class="ver-pill ver-pill-gateway" data-repo="easygateway" href="https://github.com/nightgopher/easygateway/releases/latest" target="_blank" rel="noopener">v0.3.24</a>
-      </div>
-      <p class="p-desc">
-        把 Claude Code、Codex CLI、Pi 与 EasyAgent 全部接到同一个端点：
-        兼容 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages 三套协议，
-        按能力调度模型链，遇 429 或故障自动 fallback 与熔断恢复。
-      </p>
-    </div>
-
-    <div class="showcase-split showcase-split-reverse">
-      <div class="shot-frame">
-        <img
-          src={withBase('/screenshots/easygateway-desktop.webp')}
-          alt="EasyGateway 原生桌面管理端：模型与路由配置、Provider 探活、账号渠道、请求日志与个人记忆工作区"
-          width="1936"
-          height="1416"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div class="showcase-points">
-        <div class="sp-item">
-          <span class="sp-badge sp-badge-gateway">三协议 · 能力调度</span>
-          <h3>一个端点接全套工具，429 自动切链</h3>
-          <p>按 <code>text</code> / <code>vision</code> 等能力选择模型，多级回退链与健康探活自动生效，彻底告别单家限流中断。</p>
-        </div>
-        <div class="sp-item">
-          <span class="sp-badge sp-badge-gateway">多密钥 · 用量核算</span>
-          <h3>给每个客户端发独立密钥与预算上限</h3>
-          <p>支持模型白名单（glob）与按天/周/月 token 限额，按「模型 × 渠道」拆分统计成本。</p>
-        </div>
-        <div class="sp-item">
-          <span class="sp-badge sp-badge-gateway">记忆 · 技能 · 助理</span>
-          <h3>跨客户端共享记忆与技能库</h3>
-          <p>个人记忆层（candidate / active 治理）、全站技能中心同步，以及基于 EasyAgent SDK 的常驻助理。</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature-grid">
-      <article class="card">
-        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-        <h3>三协议统一接入</h3>
-        <p>一个端点、一套密钥接入 Claude Code、Codex CLI、Pi 等所有 AI 应用；支持流式、工具调用与多模态。</p>
-      </article>
-      <article class="card">
-        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-        <h3>EasyCode 账号渠道</h3>
-        <p>桌面端飞书登录 EasyCode，订阅额度跨客户端复用、自动续期；多账号 429 自动换号重试。</p>
-      </article>
-      <article class="card">
-        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></span>
-        <h3>归档与增量导出</h3>
-        <p>可控的完整对话归档（脱敏、限长、保留期清理），JSONL 增量导出供知识库消费，凭据永不落库。</p>
-      </article>
-      <article class="card">
-        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
-        <h3>签名自更新</h3>
-        <p>Ed25519 签名 Release 清单：验签、隔离端口预检、原子替换、失败自动回滚；更新源是版本 tag。</p>
-      </article>
-      <article class="card card-cta">
-        <div class="cta-info">
-          <h3>一键安装网关</h3>
-          <div class="card-links">
-            <a href={withBase('/download/')}>下载 .deb / 桌面端 ↓</a>
-            <a href={withBase('/docs/gateway_overview/')}>网关文档 →</a>
-          </div>
-        </div>
-        <div class="codebox">
-          <div class="codebox-head"><span>Linux / macOS</span><button class="copy-btn" type="button" data-copy>复制</button></div>
-<pre><code>curl -fsSL https://dl.hwj123hwj.asia/dl/easygateway/install.sh | bash</code></pre>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 协同 ===== -->
-<section class="synergy" id="synergy">
-  <div class="container">
-    <div class="synergy-head">
-      <p class="eyebrow"><span class="dot"></span>更好的一起用</p>
-      <h2>两个项目，一条链路</h2>
-    </div>
-    <div class="synergy-grid">
-      <article class="s-card">
-        <span class="s-step">01</span>
-        <h3>Agent 走统一入口</h3>
-        <p>EasyAgent 的 <code>EA_BASE_URL</code> 指向网关 <code>:4001</code>，所有模型请求进入 EasyGateway 的能力调度与 fallback，客户端不再各自维护 Provider 清单。</p>
-      </article>
-      <article class="s-card">
-        <span class="s-step">02</span>
-        <h3>同一套技能市场</h3>
-        <p>两边默认安装目录同为 <code>~/.agents/skills</code>：在 EasyGateway 技能中心装的技能，EasyAgent 桌面端、TUI 与 Web 工作区都能直接用。</p>
-      </article>
-      <article class="s-card">
-        <span class="s-step">03</span>
-        <h3>助理与内核同源</h3>
-        <p>EasyGateway 的常驻助理直接构建在 EasyAgent SDK 之上——网关管流量与额度，Agent 内核管对话与工具执行。</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 常见问题 ===== -->
 <!-- ===== 真实在用 ===== -->
 <section class="cases" id="cases">
   <div class="container">
     <div class="synergy-head">
-      <p class="eyebrow"><span class="dot"></span>不止写代码 · Evidence before status</p>
-      <h2>真实在用</h2>
+      <p class="eyebrow"><span class="dot"></span>使用场景</p>
+      <h2>从一个具体问题开始</h2>
     </div>
     <div class="cases-grid">
       <article class="case-card case-wide">
-        <h3>这个官网，由 EasyAgent 自己维护</h3>
-        <p>文档与版本记录构建期自动同步、分发看板定时快照、分享卡构建期生成、线上故障当天定位修复——你看到的每个页面背后，都是一条公开仓库里可查证的自动化链路。</p>
+        <h3>发布前，检查官网有没有漏改的地方</h3>
+        <p>每次发布后，逐页检查文档、下载链接和版本信息很费时间。我们让 EasyAgent 对照发布记录检查官网，找出遗漏，再用构建结果验证修复。</p>
         <div class="case-links">
           <a href={withBase('/blog/bootstrapped-by-easyagent/')}>案例全文 →</a>
           <a href={withBase('/stats/')}>公开看板 ↗</a>
         </div>
       </article>
       <article class="case-card">
-        <h3>技能广场，全部真实在役</h3>
-        <p>X 日报、公众号运营、语音转写、模型比价……每个技能都来自日常使用中的真实需求打磨，详情页已补上使用场景，真实产出案例陆续补充。</p>
+        <h3>把会议记录变成行动清单</h3>
+        <p>把纪要交给 EasyAgent，按负责人、截止日期和下一步整理待办。会上没定的事项单独列出，方便会后逐一确认。</p>
         <div class="case-links">
           <a href={withBase('/skills/')}>逛技能广场 →</a>
         </div>
       </article>
       <article class="case-card">
-        <h3>更多案例在路上</h3>
-        <p>借助专家把内容运营、计费审计、音视频处理这些非编程的日常工作真正接过来——沉淀出可复现的案例就发出来。你有"实打实有用"的故事？</p>
+        <h3>修复一个反复出现的报错</h3>
+        <p>把错误日志和复现步骤发给 EasyAgent。让它先复现问题，再给出改动和测试结果，方便你核对修复是否有效。</p>
         <div class="case-links">
-          <a href={withBase('/feedback/')}>投喂案例 →</a>
+          <a href={withBase('/feedback/')}>分享你的问题 →</a>
         </div>
       </article>
     </div>
@@ -420,7 +239,7 @@ easyagent login   # 支持 Codex 登录，或一键配置 DeepSeek / OpenAI / Cl
     <div class="cases-grid">
       <article class="case-card case-wide">
         <h3>九章全动手：从极简内核到上线验收</h3>
-        <p>造过轮子（EasyAgent）不等于懂生产最佳实践。这个系列拿 MIT 协议的极简内核 pi 当教材，把工具层契约、身份鉴权、系统集成、记忆并发、模型路由、验收评测、工程化交付九章全部过一遍——每章锚定真实开源案例 agent-symbiosis，给出代码路径与可复现步骤，线上可访问。</p>
+        <p>以开源项目 agent-symbiosis 为例，逐步练习工具调用、权限管理、模型选择和上线验收。每章都附有代码路径和复现步骤。</p>
         <div class="case-links">
           <a href={withBase('/blog/series/pi-production/')}>进入专辑 →</a>
           <a href="https://github.com/nightgopher/agent-symbiosis" target="_blank" rel="noopener">配套开源案例 ↗</a>
@@ -433,34 +252,13 @@ easyagent login   # 支持 Codex 登录，或一键配置 DeepSeek / OpenAI / Cl
 <section class="faq" id="faq">
   <div class="container">
     <div class="synergy-head">
-      <p class="eyebrow"><span class="dot"></span>选型与常见问题</p>
+      <p class="eyebrow"><span class="dot"></span>使用指南</p>
       <h2>常见疑问</h2>
     </div>
     <div class="faq-grid">
-      <article class="faq-card">
-        <h3>EasyAgent 和 EasyGateway 必须两个都装吗？</h3>
-        <p>不需要。只装 <strong>EasyAgent</strong> 就能直连 OpenAI / Anthropic / 智谱模型；只装 <strong>EasyGateway</strong> 也能为 Claude Code、Codex CLI、Pi 提供统一端点、GPT 订阅复用与 429 自动切换。两者配合时，只需把 <code>EA_BASE_URL</code> 指向网关 <code>:4001</code>。</p>
-      </article>
-      <article class="faq-card">
-        <h3>EasyGateway 相比 LiteLLM 等方案有什么优势？</h3>
-        <p>全栈 Go 单二进制，常驻内存约 <strong>18 MB</strong>、启动不到 1 秒；原生兼容 OpenAI Chat、OpenAI Responses 与 Anthropic Messages 三套协议，自带原生桌面管理端、多密钥预算限额、技能中心与跨端记忆。</p>
-      </article>
-      <article class="faq-card">
-        <h3>离开电脑后怎么继续操作？</h3>
-        <p>可以通过 <strong>Android 原生客户端</strong> 切换多台远程主机并审批工具，或者绑定 <strong>飞书长连接机器人</strong>——对话卡片实时刷新，生成的产物还能用 <code>send_file</code> 直接发到飞书聊天里。</p>
-      </article>
-      <article class="faq-card">
-        <h3>密钥和对话记录存在哪里？</h3>
-        <p>全部本地优先、MIT 开源。桌面端连接凭据存在系统钥匙串，网关对话归档支持自动脱敏与保留期清理，凭据与 API Key 永不落库。</p>
-      </article>
-      <article class="faq-card">
-        <h3>怎么反馈 Bug 或提建议？</h3>
-        <p>到 <a href={withBase('/feedback/')}><strong>反馈页</strong></a> 填表单即可，无需注册任何账号，提交直达作者；开发者也可走 GitHub Issue 结构化模板，进度公开可查。</p>
-      </article>
-      <article class="faq-card">
-        <h3>有用户交流群吗？</h3>
-        <p>有，Agent 学习交流群入口集中在 <a href={withBase('/feedback/')}><strong>反馈页</strong></a>，进群可与作者和其他用户直接交流使用、配置与二开经验。</p>
-      </article>
+      {questions.map(([question, answer]) => (
+        <article class="faq-card"><h3>{question}</h3><p>{answer}</p></article>
+      ))}
     </div>
   </div>
 </section>
@@ -468,8 +266,8 @@ easyagent login   # 支持 Codex 登录，或一键配置 DeepSeek / OpenAI / Cl
 <!-- ===== 底部 CTA ===== -->
 <section class="final-cta">
   <div class="container final-inner">
-    <h2>现在开始</h2>
-    <p>两个项目都在 GitHub 开源，MIT 许可，欢迎下载试用、提交 Issue 与 PR。</p>
+    <h2>从手头的一件事开始</h2>
+    <p>试着让 EasyAgent 读一份项目文档，列出还需要你确认的问题。</p>
     <div class="hero-cta">
       <a class="btn btn-agent" href={withBase('/download/')}>前往下载页</a>
       <a class="btn btn-gateway" href={withBase('/docs/')}>浏览文档中心</a>

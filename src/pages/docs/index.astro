@@ -36,62 +36,46 @@ const secondaryGroups = cards.filter((g) => g.secondary && g.items.length > 0);
 
 const canonical = absoluteUrl('/docs/');
 ---
-<Base title="文档中心 · Easy Suite" description="EasyAgent 与 EasyGateway 官方文档：快速开始、配置、桌面端、网关路由、MCP 与飞书接入、部署与架构。构建时自动同步自上游仓库。" schema={{
+<Base title="文档中心 · EasyAgent" description="EasyAgent 官方文档：快速开始、配置、桌面端、MCP 与飞书接入、部署与架构。构建时自动同步自上游仓库。" schema={{
   '@context': 'https://schema.org', '@type': 'CollectionPage',
-  name: 'Easy Suite 文档中心', inLanguage: 'zh-CN', url: canonical, image: OG_IMAGE,
-  isPartOf: { '@type': 'WebSite', name: 'Easy Suite' },
+  name: 'EasyAgent 文档中心', inLanguage: 'zh-CN', url: canonical, image: OG_IMAGE,
+  isPartOf: { '@type': 'WebSite', name: 'EasyAgent' },
 }}>
 <main class="docs-index">
   <section class="container">
-    <p class="docs-eyebrow"><span class="dot"></span>构建时自动同步自 easyagent 与 easygateway 仓库</p>
+    <p class="docs-eyebrow"><span class="dot"></span>EasyAgent 使用指南</p>
     <h1>文档中心</h1>
     <p class="docs-sub">
-      覆盖 <a href="https://github.com/nightgopher/easyagent" target="_blank" rel="noopener">EasyAgent</a> 与
-      <a href="https://github.com/nightgopher/easygateway" target="_blank" rel="noopener">EasyGateway</a> 的使用、配置、部署与架构文档，每次站点构建自动拉取最新版。
+      从安装和连接模型开始，了解如何管理工具权限、接入飞书和部署远程主机。
     </p>
     <div class="docs-toolbar">
       <DocsSearch />
-      <div class="docs-filter" role="tablist" aria-label="按产品筛选文档">
-        <button type="button" class="filter-pill active" data-filter="all" role="tab" aria-selected="true">全部</button>
-        <button type="button" class="filter-pill" data-filter="agent" role="tab" aria-selected="false">
-          <span class="group-dot group-dot-agent" aria-hidden="true"></span>EasyAgent
-        </button>
-        <button type="button" class="filter-pill" data-filter="gateway" role="tab" aria-selected="false">
-          <span class="group-dot group-dot-gateway" aria-hidden="true"></span>EasyGateway
-        </button>
-      </div>
     </div>
   </section>
 
   <section class="container docs-quickstart">
-    <h2>两分钟上手：怎么选、怎么连</h2>
+    <h2>两分钟上手：开始第一个任务</h2>
     <div class="qs-grid">
       <div class="qs-card qs-agent">
-        <span class="qs-tag">只用 EasyAgent</span>
+        <span class="qs-tag">初次使用</span>
         <h3><a href={withBase('/docs/config/')}>桌面 / 终端 / 飞书直接开用</a></h3>
-        <p>到 <a class="qs-inline-link" href={withBase('/download/')}>下载页</a> 装桌面端或 CLI，填入 OpenAI / Anthropic / 智谱等模型密钥即可开用，或接入 EasyGateway。</p>
+        <p>到 <a class="qs-inline-link" href={withBase('/download/')}>下载页</a> 装桌面端或 CLI，填入 OpenAI / Anthropic / 智谱等模型密钥即可开用。</p>
         <div class="qs-links">
           <a href={withBase('/download/')}>前往下载 →</a>
           <a href={withBase('/docs/config/')}>配置说明 →</a>
         </div>
       </div>
-      <div class="qs-card qs-gateway">
-        <span class="qs-tag">只用 EasyGateway</span>
-        <h3><a href={withBase('/docs/gateway_overview/')}>统一入口调度多模型与额度</a></h3>
-        <p>本地或服务器运行 <code>:4001</code>，把 Claude Code、Codex CLI、Pi 等接入同一端点，自动 fallback 与用量统计。</p>
-        <div class="qs-links">
-          <a href={withBase('/docs/gateway_overview/')}>网关总览 →</a>
-          <a href={withBase('/docs/gateway_server/')}>服务端手册 →</a>
-        </div>
+      <div class="qs-card qs-agent">
+        <span class="qs-tag">远程协作</span>
+        <h3><a href={withBase('/docs/feishu/')}>在飞书跟进任务</a></h3>
+        <p>配置机器人和消息权限，在飞书中发起任务并接收结果。</p>
+        <div class="qs-links"><a href={withBase('/docs/feishu/')}>飞书接入指南 →</a></div>
       </div>
-      <div class="qs-card qs-synergy">
-        <span class="qs-tag">双剑合璧（推荐）</span>
-        <h3><a href={withBase('/docs/gateway_server/')}>EasyAgent × EasyGateway</a></h3>
-        <p>Gateway 集中管渠道、多密钥与跨端记忆，EasyAgent 设 <code>EA_BASE_URL=http://localhost:4001</code> 即可共享全套能力。</p>
-        <div class="qs-links">
-          <a href={withBase('/docs/desktop/')}>桌面端配置 →</a>
-          <a href={withBase('/docs/gateway_memory/')}>跨端记忆 →</a>
-        </div>
+      <div class="qs-card qs-agent">
+        <span class="qs-tag">扩展能力</span>
+        <h3><a href={withBase('/skills/')}>复用常用工作步骤</a></h3>
+        <p>挑选适合日常任务的技能，查看使用场景和安装方式。</p>
+        <div class="qs-links"><a href={withBase('/skills/')}>浏览技能 →</a></div>
       </div>
     </div>
   </section>
@@ -148,24 +132,6 @@ const canonical = absoluteUrl('/docs/');
   </section>
 </main>
 
-<script>
-  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('.docs-filter .filter-pill'));
-  const groups = Array.from(document.querySelectorAll<HTMLElement>('.docs-group[data-group-badge]'));
-  pills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      const target = pill.dataset.filter ?? 'all';
-      pills.forEach((p) => {
-        const on = p === pill;
-        p.classList.toggle('active', on);
-        p.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      groups.forEach((g) => {
-        const badge = g.dataset.groupBadge ?? 'agent';
-        g.hidden = target !== 'all' && badge !== target;
-      });
-    });
-  });
-</script>
 </Base>
 
 <style>

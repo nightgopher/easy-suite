@@ -25,4 +25,4 @@ export function absoluteUrl(path: string): string {
 }
 
 /** 默认 OG 分享图（1200×630，挂在主站） */
-export const OG_IMAGE = absoluteUrl('/og-default.png');
+export const OG_IMAGE = absoluteUrl('/og/easyagent.png');

@@ -1,4 +1,5 @@
 ---
+draft: true
 title: Easy Suite 官网与博客上线
 description: EasyAgent × EasyGateway 的官方网站正式上线，博客板块同步开张：一个地址看产品介绍、版本动态与构建思路。
 pubDate: 2026-11-06

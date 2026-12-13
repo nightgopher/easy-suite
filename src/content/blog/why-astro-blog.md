@@ -5,7 +5,7 @@ pubDate: 2026-11-06
 tags: [构建思路, Astro]
 ---
 
-给 Easy Suite 官网补博客板块时，面前有几条路：WordPress（配 Astra 之类主题）、继续手写 HTML、或用一个静态站点框架。最终选了 **Astro**，理由如下。
+给 EasyAgent 官网补博客板块时，面前有几条路：WordPress（配 Astra 之类主题）、继续手写 HTML、或用一个静态站点框架。最终选了 **Astro**，理由如下。
 
 ## 1. 部署形态决定上限
 

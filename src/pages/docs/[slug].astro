@@ -49,7 +49,7 @@ const curIdx = flatNav.findIndex((item) => item.slug === entry.id);
 const prevDoc = curIdx > 0 ? flatNav[curIdx - 1] : null;
 const nextDoc = curIdx >= 0 && curIdx < flatNav.length - 1 ? flatNav[curIdx + 1] : null;
 ---
-<Base title={`${title} · Easy Suite 文档`} description={`Easy Suite ${title} 文档：EasyAgent 与 EasyGateway 个人 AI 基础设施。`} schema={{
+<Base title={`${title} · EasyAgent 文档`} description={`EasyAgent ${title} 文档：EasyAgent 个人 Agent 工作台。`} schema={{
   '@context': 'https://schema.org', '@type': 'TechArticle',
   headline: title, inLanguage: 'zh-CN', image: OG_IMAGE,
   url: canonical,

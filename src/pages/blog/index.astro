@@ -35,10 +35,10 @@ function readMinutes(post: CollectionEntry<'blog'>) {
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Blog',
-  name: 'Easy Suite 博客',
+  name: 'EasyAgent 博客',
   url: absoluteUrl('/blog/'),
   inLanguage: 'zh-CN',
-  description: 'EasyAgent 与 EasyGateway 的产品动态、使用技巧与构建思路。',
+  description: 'EasyAgent 的产品动态、使用技巧与构建思路。',
   blogPost: allPosts.map((post) => ({
     '@type': 'BlogPosting',
     headline: post.data.title,
@@ -49,15 +49,15 @@ const schema = {
 };
 ---
 <Base
-  title="博客 · Easy Suite — EasyAgent × EasyGateway"
-  description="EasyAgent 与 EasyGateway 的产品动态、使用技巧与构建思路。"
+  title="博客 · EasyAgent"
+  description="EasyAgent 的产品动态、使用技巧与构建思路。"
   schema={schema}
 >
   <main>
     <!-- ===== 列表页头 ===== -->
     <section class="blog-hero">
       <div class="container">
-        <p class="eyebrow"><span class="dot"></span>Easy Suite 博客</p>
+        <p class="eyebrow"><span class="dot"></span>EasyAgent 博客</p>
         <h1>产品动态与技术文章</h1>
         <p class="blog-sub">系列专辑收录成体系的深度内容；下方为不归属系列的独立文章。</p>
       </div>

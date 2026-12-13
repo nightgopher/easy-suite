@@ -10,7 +10,6 @@ import { withBase } from '../lib/site';
 const DL = 'https://dl.hwj123hwj.asia';
 const ea = (asset: string) => `${DL}/dl/easyagent/latest/${asset}?ch=site`;
 const RELEASES = 'https://github.com/nightgopher/easyagent/releases/latest';
-const GW_RELEASES = 'https://github.com/nightgopher/easygateway/releases/latest';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -24,8 +23,8 @@ const schema = {
 };
 ---
 <Base
-  title="下载 · Easy Suite — EasyAgent × EasyGateway"
-  description="下载 EasyAgent（macOS / Linux / Windows / Android）与 EasyGateway：dl.hwj123hwj.asia 统一分发，中国大陆自动分流 Gitee 镜像。开源，MIT。"
+  title="下载 · EasyAgent"
+  description="下载 EasyAgent（macOS / Linux / Windows / Android）：dl.hwj123hwj.asia 统一分发，中国大陆自动分流 Gitee 镜像。开源，MIT。"
   schema={schema}
 >
 <main class="dl-page">
@@ -94,31 +93,6 @@ easyagent login   # Codex 登录，或配置 DeepSeek / OpenAI / Claude / 自定
     </details>
   </section>
 
-  <!-- ===== EasyGateway ===== -->
-  <section class="container dl-section" id="easygateway">
-    <header class="dl-head">
-      <h2>EasyGateway</h2>
-      <p class="dl-tagline">统一入口、按能力调度多 Provider 的 AI 网关</p>
-      <span class="dl-chip" data-repo="easygateway"><i class="dot dot-gateway"></i>最新版 <b class="ver">v0.3.24</b></span>
-    </header>
-
-    <div class="dl-grid dl-grid-wide">
-      <article class="dl-card">
-        <h3>服务端 <small>Linux / macOS</small></h3>
-        <p>deb 服务端与桌面端随 Release 发布。</p>
-        <a class="btn btn-gateway" href={GW_RELEASES}>前往 Releases ↓</a>
-      </article>
-      <article class="dl-card">
-        <h3>一键安装</h3>
-        <p>脚本经分发层代理，安装资产自动走多源回退。</p>
-        <div class="codebox">
-          <div class="codebox-head"><span>Linux / macOS</span><button class="copy-btn" type="button" data-copy>复制</button></div>
-<pre><code>curl -fsSL https://dl.hwj123hwj.asia/dl/easygateway/install.sh | bash</code></pre>
-        </div>
-      </article>
-    </div>
-  </section>
-
   <!-- ===== 分发说明 ===== -->
   <section class="container dl-notes">
     <h2>分发说明</h2>
@@ -159,7 +133,6 @@ easyagent login   # Codex 登录，或配置 DeepSeek / OpenAI / Claude / 自定
   }
   .dl-chip .dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
   .dl-chip .dot-agent { background: #34d399; }
-  .dl-chip .dot-gateway { background: #60a5fa; }
   .dl-chip .ver { color: inherit; }
 
   .dl-grid {
@@ -191,7 +164,6 @@ easyagent login   # Codex 登录，或配置 DeepSeek / OpenAI / Claude / 自定
   .dl-more a { color: inherit; }
 
   .dl-grid-wide { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-  #easygateway .codebox { margin-top: .2rem; }
 
   .dl-notes { margin-top: 3.5rem; font-size: .85rem; color: var(--muted, #8b95a7); }
   .dl-notes h2 { font-size: 1.05rem; color: inherit; margin-bottom: .8rem; }

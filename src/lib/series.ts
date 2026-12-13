@@ -74,7 +74,7 @@ export const SERIES: Record<string, SeriesDef> = {
         order: 7,
         title: '模型路由与成本控制',
         description:
-          '难题给强模型、简单任务给便宜模型：路由组、thinkingLevel、网关 fallback 与熔断（EasyGateway 实战）。生产账单怎么算、怎么省、怎么不被单家供应商锁死。',
+          '难题给强模型、简单任务给便宜模型：路由组、thinkingLevel、网关 fallback 与熔断。生产账单怎么算、怎么省、怎么不被单家供应商锁死。',
       },
       {
         order: 8,

@@ -1,4 +1,5 @@
 ---
+import AgentDemo from '../components/AgentDemo.astro';
 import Base from '../layouts/Base.astro';
 import { absoluteUrl, withBase } from '../lib/site';
 
@@ -24,7 +25,7 @@ const schema = {
       programmingLanguage: 'Go',
       license: 'https://github.com/nightgopher/easyagent/blob/main/LICENSE',
       author,
-      softwareVersion: 'v0.57.0',
+      softwareVersion: 'v0.62.3',
     },
     {
       '@type': 'FAQPage',
@@ -61,7 +62,7 @@ const schema = {
         </a>
       </div>
       <div class="hero-meta">
-        <span class="chip" data-repo="easyagent"><i class="dot dot-agent"></i>EasyAgent <b class="ver">v0.57.0</b></span>
+        <span class="chip" data-repo="easyagent"><i class="dot dot-agent"></i>EasyAgent <b class="ver">v0.62.3</b></span>
         <span class="chip chip-dim">macOS · Windows · Linux · Android · Web</span>
       </div>
     </div>
@@ -69,17 +70,17 @@ const schema = {
     <div class="hero-visual">
       <div class="shot-frame shot-frame-hero">
         <img
-          src={withBase('/screenshots/easyagent-desktop.webp')}
-          alt="EasyAgent 原生桌面客户端界面：深色青夜视觉、多工作区会话、模型切换与工具权限审批"
-          width="2094"
-          height="1630"
+          src={withBase('/screenshots/agent-steward.webp')}
+          alt="EasyAgent 开发版预览，个人管家正在跟进冷萃新品发布会"
+          width="1240"
+          height="820"
           loading="eager"
           decoding="async"
         />
       </div>
       <div class="flow-chips">
         <span>桌面端</span><i>·</i><span>Android</span><i>·</i><span>Web</span><i>·</i><span>TUI</span><i>·</i><span>飞书</span>
-        <em>全端同一会话</em>
+        <em>桌面开发版预览</em>
       </div>
     </div>
   </div>
@@ -97,54 +98,17 @@ const schema = {
         </span>
         <div>
           <h2>EasyAgent</h2>
-          <p class="p-tagline">从提出问题到核对结果</p>
+          <p class="p-tagline">一个人，也可以拥有一支 AI 团队</p>
         </div>
-        <a class="ver-pill ver-pill-agent" data-repo="easyagent" href="https://github.com/nightgopher/easyagent/releases/latest" target="_blank" rel="noopener">v0.57.0</a>
+        <a class="ver-pill ver-pill-agent" data-repo="easyagent" href="https://github.com/nightgopher/easyagent/releases/latest" target="_blank" rel="noopener">v0.62.3</a>
       </div>
       <p class="p-desc">
-        在对话中阅读与修改代码、执行工具、按步审批，并把每一段任务保留为可恢复的历史会话。
-        在工位用原生桌面端或终端，出门用 Android 手机或飞书继续指挥同一台主机。
+        从筹备一场发布会，到读代码、改文件、跑测试，你可以直接交给管家，也可以让专家分工协作。
+        离开电脑后，用飞书跟进任务，在 Android 手机上审批操作。
       </p>
     </div>
 
-    <div class="promo-video-wrap">
-      <div class="promo-video-head">
-        <span class="sp-badge sp-badge-agent">52 秒产品宣传片</span>
-        <span class="promo-video-meta">Go + MyGo 原生桌面 · 个人管家 · Android 远程审批 · 1080p</span>
-      </div>
-      <div class="shot-frame promo-video-frame">
-        <video
-          controls
-          preload="metadata"
-          playsinline
-          poster={withBase('/videos/easyagent-promo-poster.jpg')}
-          width="1920"
-          height="1080"
-        >
-          <source src={withBase('/videos/easyagent-promo.mp4')} type="video/mp4" />
-          你的浏览器暂不支持内置视频播放，可直接
-          <a href={withBase('/videos/easyagent-promo.mp4')}>下载宣传片 MP4</a>。
-        </video>
-      </div>
-    </div>
-
-    <div class="showcase-points-row">
-      <div class="sp-item">
-        <span class="sp-badge sp-badge-agent">桌面 · 远程主机</span>
-        <h3>连接本机与远程主机，一个窗口全搞定</h3>
-        <p>原生 Go / MyGo 界面，凭据存入系统钥匙串。按项目目录管理会话，支持 <code>/</code> 技能命令、<code>@</code> 专家与工具审批。</p>
-      </div>
-      <div class="sp-item">
-        <span class="sp-badge sp-badge-agent">Android · 飞书</span>
-        <h3>离开电脑，也能看进度、批权限、收文件</h3>
-        <p>Kotlin / Jetpack Compose 原生手机端可切换多台远程主机；飞书长连接支持流式卡片更新与 <code>send_file</code> 直达交付。</p>
-      </div>
-      <div class="sp-item">
-        <span class="sp-badge sp-badge-agent">Web · TUI · SDK</span>
-        <h3>全端共用内核，断线不丢进度</h3>
-        <p>Web 工作区支持断线恢复与草稿保留；终端 TUI 支持 <code>/loop</code> 循环任务；核心能力通过公共 Go SDK 复用。</p>
-      </div>
-    </div>
+    <AgentDemo />
 
     <div class="feature-grid">
       <article class="card">

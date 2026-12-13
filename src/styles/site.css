@@ -424,6 +424,9 @@ code {
 }
 
 .product-head { max-width: 780px; margin-bottom: 46px; }
+.product-agent { padding-top: 56px; }
+.product-agent .product-head { margin-bottom: 28px; }
+.product-agent .p-desc { text-wrap: pretty; }
 
 .product-title {
   display: flex;
@@ -735,30 +738,6 @@ code {
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(52, 211, 153, 0.14);
 }
 
-.promo-video-wrap {
-  margin-bottom: 34px;
-}
-.promo-video-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin-bottom: 12px;
-}
-.promo-video-head .sp-badge { margin-bottom: 0; }
-.promo-video-meta {
-  font-size: 12.5px;
-  color: var(--text-tertiary);
-}
-.promo-video-frame video {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  background: #0e1618;
-}
-
 .showcase-split {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
@@ -773,12 +752,6 @@ code {
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-.showcase-points-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-bottom: 34px;
 }
 .sp-item {
   padding: 18px 20px;
@@ -882,7 +855,6 @@ code {
 @media (max-width: 1000px) {
   .hero-grid { grid-template-columns: 1fr; gap: 44px; }
   .showcase-split { grid-template-columns: 1fr; gap: 24px; }
-  .showcase-points-row { grid-template-columns: 1fr; }
   .showcase-split-reverse .shot-frame,
   .showcase-split-reverse .showcase-points { order: 0; }
   .hero { padding-top: 130px; }

@@ -74,6 +74,7 @@ const isEasyAgentSection =
       <span class="brand-text">Easy<em>Suite</em></span>
     </a>
     <nav class="nav-links" id="navLinks" aria-label="站内导航">
+      <a href={withBase('/')} class={pagePath === '/' || pagePath === '' ? 'active' : undefined}>首页</a>
       <a href={withBase('/easyagent/')} class={isEasyAgentSection ? 'active link-agent' : 'link-agent'}>EasyAgent</a>
       <a href={withBase('/practice/')} class={pagePath.startsWith('/practice') ? 'active link-gateway' : 'link-gateway'}>生产实践</a>
       <a href={withBase('/skills/')} class={pagePath.startsWith('/skills') ? 'active' : undefined}>技能</a>

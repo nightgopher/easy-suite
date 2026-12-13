@@ -1,14 +1,15 @@
-# EasyAgent 官网（easy-suite）
+# EasySuite（easy-suite）
 
-EasyAgent 官方网站、技能市场与生产级 Agent 工程实践站（Astro 静态站点）：
+`@nightgopher` 的开源 Agent 产品、生产级业务系统实践与多专题技术博客主站（Astro 静态站点）：
 
 - **主站（EdgeOne Pages，国内直连免备案）**：**https://hwj123hwj.asia/**（同时绑定 `https://www.hwj123hwj.asia/`）
 - **镜像（GitHub Pages）**：https://nightgopher.github.io/easy-suite/
 
-核心承载内容：
-- [EasyAgent](https://github.com/nightgopher/easyagent) — Go 驱动的开源个人 AI 编程助手与 Agent 工作台（桌面 / Android / Web / TUI / 飞书 / MCP）
-- [用 pi 构建生产级 Agent](/blog/series/pi-production/) × [agent-symbiosis](https://github.com/nightgopher/agent-symbiosis) — 构建 Agent 友好业务系统的九章实战与开源样板
-- 技能市场（`/skills/`，本体同仓维护于 `skills/`）、文档中心（`/docs/`）、博客（`/blog/`）与 RSS 订阅（`/rss.xml`）
+核心板块：
+- **EasyAgent 产品空间**（`/easyagent/` · `/download/` · `/docs/` · `/stats/`）— [nightgopher/easyagent](https://github.com/nightgopher/easyagent)，Go 从零手写的开源多端个人 Agent 工作台
+- **生产实践**（`/practice/`）— 基于极简内核 `pi` 与 [nightgopher/agent-symbiosis](https://github.com/nightgopher/agent-symbiosis) 的 Agent 友好业务系统落地方法论
+- **技能市场**（`/skills/`）— 本体同仓维护于 `skills/`，支持 `npx skills add` 一键安装
+- **多专题博客**（`/blog/`）— `用 pi 构建生产级 Agent`、`从零构建 EasyAgent`、`Godot 游戏开发实战` 及 RSS 订阅（`/rss.xml`）
 
 ## 结构
 

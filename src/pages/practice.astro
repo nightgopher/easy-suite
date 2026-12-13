@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro';
+import { absoluteUrl, withBase } from '../lib/site';
+
+const canonical = absoluteUrl('/practice/');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: '生产实践 · 构建 Agent 友好的业务系统',
+  description: '面向 B 端业务交付与 FDE 工程实践：从个人提效到基于 pi 构建 Agent 友好的生产系统，涵盖多源数据打通、能力块契约、工具层鉴权、外置台账与脚本化验收。',
+  url: canonical,
+  inLanguage: 'zh-CN',
+};
+---
+<Base
+  title="生产实践 · 构建 Agent 友好的业务系统 · EasySuite"
+  description="面向真实业务落地与 FDE 工程实践：基于极简内核 pi 与公网开源样板 agent-symbiosis，拆解多源数据打通、能力块契约、工具层鉴权、外置台账与上线验收。"
+  schema={schema}
+>
+<main>
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="practice-hero-inner">
+      <p class="eyebrow eyebrow-gateway"><span class="dot dot-gateway"></span>生产实践 · FDE 与 Agent 友好业务系统</p>
+      <h1>让 Agent 真正进入<br><span class="grad-gateway">真实业务与数据系统</span></h1>
+      <p class="hero-sub practice-hero-sub">
+        在老系统上贴一个聊天框很容易翻车。这里沉淀我们从真实 B 端交付经验中脱敏抽象出的开源方法论：
+        如何用极简内核 <strong>pi</strong> 嵌入既有系统，把多源业务数据、权限隔离、对策台账与回归评测做成真正对 Agent 友好的生产系统。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-gateway" href={withBase('/blog/series/pi-production/')}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          阅读 pi 九章完整实战
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/nightgopher/agent-symbiosis" target="_blank" rel="noopener">
+          查看公网开源样板 agent-symbiosis ↗
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span class="chip"><i class="dot dot-gateway"></i>9/9 章已完结 · 每章附代码路径</span>
+        <span class="chip chip-dim">能力块契约 · 工具层鉴权 · 外置台账 · 回归评测 · CI/CD</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-glow hero-glow-gateway" aria-hidden="true"></div>
+</section>
+
+<!-- ===== L1 -> L3 进阶地图 ===== -->
+<section class="synergy">
+  <div class="container">
+    <div class="synergy-head">
+      <p class="eyebrow eyebrow-gateway"><span class="dot dot-gateway"></span>落地阶梯</p>
+      <h2>从「会用 AI」到「把业务改造成 Agent 友好」</h2>
+    </div>
+    <div class="synergy-grid">
+      <article class="s-card">
+        <span class="s-step">L1 · 个人提效</span>
+        <h3>对话、提示词与技能复用</h3>
+        <p>解决个人日常写文档、读代码、整理资料的效率问题。通过可复用的 Skills 与基础 AI 训练快速上手，但尚未触及企业核心数据与流程。</p>
+      </article>
+      <article class="s-card">
+        <span class="s-step">L2 · 工作流连接</span>
+        <h3>MCP、IM 协同与自动化</h3>
+        <p>把 Agent 接入飞书、终端与常用工具，实现消息审批、看门狗巡检与跨设备接力，开始在团队日常工程与办公流中稳定跑起来。</p>
+      </article>
+      <article class="s-card">
+        <span class="s-step">L3 · 业务系统 Agent 化</span>
+        <h3>数据打通、权限隔离与闭环交付</h3>
+        <p>真正进入企业核心业务：把散落的多源数据封装成强类型能力块，身份与授权锁死在服务端工具层，配合台账记忆与脚本化验收上线。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 选型对照：pi vs EasyAgent ===== -->
+<section class="cases">
+  <div class="container">
+    <div class="synergy-head">
+      <p class="eyebrow"><span class="dot"></span>诚实选型</p>
+      <h2>什么时候用 pi，什么时候用 EasyAgent？</h2>
+    </div>
+    <div class="cases-grid">
+      <article class="case-card case-card-gateway">
+        <span class="sp-badge sp-badge-gateway">B 端业务系统嵌入 · 推荐</span>
+        <h3>基于极简内核 pi 构建 Agent 友好系统</h3>
+        <p>
+          企业真实交付不需要一个沉重的独立桌面端，而是要把 Agent 干净地嵌进既有技术栈与业务数据里。
+          <code>pi</code>（MIT 协议，4 个内置工具、不到 1000 token 系统提示词）足够薄、边界清晰，让团队把 90% 的精力花在真正决定成败的业务能力块、权限矩阵与评测验收上。
+        </p>
+        <div class="case-links">
+          <a href={withBase('/blog/pi-production-01-why-pi/')}>为什么选 pi 内核 →</a>
+          <a href="https://github.com/nightgopher/agent-symbiosis" target="_blank" rel="noopener">agent-symbiosis 源码 ↗</a>
+        </div>
+      </article>
+      <article class="case-card">
+        <span class="sp-badge sp-badge-agent">C 端工作台 / 深度定制底层</span>
+        <h3>使用或基于 EasyAgent 底层改造</h3>
+        <p>
+          如果你需要的是开箱即用的个人多端 Agent 工作台（桌面 / Android / Web / TUI / 飞书），或者需要高度定制自己的 Agent 循环、审批机制、私有客户端与本地知识架构，
+          可以直接使用或基于 Go 全栈开源的 EasyAgent 源码进行二次开发。
+        </p>
+        <div class="case-links">
+          <a href={withBase('/easyagent/')}>了解 EasyAgent →</a>
+          <a href={withBase('/blog/series/easyagent-engineering/')}>从零构建 EasyAgent 专题 →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 四道生产级硬边界 ===== -->
+<section class="product product-gateway" id="pillars">
+  <div class="container">
+    <div class="product-head">
+      <div class="product-title">
+        <span class="p-icon p-icon-gateway" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </span>
+        <div>
+          <h2>生产级 Agent 的四道硬边界</h2>
+          <p class="p-tagline">全部脱敏开源，锚定 agent-symbiosis 真实公网代码</p>
+        </div>
+        <a class="ver-pill ver-pill-gateway" href={withBase('/blog/series/pi-production/')}>九章全动手</a>
+      </div>
+      <p class="p-desc">
+        每一块都不是概念空谈：从数据契约、组织级权限拦截，到多源系统集成、成本控制与回归评测，都能跟着对应章节在本地与公网完整复现。
+      </p>
+    </div>
+
+    <div class="practice-grid">
+      <a class="practice-card" href={withBase('/blog/pi-production-03-tools-blocks/')}>
+        <span class="practice-step">CH 01–03 · 数据与契约</span>
+        <h3>能力块代替散装工具，数与观点分离</h3>
+        <p>用 <code>registerTool + TypeBox</code> 封装多源业务查询与分析，强类型入参、结构化出参、三类可区分错误，杜绝模型瞎编业务数字。</p>
+        <span class="practice-more">第 3 章：自定义能力块 →</span>
+      </a>
+      <a class="practice-card" href={withBase('/blog/pi-production-04-identity-authz/')}>
+        <span class="practice-step">CH 04 · 权限边界</span>
+        <h3>身份不经过模型的工具层鉴权</h3>
+        <p>认证留在入口、授权下沉到工具、身份由服务端闭包绑定——部门长查跨部门数据在工具层直接 <code>PERMISSION_DENIED</code>，不靠 Prompt 祈祷。</p>
+        <span class="practice-more">第 4 章：工具层鉴权实操 →</span>
+      </a>
+      <a class="practice-card" href={withBase('/blog/pi-production-05-integration/')}>
+        <span class="practice-step">CH 05–06 · 集成与闭环</span>
+        <h3>既有系统接入与外置对策台账</h3>
+        <p>包装数据库、内部 API 与 MCP，实现「块可增删而中央不改」；把业务承诺与行动项写进外置台账而非易失的会话历史。</p>
+        <span class="practice-more">第 5–6 章：集成与记忆并发 →</span>
+      </a>
+      <a class="practice-card" href={withBase('/blog/pi-production-08-acceptance-evals/')}>
+        <span class="practice-step">CH 07–09 · 验收与上线</span>
+        <h3>模型路由、回归评测与自动化上线</h3>
+        <p>按任务难度路由强弱模型压低账单，用端到端对话断言、数字一致性与越权回归脚本替代“感觉能用”，配合 CI/CD 与密钥纪律稳定交付。</p>
+        <span class="practice-more">第 8–9 章：验收评测与上线 →</span>
+      </a>
+    </div>
+
+    <div class="practice-cta-bar">
+      <a class="btn btn-gateway" href={withBase('/blog/series/pi-production/')}>进入九章完整目录</a>
+      <a class="btn btn-ghost" href="https://github.com/nightgopher/agent-symbiosis" target="_blank" rel="noopener">agent-symbiosis 开源样板 ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 底部交流 CTA ===== -->
+<section class="final-cta">
+  <div class="container final-inner">
+    <h2>一起探讨 Agent 落地实践</h2>
+    <p>如果你也在探索企业 AI 培训进阶、多源业务数据接入，或把现有系统改造成 Agent 友好架构，欢迎直接交流。</p>
+    <div class="hero-cta">
+      <a class="btn btn-gateway" href={withBase('/feedback/')}>联系与交流群</a>
+      <a class="btn btn-ghost" href={withBase('/blog/series/pi-production/')}>从第 1 章开始读</a>
+    </div>
+  </div>
+</section>
+</main>
+</Base>
+
+<style>
+  .practice-hero-inner { max-width: 780px; }
+  .practice-hero-sub { max-width: 680px; }
+  .eyebrow-gateway { color: var(--accent-gateway); }
+  .case-card-gateway { border-color: rgba(157, 180, 255, 0.24); }
+  .case-card-gateway:hover { border-color: rgba(157, 180, 255, 0.45); }
+</style>

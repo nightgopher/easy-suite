@@ -1,0 +1,218 @@
+---
+import Base from '../layouts/Base.astro';
+import { absoluteUrl, withBase } from '../lib/site';
+
+const author = { '@type': 'Person', name: 'nightgopher', url: 'https://github.com/nightgopher' };
+
+const questions = [
+  ['第一次用，先做什么？', '安装桌面端，连接模型，选择一个项目文件夹。可以先问「请读一下 README，告诉我怎样启动这个项目，先别改文件」。'],
+  ['怎样检查它做了什么？', '在会话中查看工具调用和执行结果。修改代码时，可以要求它列出改动的文件、运行过的测试和仍未解决的问题。'],
+  ['离开电脑后如何继续？', '保持电脑开机并运行 EasyAgent，配对 Android 客户端或绑定飞书机器人，就能查看进度并继续对话。'],
+  ['它和 pi 生产级实践有什么关系？', 'EasyAgent 是面向个人与多端协同的开源自研工作台（Go 全栈，也适合深度定制底层）；而企业既有业务系统的嵌入改造更推荐使用极简内核 pi，详见「生产实践」页。'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareSourceCode',
+      name: 'EasyAgent',
+      description: 'Go 从零手写的开源个人 AI 编程助手与多端 Agent 工作台（桌面 / Android / Web / TUI / 飞书 / MCP）',
+      url: absoluteUrl('/easyagent/'),
+      codeRepository: 'https://github.com/nightgopher/easyagent',
+      programmingLanguage: 'Go',
+      license: 'https://github.com/nightgopher/easyagent/blob/main/LICENSE',
+      author,
+      softwareVersion: 'v0.57.0',
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: questions.map(([name, text]) => ({
+        '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+      })),
+    },
+  ],
+};
+---
+<Base
+  title="EasyAgent · 开源多端个人 Agent 工作台"
+  description="Go 从零自研的个人 AI 编程助手与多端 Agent 工作台（桌面 / Android / Web / TUI / 飞书 / MCP），开箱即用，也开放完整 Go SDK 与工程原理专题。"
+  schema={schema}
+>
+<main>
+<!-- ===== Hero ===== -->
+<section class="hero hero-subnav">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>EasyAgent · 开源个人 Agent 工作台</p>
+      <h1>用 Go 从零打磨的<br><span class="grad-agent">多端个人 Agent</span></h1>
+      <p class="hero-sub">
+        在电脑上用原生桌面或终端排查故障、修改代码、按步审批；出门用 Android 手机或飞书继续指挥同一台主机。
+        全栈 Go 自研开源，既能日常直接开用，也把底层循环、安全边界与记忆架构完全摊开。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-agent" href={withBase('/download/')}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          立即下载
+        </a>
+        <a class="btn btn-ghost" href={withBase('/docs/')}>
+          阅读文档中心
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span class="chip" data-repo="easyagent"><i class="dot dot-agent"></i>EasyAgent <b class="ver">v0.57.0</b></span>
+        <span class="chip chip-dim">macOS · Windows · Linux · Android · Web · 飞书</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="shot-frame shot-frame-hero">
+        <img
+          src={withBase('/screenshots/easyagent-desktop.webp')}
+          alt="EasyAgent 原生桌面客户端界面：深色青夜视觉、多工作区会话、模型切换与工具权限审批"
+          width="2094"
+          height="1630"
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+      <div class="flow-chips">
+        <span>桌面端</span><i>·</i><span>Android</span><i>·</i><span>Web</span><i>·</i><span>TUI</span><i>·</i><span>飞书</span>
+        <em>全端同一会话</em>
+      </div>
+    </div>
+  </div>
+  <div class="hero-glow hero-glow-agent" aria-hidden="true"></div>
+</section>
+
+<!-- ===== 宣传片与核心能力 ===== -->
+<section class="product product-agent" id="features">
+  <div class="container">
+    <div class="promo-video-wrap">
+      <div class="promo-video-head">
+        <span class="sp-badge sp-badge-agent">52 秒产品宣传片</span>
+        <span class="promo-video-meta">Go + MyGo 原生桌面 · 个人管家 · Android 远程审批 · 1080p</span>
+      </div>
+      <div class="shot-frame promo-video-frame">
+        <video
+          controls
+          preload="metadata"
+          playsinline
+          poster={withBase('/videos/easyagent-promo-poster.jpg')}
+          width="1920"
+          height="1080"
+        >
+          <source src={withBase('/videos/easyagent-promo.mp4')} type="video/mp4" />
+          你的浏览器暂不支持内置视频播放，可直接
+          <a href={withBase('/videos/easyagent-promo.mp4')}>下载宣传片 MP4</a>。
+        </video>
+      </div>
+    </div>
+
+    <div class="feature-grid feature-grid-3">
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+        <h3>原生桌面客户端</h3>
+        <p>MyGo 原生界面（青夜视觉），凭据存系统钥匙串，本机与远程主机一键切换、<code>/</code> 技能命令与工具审批。</p>
+      </article>
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></span>
+        <h3>Android 手机端</h3>
+        <p>Jetpack Compose 原生客户端，保存多个远程主机，离开电脑也能随时流式对话、审批命令与排队消息。</p>
+      </article>
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <h3>Web 工作区</h3>
+        <p>浏览器里也能获得完整体验：断线恢复与草稿保留、模型切换、工具结果展开与飞书/MCP 可视化配置。</p>
+      </article>
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
+        <h3>终端 TUI 与 Go SDK</h3>
+        <p>全屏终端界面、Markdown 渲染与 <code>/loop</code> 循环任务；核心运行时通过公共 Go SDK 复用与定制。</p>
+      </article>
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+        <h3>飞书对话与交付</h3>
+        <p>长连接接收消息，卡片随生成过程实时刷新；首次配对鉴权，支持向聊天主动播报与 <code>send_file</code> 直达交付。</p>
+      </article>
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+        <h3>MCP 与技能市场</h3>
+        <p>官方 Go SDK 传输（stdio / Streamable HTTP / OAuth），内置技能市场一键安装到 <code>~/.agents/skills</code>。</p>
+      </article>
+      <article class="card card-cta">
+        <div class="cta-info">
+          <h3>快速开始</h3>
+          <div class="card-links">
+            <a href={withBase('/download/')}>下载桌面端 / Android ↓</a>
+            <a href={withBase('/docs/config/')}>配置指南 →</a>
+            <a href={withBase('/stats/')}>查看公开分发看板 →</a>
+          </div>
+        </div>
+        <div class="codebox">
+          <div class="codebox-head"><span>macOS / Linux 一键安装 CLI</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+<pre><code>curl -fsSL https://dl.hwj123hwj.asia/dl/easyagent/install.sh | bash
+easyagent login   # 支持 Codex 登录，或一键配置 DeepSeek / OpenAI / Claude / 自定义模型</code></pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 底层原理与真实自用 ===== -->
+<section class="cases">
+  <div class="container">
+    <div class="synergy-head">
+      <p class="eyebrow"><span class="dot"></span>开源与透明</p>
+      <h2>既能直接用，也能看清每一层实现</h2>
+    </div>
+    <div class="cases-grid">
+      <article class="case-card">
+        <h3>从零构建 EasyAgent 工程专题</h3>
+        <p>6 篇源码级拆解：Go Agent 循环与事件流、提示注入与安全边界、Skill 编写工艺、飞书看门狗、跨设备 <code>/handoff</code> 接力、三层本地知识与独立记忆。</p>
+        <div class="case-links">
+          <a href={withBase('/blog/series/easyagent-engineering/')}>进入工程专题 →</a>
+          <a href="https://github.com/nightgopher/easyagent" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+        </div>
+      </article>
+      <article class="case-card">
+        <h3>官网自举与公开分发看板</h3>
+        <p>本站的文档同步、发布巡检与构建验证都在 EasyAgent 会话里跑过；下载量、版本分布与更新心跳全部对外公开，透明可查。</p>
+        <div class="case-links">
+          <a href={withBase('/blog/bootstrapped-by-easyagent/')}>官网自举案例 →</a>
+          <a href={withBase('/stats/')}>分发看板 →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 常见问题 ===== -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="synergy-head">
+      <p class="eyebrow"><span class="dot"></span>使用指南</p>
+      <h2>常见疑问</h2>
+    </div>
+    <div class="faq-grid">
+      {questions.map(([question, answer]) => (
+        <article class="faq-card"><h3>{question}</h3><p>{answer}</p></article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ===== 底部 CTA ===== -->
+<section class="final-cta">
+  <div class="container final-inner">
+    <h2>装上 EasyAgent，从手头的一个任务开始</h2>
+    <p>下载桌面端或 CLI，也可以进飞书交流群聊聊配置与二开经验。</p>
+    <div class="hero-cta">
+      <a class="btn btn-agent" href={withBase('/download/')}>前往下载页</a>
+      <a class="btn btn-ghost" href={withBase('/docs/')}>浏览文档中心</a>
+      <a class="btn btn-ghost" href={withBase('/feedback/')}>反馈与交流群</a>
+    </div>
+  </div>
+</section>
+</main>
+</Base>

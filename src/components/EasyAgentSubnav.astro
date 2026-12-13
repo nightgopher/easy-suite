@@ -1,0 +1,112 @@
+---
+import { withBase } from '../lib/site';
+
+interface Props {
+  pagePath: string;
+}
+
+const { pagePath } = Astro.props;
+
+const items = [
+  { label: '概览', href: '/easyagent/', active: pagePath === '/easyagent' || pagePath === '/easyagent/' },
+  { label: '下载', href: '/download/', active: pagePath.startsWith('/download') },
+  { label: '文档', href: '/docs/', active: pagePath.startsWith('/docs') },
+  { label: '看板', href: '/stats/', active: pagePath.startsWith('/stats') },
+  { label: '更新记录', href: '/changelog/', active: pagePath.startsWith('/changelog') },
+];
+---
+<div class="ea-subnav" role="navigation" aria-label="EasyAgent 产品导航">
+  <div class="container ea-subnav-inner">
+    <a class="ea-subnav-brand" href={withBase('/easyagent/')}>
+      <i class="dot dot-agent" aria-hidden="true"></i>
+      <span>EasyAgent</span>
+      <b class="ea-subnav-ver" data-repo="easyagent"><span class="ver">v0.57.0</span></b>
+    </a>
+    <div class="ea-subnav-links">
+      {items.map((item) => (
+        <a href={withBase(item.href)} class={item.active ? 'active' : undefined}>
+          {item.label}
+        </a>
+      ))}
+    </div>
+    <a class="ea-subnav-repo" href="https://github.com/nightgopher/easyagent" target="_blank" rel="noopener">
+      GitHub ↗
+    </a>
+  </div>
+</div>
+
+<style>
+  .ea-subnav {
+    position: sticky;
+    top: 62px;
+    margin-top: 62px;
+    z-index: 90;
+    background: rgba(16, 28, 29, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .ea-subnav-inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 44px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .ea-subnav-inner::-webkit-scrollbar { display: none; }
+  .ea-subnav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ea-subnav-ver {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent-agent);
+    background: var(--accent-agent-dim);
+    border: 1px solid rgba(130, 213, 202, 0.28);
+    border-radius: 999px;
+    padding: 1px 8px;
+  }
+  .ea-subnav-links {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .ea-subnav-links a {
+    font-size: 13px;
+    color: var(--text-secondary);
+    padding: 5px 11px;
+    border-radius: 6px;
+    transition: color 0.15s, background 0.15s;
+  }
+  .ea-subnav-links a:hover {
+    color: var(--text-primary);
+    background: rgba(130, 213, 202, 0.08);
+  }
+  .ea-subnav-links a.active {
+    color: var(--accent-agent);
+    background: var(--accent-agent-dim);
+    font-weight: 500;
+  }
+  .ea-subnav-repo {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-tertiary);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.15s;
+  }
+  .ea-subnav-repo:hover { color: var(--accent-agent); }
+  @media (max-width: 680px) {
+    .ea-subnav-repo { display: none; }
+  }
+</style>

@@ -1,0 +1,143 @@
+---
+import { withBase } from '../lib/site';
+
+const chapters = [
+  [0, '00:00', '新品发布'],
+  [10, '00:10', '桌面工作台'],
+  [15, '00:15', '交给管家'],
+  [26, '00:26', '专家分工'],
+  [43, '00:43', '调整预算'],
+  [53, '00:53', '知识与技能'],
+  [63, '01:03', '飞书跟进'],
+  [72, '01:12', '手机审批'],
+  [80, '01:20', '模型与主机'],
+];
+const previews = [
+  ['tasks', '任务中心', '查看待处理事项，验收成果或回到原会话。'],
+  ['connectors', '连接器', '设置飞书私聊的默认处理人，管理 MCP 服务。'],
+];
+const full = withBase('/videos/easyagent-promo.mp4?launch90-layout-v2');
+---
+<section class="demo" aria-label="EasyAgent 产品演示">
+  <div class="player">
+    <div class="screen">
+    <video controls playsinline preload="none" width="1920" height="1080"
+      aria-label="EasyAgent 开发版演示，四位专家协作筹备一场新品试饮会" poster={withBase('/videos/easyagent-promo-poster.jpg?launch90-layout-v2')}>
+      <source media="(max-width: 760px)" src={withBase('/videos/easyagent-promo-720.mp4?launch90-layout-v2')} type="video/mp4"/>
+      <source src={full} type="video/mp4"/>
+      <track kind="captions" srclang="zh" label="中文旁白" default src={withBase('/videos/easyagent-zh.vtt?launch90-layout-v2')}/>
+    </video>
+    <button class="cover" type="button" hidden aria-label="播放 90 秒产品演示">
+      <img src={withBase('/videos/easyagent-promo-poster.jpg?launch90-layout-v2')} alt="" />
+      <span class="play">▶　播放演示 · 90 秒</span>
+    </button>
+    </div>
+    <nav aria-label="视频章节" hidden>
+      <h3>开发版演示 <small>90 秒</small></h3>
+      {chapters.map(([start, time, title]) => (
+        <button type="button" data-start={start}><span>{time}</span>{title}</button>
+      ))}
+    </nav>
+  </div>
+  <p role="status" hidden>视频暂时无法播放，请使用下方 MP4 链接或查看文字版。</p>
+  <div class="links">
+    <details><summary>演示文字版</summary>
+      <p>周六要办一场冷萃咖啡试饮会。个人管家把策划、文案、预算和排期分给四位专家。预算临时从五万减到三万，你可以在任务中心核对场地费用，再标记完成。</p>
+      <p>专家可以参考知识库里的品牌手册、使用已安装的技能和接入的工具。离开电脑后，用飞书问管家活动安排，在手机上确认操作。模型和运行主机都由你选择。</p>
+    </details>
+    <a href={full} download>下载演示 · 1080p</a>
+    <a href={withBase('/download/')} class="install">下载正式版 ↓</a>
+  </div>
+  <h3>桌面新版预览 <small>含模拟任务、交互示意及合成旁白，实际功能以正式版为准</small></h3>
+  <div class="preview">
+    {previews.map(([id,title,description]) => (
+      <a href={withBase('/screenshots/agent-'+id+'.webp')} target="_blank" rel="noopener">
+        <strong>{title} <span aria-label="在新窗口查看大图">↗</span></strong>
+        <p>{description}</p>
+        <img src={withBase('/screenshots/agent-'+id+'.webp')} alt={title+'界面示例'} width="1240" height="820" loading="lazy"/>
+      </a>
+    ))}
+  </div>
+</section>
+<script>
+  for (const demo of document.querySelectorAll('.demo')) {
+    const video = demo.querySelector('video')!;
+    const nav = demo.querySelector('nav')!;
+    const warning = demo.querySelector<HTMLElement>('[role=status]')!;
+    const chapters = Array.from(nav.querySelectorAll('button'));
+    const update = () => {
+      const current = chapters.filter(b => Number(b.dataset.start) <= video.currentTime).pop();
+      for (const button of chapters) {
+        if (button === current && !video.ended) button.setAttribute('aria-current','time');
+        else button.removeAttribute('aria-current');
+      }
+    };
+    const cover = demo.querySelector<HTMLButtonElement>('.cover')!;
+    const reveal = () => { cover.hidden = true; video.removeAttribute('inert'); };
+    const play = () => {
+      reveal();
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') warning.hidden = false;
+      });
+    };
+    if (video.paused && !video.currentTime) {
+      cover.hidden = false;
+      video.setAttribute('inert', '');
+    }
+    cover.addEventListener('click', () => { play(); video.focus({preventScroll:true}); });
+    video.addEventListener('play', reveal);
+    nav.hidden = false;
+    for (const button of chapters) {
+      button.addEventListener('click', () => {
+        video.currentTime = Number(button.dataset.start);
+        play();
+      });
+    }
+    video.addEventListener('error', () => warning.hidden = false);
+    video.querySelector('source:last-of-type')?.addEventListener('error', () => warning.hidden = false);
+    video.addEventListener('playing', () => warning.hidden = true);
+    video.addEventListener('timeupdate', update);
+    video.addEventListener('ended', update);
+    update();
+  }
+</script>
+<style>
+  .demo {margin-bottom:32px}
+  .demo > h3 {gap:10px; flex-wrap:wrap}
+  .player {display:grid;grid-template-columns:minmax(0,1fr) 260px;align-items:center;background:var(--bg-secondary);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+  video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0e1618}
+  @container (max-width: 480px) { video::cue {font-size:3.55cqw} }
+  .player:has(nav[hidden]) .screen {grid-column:1/-1}
+  .screen {position:relative;container-type:inline-size}
+  .cover:not([hidden]) {position:absolute;inset:0;padding:0;width:100%;border:0;cursor:pointer;background:var(--bg-base)}
+  .cover:focus-visible {outline:3px solid var(--accent-agent);outline-offset:-4px}
+  .cover img {width:100%;height:100%;border-radius:0}
+  .play {position:absolute;left:6.5%;top:76%;padding:1.25cqw 2cqw;border-radius:50px;background:var(--accent-agent);color:var(--bg-base);font-weight:600;font-size:max(10px,2cqw)}
+  .cover:hover .play {background:var(--accent-agent-hover)}
+  nav {padding:14px}
+  h3 {display:flex;align-items:center;justify-content:space-between;font-size:18px;margin:0 0 14px}
+  nav h3 {margin:0 10px 12px}
+  small {font-size:13px;font-weight:400;color:var(--text-secondary)}
+  nav button {display:flex;align-items:center;gap:14px;width:100%;padding:0 10px;min-height:41px;font:inherit;font-size:14px;cursor:pointer;border:none;border-radius:8px;background:transparent;color:var(--text-secondary)}
+  nav button span {font:12px var(--font-mono)}
+  nav button:hover {background:var(--bg-hover)}
+  nav button[aria-current] {color:var(--accent-agent);background:var(--accent-agent-dim)}
+  .links {display:flex;align-items:baseline;flex-wrap:wrap;gap:12px 22px;font-size:14px;margin:14px 0 36px}
+  details {flex:1 1 140px}
+  summary {cursor:pointer;color:var(--text-secondary)}
+  .install {padding:9px 16px;background:var(--accent-agent);color:var(--bg-base);font-weight:600;border-radius:8px}
+  .preview {display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .preview a {padding:18px 18px 0;border-radius:12px;background:var(--bg-secondary);border:1px solid var(--border);color:var(--text-primary);text-decoration:none;overflow:hidden}
+  .preview a:hover {border-color:var(--accent-agent)}
+  strong span {float:right;color:var(--accent-agent)}
+  p {margin:6px 0 16px;font-size:14px;color:var(--text-secondary)}
+  img {display:block;width:100%;height:auto;border-radius:8px 8px 0 0}
+  @media(max-width:940px){
+    .player,.preview {grid-template-columns:1fr}
+    nav:not([hidden]) {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}
+    nav h3 {grid-column:1/-1;margin:4px 6px}
+    nav button {min-height:44px;font-size:13px;gap:6px;padding:0 4px;text-align:left}
+    nav button span {font-size:11px}
+    .links {font-size:13px;gap:12px}
+  }
+</style>

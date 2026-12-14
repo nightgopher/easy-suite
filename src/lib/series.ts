@@ -149,6 +149,18 @@ export const SERIES: Record<string, SeriesDef> = {
       },
     ],
   },
+  'small-models': {
+    id: 'small-models',
+    title: '小模型训练与微调实战',
+    subtitle: '从准备样本到部署推理，记录每一轮实验的取舍',
+    badge: '机器学习',
+    accent: 'agent',
+    ongoing: true,
+    intro:
+      '小模型在哪些任务上够用？补哪些数据，才能减少最难发现的误判？' +
+      '从一次文本分类器蒸馏开始，记录数据构造、微调、量化和评测的过程。每次实验都把准确率、推理速度和内存占用放在一起看。',
+    chapters: [], // 按文章的 seriesOrder 自动生成目录
+  },
   'godot-gamedev': {
     id: 'godot-gamedev',
     title: 'Godot 游戏开发实战',

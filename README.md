@@ -9,7 +9,7 @@
 - **EasyAgent 产品空间**（`/easyagent/` · `/download/` · `/docs/` · `/stats/`）— [nightgopher/easyagent](https://github.com/nightgopher/easyagent)，Go 从零手写的开源多端个人 Agent 工作台
 - **生产实践**（`/practice/`）— 基于极简内核 `pi` 与 [nightgopher/agent-symbiosis](https://github.com/nightgopher/agent-symbiosis) 的 Agent 友好业务系统落地方法论
 - **技能市场**（`/skills/`）— 本体同仓维护于 `skills/`，支持 `npx skills add` 一键安装
-- **多专题博客**（`/blog/`）— `用 pi 构建生产级 Agent`、`从零构建 EasyAgent`、`Godot 游戏开发实战` 及 RSS 订阅（`/rss.xml`）
+- **多专题博客**（`/blog/`）— `用 pi 构建生产级 Agent`、`从零构建 EasyAgent`、`小模型训练与微调实战`、`Godot 游戏开发实战` 及 RSS 订阅（`/rss.xml`）
 
 ## 结构
 
@@ -55,6 +55,8 @@ tags: [产品动态]
 
 正文，支持 Markdown 与 Shiki 代码高亮。
 ```
+
+小模型专题文章在 frontmatter 中加入 `series: small-models` 和按发布顺序递增的 `seriesOrder`，专题目录自动收录。发布前检查正文和元数据，使用脱敏案例，避免原始对话、内部链接和部署信息。
 
 `draft: true` 的文章不会构建发布。日期按日历日期展示，无时区偏移。
 

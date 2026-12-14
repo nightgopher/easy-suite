@@ -9,19 +9,47 @@ import { SERIES } from '../../lib/series';
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
   const sorted = posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
-  return sorted.map((post, i) => ({
-    params: { slug: post.id },
-    props: { post, newer: sorted[i - 1] ?? null, older: sorted[i + 1] ?? null },
-  }));
+
+  const bySeries = new Map<string, CollectionEntry<'blog'>[]>();
+  for (const p of posts) {
+    if (!p.data.series) continue;
+    const list = bySeries.get(p.data.series) ?? [];
+    list.push(p);
+    bySeries.set(p.data.series, list);
+  }
+  for (const list of bySeries.values()) {
+    list.sort((a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0));
+  }
+
+  return sorted.map((post, i) => {
+    const seriesPosts = post.data.series ? (bySeries.get(post.data.series) ?? []) : [];
+    const sIdx = seriesPosts.findIndex((p) => p.id === post.id);
+    return {
+      params: { slug: post.id },
+      props: {
+        post,
+        newer: sorted[i - 1] ?? null,
+        older: sorted[i + 1] ?? null,
+        seriesPosts,
+        seriesPrev: sIdx > 0 ? seriesPosts[sIdx - 1] : null,
+        seriesNext: sIdx >= 0 && sIdx < seriesPosts.length - 1 ? seriesPosts[sIdx + 1] : null,
+      },
+    };
+  });
 }
 
 type Props = {
   post: CollectionEntry<'blog'>;
   newer: CollectionEntry<'blog'> | null;
   older: CollectionEntry<'blog'> | null;
+  seriesPosts: CollectionEntry<'blog'>[];
+  seriesPrev: CollectionEntry<'blog'> | null;
+  seriesNext: CollectionEntry<'blog'> | null;
 };
 
-const { post, newer, older } = Astro.props;
+const { post, newer, older, seriesPosts, seriesPrev, seriesNext } = Astro.props;
+const seriesDef = post.data.series ? SERIES[post.data.series] : null;
+const currentSeriesIndex = seriesPosts.findIndex((p) => p.id === post.id);
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const canonical = absoluteUrl(`/blog/${post.id}/`);
@@ -90,29 +118,93 @@ const schema = {
           )}
         </div>
 
-        {(older || newer) && (
-          <nav class="post-nav" aria-label="上下篇">
-            {older ? (
-              <a class="post-nav-link" href={withBase(`/blog/${older.id}/`)}>
-                <span class="post-nav-dir">← 较早一篇</span>
-                <span class="post-nav-title">{older.data.title}</span>
-              </a>
-            ) : (
-              <span />
-            )}
-            {newer ? (
-              <a class="post-nav-link post-nav-next" href={withBase(`/blog/${newer.id}/`)}>
-                <span class="post-nav-dir">较新一篇 →</span>
-                <span class="post-nav-title">{newer.data.title}</span>
-              </a>
-            ) : (
-              <span />
-            )}
-          </nav>
+        {seriesDef && seriesPosts.length > 0 && (
+          <details class="series-box">
+            <summary class="series-box-summary">
+              <span class="series-box-title">
+                <span class="series-box-badge">{seriesDef.badge ?? '系列专题'}</span>
+                <strong>{seriesDef.title}</strong>
+                <span class="series-box-progress">第 {currentSeriesIndex + 1} / {seriesPosts.length} 篇</span>
+              </span>
+              <span class="series-box-toggle">展开全部章节</span>
+            </summary>
+            <ol class="series-box-list">
+              {seriesPosts.map((sp, idx) => (
+                <li class={sp.id === post.id ? 'is-current' : undefined}>
+                  {sp.id === post.id ? (
+                    <span class="series-box-current">
+                      <span class="series-box-num">{String(sp.data.seriesOrder ?? idx + 1).padStart(2, '0')}</span>
+                      <span>{sp.data.title}</span>
+                      <em>当前阅读</em>
+                    </span>
+                  ) : (
+                    <a href={withBase(`/blog/${sp.id}/`)}>
+                      <span class="series-box-num">{String(sp.data.seriesOrder ?? idx + 1).padStart(2, '0')}</span>
+                      <span>{sp.data.title}</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ol>
+            <div class="series-box-foot">
+              <a href={withBase(`/blog/series/${seriesDef.id}/`)}>查看专题完整介绍 →</a>
+              {seriesDef.repo && (
+                <a href={seriesDef.repo.url} target="_blank" rel="noopener">配套仓库：{seriesDef.repo.label} ↗</a>
+              )}
+            </div>
+          </details>
+        )}
+
+        {seriesDef ? (
+          (seriesPrev || seriesNext) && (
+            <nav class="post-nav" aria-label="专题上下章">
+              {seriesPrev ? (
+                <a class="post-nav-link" href={withBase(`/blog/${seriesPrev.id}/`)}>
+                  <span class="post-nav-dir">← 上一章</span>
+                  <span class="post-nav-title">{seriesPrev.data.title}</span>
+                </a>
+              ) : (
+                <span />
+              )}
+              {seriesNext ? (
+                <a class="post-nav-link post-nav-next" href={withBase(`/blog/${seriesNext.id}/`)}>
+                  <span class="post-nav-dir">下一章 →</span>
+                  <span class="post-nav-title">{seriesNext.data.title}</span>
+                </a>
+              ) : (
+                <span />
+              )}
+            </nav>
+          )
+        ) : (
+          (older || newer) && (
+            <nav class="post-nav" aria-label="上下篇">
+              {older ? (
+                <a class="post-nav-link" href={withBase(`/blog/${older.id}/`)}>
+                  <span class="post-nav-dir">← 较早一篇</span>
+                  <span class="post-nav-title">{older.data.title}</span>
+                </a>
+              ) : (
+                <span />
+              )}
+              {newer ? (
+                <a class="post-nav-link post-nav-next" href={withBase(`/blog/${newer.id}/`)}>
+                  <span class="post-nav-dir">较新一篇 →</span>
+                  <span class="post-nav-title">{newer.data.title}</span>
+                </a>
+              ) : (
+                <span />
+              )}
+            </nav>
+          )
         )}
 
         <footer class="post-footer">
-          <a href={withBase('/blog/')}>← 返回博客列表</a>
+          {seriesDef ? (
+            <a href={withBase(`/blog/series/${seriesDef.id}/`)}>← 返回「{seriesDef.title}」专题目录</a>
+          ) : (
+            <a href={withBase('/blog/')}>← 返回博客列表</a>
+          )}
         </footer>
       </div>
     </article>

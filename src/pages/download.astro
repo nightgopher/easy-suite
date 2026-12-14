@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { withBase } from '../lib/site';
+import { withBase, EASYAGENT_VERSION } from '../lib/site';
 
 /**
  * 下载页：所有链接走 dl 分发层（dl.hwj123hwj.asia），?ch=site 做渠道归因。
@@ -18,7 +18,7 @@ const schema = {
   operatingSystem: 'macOS, Linux, Windows, Android',
   applicationCategory: 'DeveloperApplication',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'CNY' },
-  softwareVersion: 'v0.57.0',
+  softwareVersion: EASYAGENT_VERSION,
   author: { '@type': 'Person', name: 'nightgopher', url: 'https://github.com/nightgopher' },
 };
 ---
@@ -43,7 +43,7 @@ const schema = {
     <header class="dl-head">
       <h2>EasyAgent</h2>
       <p class="dl-tagline">个人 AI 编程助手与 Agent 工作台（桌面 / 移动 / CLI）</p>
-      <span class="dl-chip" data-repo="easyagent"><i class="dot dot-agent"></i>最新版 <b class="ver">v0.57.0</b></span>
+      <span class="dl-chip" data-repo="easyagent"><i class="dot dot-agent"></i>最新版 <b class="ver">{EASYAGENT_VERSION}</b></span>
     </header>
 
     <div class="dl-grid">

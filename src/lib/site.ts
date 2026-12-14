@@ -26,3 +26,6 @@ export function absoluteUrl(path: string): string {
 
 /** 默认 OG 分享图（1200×630，挂在主站） */
 export const OG_IMAGE = absoluteUrl('/og/easyagent.png');
+
+/** EasyAgent 静态构建兜底版本号（前端加载时会经 GitHub Releases API 动态刷新） */
+export const EASYAGENT_VERSION = 'v0.57.0';

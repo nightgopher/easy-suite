@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { absoluteUrl, withBase } from '../lib/site';
+import { absoluteUrl, withBase, EASYAGENT_VERSION } from '../lib/site';
 import { formatDate } from '../lib/format';
 import { SERIES } from '../lib/series';
 import skillsRaw from '../../skills-data/registry/skills.json';
@@ -52,7 +52,7 @@ const schema = {
       programmingLanguage: 'Go',
       license: 'https://github.com/nightgopher/easyagent/blob/main/LICENSE',
       author,
-      softwareVersion: 'v0.57.0',
+      softwareVersion: EASYAGENT_VERSION,
     },
   ],
 };
@@ -82,7 +82,7 @@ const schema = {
         </a>
       </div>
       <div class="hero-meta">
-        <a class="chip chip-link" href={withBase('/easyagent/')} data-repo="easyagent"><i class="dot dot-agent"></i>EasyAgent <b class="ver">v0.57.0</b></a>
+        <a class="chip chip-link" href={withBase('/easyagent/')} data-repo="easyagent"><i class="dot dot-agent"></i>EasyAgent <b class="ver">{EASYAGENT_VERSION}</b></a>
         <a class="chip chip-link" href={withBase('/practice/')}><i class="dot dot-gateway"></i>pi 九章实战 · agent-symbiosis</a>
         <a class="chip chip-link" href={withBase('/skills/')}><span class="chip-dim">{skillCount} 技能 · {promptCount} 提示词</span></a>
       </div>
@@ -119,7 +119,7 @@ const schema = {
       <article class="hub-pillar hub-pillar-agent">
         <div class="hub-pillar-head">
           <span class="sp-badge sp-badge-agent">C 端开源产品 · 底层能力证明</span>
-          <a class="ver-pill ver-pill-agent" data-repo="easyagent" href={withBase('/download/')}>v0.57.0</a>
+          <a class="ver-pill ver-pill-agent" data-repo="easyagent" href={withBase('/download/')}>{EASYAGENT_VERSION}</a>
         </div>
         <h3>EasyAgent · 多端个人 Agent 工作台</h3>
         <p>

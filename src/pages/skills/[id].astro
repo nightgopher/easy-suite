@@ -38,8 +38,7 @@ export function getStaticPaths() {
 type Props = { entry: FlatEntry };
 const { entry } = Astro.props;
 const canonical = absoluteUrl(`/skills/${entry.kind === 'prompt' ? 'prompt-' : ''}${entry.id}/`);
-const installCmd = entry.installCommand
-  ?? (entry.kind === 'prompt' ? `custom-skills use ${entry.id}` : undefined);
+const installCmd = entry.installCommand;
 const showDetailed = Boolean(
   entry.detailedDescription && entry.detailedDescription.trim() !== entry.description.trim(),
 );
@@ -74,7 +73,15 @@ const showDetailed = Boolean(
         <div class="codebox sd-codebox">
           <div class="codebox-head">
             <span>{entry.kind === 'prompt' ? '使用方式' : '一键安装'}</span>
-            <button class="copy-btn" type="button" data-copy>复制</button>
+            <button
+              class="copy-btn"
+              type="button"
+              data-copy
+              data-umami-event="skill-copy"
+              data-umami-event-id={entry.id}
+              data-umami-event-kind={entry.kind}
+              data-umami-event-source="detail"
+            >复制</button>
           </div>
           <pre><code>{installCmd}</code></pre>
         </div>
@@ -102,7 +109,16 @@ const showDetailed = Boolean(
       <div class="sd-section">
         <h2>提示词全文</h2>
         <div class="codebox sd-prompt-box">
-          <div class="codebox-head"><span>prompt</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+          <div class="codebox-head">
+            <span>prompt</span>
+            <button
+              class="copy-btn"
+              type="button"
+              data-copy
+              data-umami-event="prompt-copy"
+              data-umami-event-id={entry.id}
+            >复制</button>
+          </div>
           <pre><code>{entry.promptContent}</code></pre>
         </div>
       </div>
@@ -115,12 +131,23 @@ const showDetailed = Boolean(
           href={`https://github.com/${entry.upstream}${entry.upstreamPath ? `/tree/main/${entry.upstreamPath}` : ''}`}
           target="_blank"
           rel="noopener"
+          data-umami-event="skill-repo-click"
+          data-umami-event-id={entry.id}
+          data-umami-event-target="upstream"
         >
           上游仓库（{entry.upstream}）↗
         </a>
       )}
       {entry.githubUrl && (
-        <a class="btn btn-ghost" href={entry.githubUrl} target="_blank" rel="noopener">查看技能源码 →</a>
+        <a
+          class="btn btn-ghost"
+          href={entry.githubUrl}
+          target="_blank"
+          rel="noopener"
+          data-umami-event="skill-repo-click"
+          data-umami-event-id={entry.id}
+          data-umami-event-target="source"
+        >查看技能源码 →</a>
       )}
       <a class="btn btn-ghost" href="https://github.com/nightgopher/easy-suite/tree/main/skills" target="_blank" rel="noopener">浏览全部技能目录 →</a>
     </div>

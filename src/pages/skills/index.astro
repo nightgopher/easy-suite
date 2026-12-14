@@ -168,7 +168,7 @@ const canonical = absoluteUrl('/skills/');
         <div class="codebox skills-hint-box">
           <div class="codebox-head">
             <span>shell</span>
-            <button class="copy-btn" type="button" data-copy>复制</button>
+            <button class="copy-btn" type="button" data-copy data-umami-event="skill-install-hint-copy">复制</button>
           </div>
           <pre><code>npx skills add https://github.com/nightgopher/easy-suite --skill &lt;id&gt;</code></pre>
         </div>
@@ -236,7 +236,9 @@ const canonical = absoluteUrl('/skills/');
           <a
             class={`skills-card skills-card-${e.kind}`}
             href={withBase(`/skills/${slug}/`)}
+            data-id={e.id}
             data-kind={e.kind}
+            data-category={e.category.id}
             data-tags={JSON.stringify([e.category.id])}
             data-search={searchBlob}
           >
@@ -263,6 +265,8 @@ const canonical = absoluteUrl('/skills/');
                   type="button"
                   class="sc-copy"
                   data-copy-cmd={cmd}
+                  data-skill-id={e.id}
+                  data-skill-kind={e.kind}
                   title="复制安装命令"
                 >
                   复制命令
@@ -313,12 +317,20 @@ const canonical = absoluteUrl('/skills/');
     if (emptyEl) emptyEl.hidden = visible > 0;
   }
 
+  function trackSkill(name: string, payload?: Record<string, string>) {
+    try {
+      const u = (window as unknown as { umami?: { track: (n: string, d?: Record<string, string>) => void } }).umami;
+      u?.track(name, payload);
+    } catch { /* 统计失败不影响交互 */ }
+  }
+
   kindTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       kindTabs.forEach((t) => t.classList.remove('active'));
       tab.classList.add('active');
       activeKind = tab.dataset.kind ?? '';
       applyFilter();
+      trackSkill('skill-filter', { kind: activeKind || 'all', category: activeTag || 'all' });
     });
   });
 
@@ -328,6 +340,7 @@ const canonical = absoluteUrl('/skills/');
       btn.classList.add('active');
       activeTag = btn.dataset.tag ?? '';
       applyFilter();
+      trackSkill('skill-filter', { kind: activeKind || 'all', category: activeTag || 'all' });
     });
   });
 
@@ -359,6 +372,17 @@ const canonical = absoluteUrl('/skills/');
     });
   }
 
+  /* 卡片点击进入详情埋点 */
+  cards.forEach((card) => {
+    card.addEventListener('click', () => {
+      trackSkill('skill-open', {
+        id: card.dataset.id ?? '',
+        kind: card.dataset.kind ?? '',
+        category: card.dataset.category ?? '',
+      });
+    });
+  });
+
   /* 卡片内一键复制安装命令（阻止触发卡片跳转） */
   document.querySelectorAll<HTMLButtonElement>('.sc-copy').forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -366,6 +390,11 @@ const canonical = absoluteUrl('/skills/');
       e.stopPropagation();
       const cmd = btn.dataset.copyCmd ?? '';
       if (!cmd) return;
+      trackSkill('skill-copy', {
+        id: btn.dataset.skillId ?? '',
+        kind: btn.dataset.skillKind ?? 'skill',
+        source: 'list',
+      });
       const done = () => {
         btn.textContent = '已复制';
         btn.classList.add('done');

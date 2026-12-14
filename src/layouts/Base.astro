@@ -60,7 +60,7 @@ const isEasyAgentSection =
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={socialImage}>
 {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-<script is:inline defer src="https://stats.hwj123hwj.asia/script.js" data-website-id="99bac9db-f84d-4f21-9e36-664d2665f35e" data-domains="hwj123hwj.asia,nightgopher.github.io"></script>
+<script is:inline defer src="https://stats.hwj123hwj.asia/script.js" data-website-id="99bac9db-f84d-4f21-9e36-664d2665f35e" data-domains="hwj123hwj.asia,www.hwj123hwj.asia,nightgopher.github.io" data-do-not-track="true" data-exclude-hash="true"></script>
 </head>
 <body>
 
@@ -134,6 +134,8 @@ const isEasyAgentSection =
 </footer>
 
 <script>
+  import { watchConversions, copied } from '../lib/analytics';
+  watchConversions();
   /* 交互脚本（迁移自原 js/main.js）：移动端菜单 / 代码复制 / 版本号在线刷新
      以 module 形式在 DOM 解析后执行，各段按元素存在与否自动生效 */
 
@@ -158,6 +160,7 @@ const isEasyAgentSection =
   /* ---- 代码复制：首页 codebox 与文章代码块共用 ---- */
   function copyToClipboard(text: string, btn: HTMLElement) {
     function done() {
+      copied(btn);
       btn.textContent = "已复制";
       btn.classList.add("done");
       setTimeout(() => {
@@ -172,7 +175,7 @@ const isEasyAgentSection =
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand("copy"); done(); } catch { /* 忽略 */ }
+      try { if (document.execCommand("copy")) done(); } catch { /* 忽略 */ }
       document.body.removeChild(ta);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {

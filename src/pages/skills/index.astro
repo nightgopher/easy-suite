@@ -390,12 +390,12 @@ const canonical = absoluteUrl('/skills/');
       e.stopPropagation();
       const cmd = btn.dataset.copyCmd ?? '';
       if (!cmd) return;
-      trackSkill('skill-copy', {
-        id: btn.dataset.skillId ?? '',
-        kind: btn.dataset.skillKind ?? 'skill',
-        source: 'list',
-      });
       const done = () => {
+        trackSkill('skill-copy', {
+          id: btn.dataset.skillId ?? '',
+          kind: btn.dataset.skillKind ?? 'skill',
+          source: 'list',
+        });
         btn.textContent = '已复制';
         btn.classList.add('done');
         setTimeout(() => {

@@ -77,10 +77,9 @@ const showDetailed = Boolean(
               class="copy-btn"
               type="button"
               data-copy
-              data-umami-event="skill-copy"
-              data-umami-event-id={entry.id}
-              data-umami-event-kind={entry.kind}
-              data-umami-event-source="detail"
+              data-copy-event="skill-copy"
+              data-skill-id={entry.id}
+              data-skill-kind={entry.kind}
             >复制</button>
           </div>
           <pre><code>{installCmd}</code></pre>
@@ -115,8 +114,8 @@ const showDetailed = Boolean(
               class="copy-btn"
               type="button"
               data-copy
-              data-umami-event="prompt-copy"
-              data-umami-event-id={entry.id}
+              data-copy-event="prompt-copy"
+              data-skill-id={entry.id}
             >复制</button>
           </div>
           <pre><code>{entry.promptContent}</code></pre>

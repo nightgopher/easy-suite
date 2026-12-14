@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { BASE } from '../lib/site';
+const mirror = BASE === '/easy-suite';
+---
+<Base title="统计设置 · EasySuite" description="选择是否将当前浏览器的访问、试玩和下载计入网站统计。">
+  <main id="analytics-settings">
+    <p class="eyebrow">隐私偏好</p>
+    <h1>统计设置</h1>
+    <p class="intro">开启排除后，本浏览器的访问、试玩和下载将不计入本站统计。</p>
+    <section id="preference" aria-labelledby="preference-title">
+      <div class="row">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <rect x="2" y="3.5" width="20" height="17" rx="3"/><path d="M2 8h20M5 5.8h.2M8 5.8h.2M9 14l2 2 4-4"/>
+        </svg>
+        <h2 id="preference-title">当前浏览器</h2>
+        <span id="state">正在检查</span>
+      </div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <button type="button" class="btn btn-agent" id="toggle-exclusion" disabled>排除当前浏览器</button>
+      <noscript>请启用 JavaScript 后再更改设置。</noscript>
+    </section>
+    <dl>
+      <div>
+        <dt>生效范围</dt>
+        <dd>{mirror
+          ? <span>仅限此 GitHub 镜像。请到<a href="https://hwj123hwj.asia/analytics-settings/">主站统计设置</a>管理官网、子站和下载统计。</span>
+          : <span>官网、博客、技能市场、游戏厅、燕园自习室、814 电路和本站下载服务。</span>}</dd>
+      </div>
+      <div>
+        <dt>其他设备</dt>
+        <dd>每个浏览器单独设置。偏好用一枚 Cookie 保存一年，清除网站数据后需重新开启。已打开的页面请刷新。</dd>
+      </div>
+      <div>
+        <dt>统计边界</dt>
+        <dd>只影响之后的访问。命令行、独立客户端和 GitHub 等第三方平台的计数不随此设置改变。</dd>
+      </div>
+    </dl>
+  </main>
+</Base>
+
+<script>
+  import { optedOut, optOutName, primaryDomain } from '../lib/analytics-preference';
+  const button = document.querySelector<HTMLButtonElement>('#toggle-exclusion')!;
+  const state = document.getElementById('state')!;
+  const message = document.getElementById('message')!;
+  const panel = document.getElementById('preference')!;
+  const primary = [primaryDomain, 'www.' + primaryDomain].includes(location.hostname);
+  const mirror = location.hostname === 'nightgopher.github.io';
+  const scope = primary ? 'Domain=' + primaryDomain + '; Path=/' : 'Path=/easy-suite/';
+  const read = () => optedOut(document.cookie);
+
+  function showError() {
+    state.textContent = '设置未保存';
+    message.textContent = '浏览器无法保存偏好，请允许本站使用 Cookie 后重试。';
+  }
+  function refresh() {
+    if ((!primary && !mirror) || location.protocol !== 'https:') {
+      state.textContent = '预览模式';
+      message.textContent = '请在正式站点的 HTTPS 页面设置。';
+      return;
+    }
+    try {
+      const off = read();
+      panel.classList.toggle('excluded', off);
+      state.textContent = off ? '已排除' : '未排除';
+      message.textContent = off ? '正在排除本浏览器的访问。你仍可正常浏览、试玩和下载。'
+        : '当前按网站默认规则统计。浏览器和网络的隐私设置仍然有效。';
+      button.textContent = off ? '恢复默认统计' : '排除当前浏览器';
+      button.disabled = false;
+    } catch { showError(); }
+  }
+  button.addEventListener('click', () => {
+    const off = !panel.classList.contains('excluded');
+    try {
+      document.cookie = optOutName + '=' + (off ? '1' : '') + '; ' + scope +
+        '; Max-Age=' + (off ? 31536000 : 0) + '; SameSite=Lax; Secure';
+      if (read() !== off) return showError();
+      refresh();
+    } catch { showError(); }
+  });
+  window.addEventListener('pageshow', refresh);
+  window.addEventListener('focus', refresh);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  refresh();
+</script>
+
+<style>
+  main { max-width: 720px; width: calc(100% - 40px); margin: auto; padding: clamp(96px,9vw,124px) 0 72px; }
+  .eyebrow { color: var(--accent-agent); font-size: 14px; font-weight: 650; letter-spacing: .12em; }
+  h1 { margin: 8px 0 14px; font-size: clamp(34px,5vw,50px); line-height: 1.2; letter-spacing: -.04em; }
+  p, dd { margin: 0; color: var(--text-secondary); line-height: 1.8; }
+  section { margin: 32px 0; padding: clamp(20px,4vw,32px); border: 1px solid var(--border-strong); border-radius: 16px; background: var(--bg-secondary); }
+  section.excluded { border-color: var(--accent-agent-deep); }
+  .row { display: flex; align-items: center; gap: 12px; }
+  .row svg, .excluded #state { color: var(--accent-agent); }
+  h2 { margin: 0; font-size: 19px; }
+  #state { margin-left: auto; color: var(--text-secondary); background: var(--bg-tertiary); border-radius: 8px; padding: 4px 10px; font-size: 13px; }
+  #message { margin: 16px 0 22px; font-size: 15px; }
+  .excluded button { background: transparent; color: var(--accent-agent); border-color: var(--accent-agent-deep); }
+  .excluded button:hover { background: var(--accent-agent-dim); }
+  button:focus-visible { outline: 2px solid var(--accent-agent); outline-offset: 4px; }
+  dl div { display: grid; grid-template-columns: 6em 1fr; padding: 16px 0; font-size: 14px; border-bottom: 1px solid var(--border-subtle); }
+  dt { font-weight: 600; line-height: 1.8; }
+  dd a { color: var(--accent-agent); text-decoration: underline; }
+  @media(max-width: 520px) {
+    .row { gap: 7px; } h2 { font-size: 17px; } .btn { width: 100%; justify-content: center; }
+    dl div { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

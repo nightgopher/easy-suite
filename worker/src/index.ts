@@ -1,3 +1,5 @@
+import { optedOut } from '../../src/lib/analytics-preference';
+
 /**
  * Easy Suite 分发层（dl 网关）
  *
@@ -413,6 +415,8 @@ function classifyUa(ua: string): 'script' | 'browser' | 'cli' | 'bot' {
 /** 写一条统计数据点。只存 IP 的当日哈希，不落原始 IP；失败静默跳过 */
 async function record(env: Env, request: Request, fields: HitFields): Promise<void> {
   try {
+    // Ignore only the measurement. Delivery and feedback rate limits are unchanged.
+    if (optedOut(request.headers.get('Cookie'))) return;
     if (!env.AE || typeof env.AE.writeDataPoint !== 'function') return;
     const ip = request.headers.get('cf-connecting-ip') ?? '';
     const day = new Date().toISOString().slice(0, 10);

@@ -35,6 +35,10 @@ EasyAgent / EasyGateway 的统一分发入口：302 分流 + 更新清单代理 
 
 ## 统计口径
 
+[统计设置](https://hwj123hwj.asia/analytics-settings/)在当前浏览器保存一年期排除标记。
+带有 `__Secure-hwj_stats_off=1` Cookie 的请求在 `record` 入口跳过写入，覆盖下载、校验、安装脚本和更新清单。
+分发响应、反馈限频和历史数据保持原样。终端和客户端没有浏览器 Cookie，默认仍按原口径记录。
+
 每次命中写一条 Cloudflare Analytics Engine 数据点（dataset `easy_suite_dl`）：
 
 ```
@@ -71,6 +75,9 @@ cd worker
 npm install
 npm run dev          # http://localhost:8787，本地 dev 无真实 cf.country，分流全走 GitHub
 npm run typecheck
+out=$(mktemp -d)
+npx wrangler deploy --dry-run --outdir "$out"
+node test/analytics.mjs "$out/index.js"
 npm run deploy       # 需先 npx wrangler login（或 CLOUDFLARE_API_TOKEN）
 ```
 

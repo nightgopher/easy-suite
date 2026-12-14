@@ -60,7 +60,6 @@ const isEasyAgentSection =
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={socialImage}>
 {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
-<script is:inline defer src="https://stats.hwj123hwj.asia/script.js" data-website-id="99bac9db-f84d-4f21-9e36-664d2665f35e" data-domains="hwj123hwj.asia,www.hwj123hwj.asia,nightgopher.github.io" data-do-not-track="true" data-exclude-hash="true"></script>
 </head>
 <body>
 
@@ -129,12 +128,14 @@ const isEasyAgentSection =
     </div>
   </div>
   <div class="container footer-bottom">
-    <p>© 2026 nightgopher · EasySuite · MIT License</p>
+    <p>© 2026 nightgopher · EasySuite · MIT License　<a href={withBase('/analytics-settings/')}>统计设置</a></p>
   </div>
 </footer>
 
 <script>
   import { watchConversions, copied } from '../lib/analytics';
+  import { loadTracker } from '../lib/browser-stats';
+  loadTracker();
   watchConversions();
   /* 交互脚本（迁移自原 js/main.js）：移动端菜单 / 代码复制 / 版本号在线刷新
      以 module 形式在 DOM 解析后执行，各段按元素存在与否自动生效 */

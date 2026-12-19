@@ -396,13 +396,6 @@
    "hits": 16
   },
   {
-   "asset": "checksums.txt",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "",
-   "hits": 15
-  },
-  {
    "asset": "easyagent-android.apk",
    "country": "US",
    "channel": "site",
@@ -410,17 +403,24 @@
    "hits": 15
   },
   {
-   "asset": "release.json",
+   "asset": "checksums.txt",
    "country": "US",
    "channel": "direct",
-   "uaClass": "browser",
-   "hits": 12
+   "uaClass": "",
+   "hits": 15
   },
   {
    "asset": "easyagent-linux-amd64",
    "country": "US",
    "channel": "direct",
    "uaClass": "",
+   "hits": 12
+  },
+  {
+   "asset": "release.json",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "browser",
    "hits": 12
   },
   {
@@ -438,13 +438,6 @@
    "hits": 10
   },
   {
-   "asset": "release.json",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 9
-  },
-  {
    "asset": "checksums.txt",
    "country": "US",
    "channel": "site",
@@ -453,16 +446,23 @@
   },
   {
    "asset": "release.json",
-   "country": "RU",
+   "country": "US",
    "channel": "direct",
    "uaClass": "script",
-   "hits": 7
+   "hits": 9
   },
   {
    "asset": "easyagent-native-darwin-arm64.dmg",
    "country": "US",
    "channel": "site",
    "uaClass": "browser",
+   "hits": 7
+  },
+  {
+   "asset": "release.json",
+   "country": "RU",
+   "channel": "direct",
+   "uaClass": "script",
    "hits": 7
   },
   {
@@ -473,28 +473,14 @@
    "hits": 6
   },
   {
-   "asset": "easyagent-server_0.64.0-1_arm64.deb",
+   "asset": "easyagent-server_0.62.3-1_amd64.deb",
    "country": "FR",
    "channel": "site",
    "uaClass": "browser",
    "hits": 5
   },
   {
-   "asset": "checksums.txt",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 5
-  },
-  {
-   "asset": "release.json",
-   "country": "HK",
-   "channel": "direct",
-   "uaClass": "",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-server_0.62.3-1_amd64.deb",
+   "asset": "easyagent-server_0.64.0-1_arm64.deb",
    "country": "FR",
    "channel": "site",
    "uaClass": "browser",
@@ -506,6 +492,34 @@
    "channel": "site",
    "uaClass": "browser",
    "hits": 5
+  },
+  {
+   "asset": "release.json",
+   "country": "HK",
+   "channel": "direct",
+   "uaClass": "",
+   "hits": 5
+  },
+  {
+   "asset": "checksums.txt",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "script",
+   "hits": 5
+  },
+  {
+   "asset": "easyagent-native-linux-amd64.deb",
+   "country": "US",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 4
+  },
+  {
+   "asset": "easyagent-server_0.64.0-1_amd64.deb",
+   "country": "BR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 4
   },
   {
    "asset": "easyagent-linux-amd64",
@@ -522,17 +536,10 @@
    "hits": 4
   },
   {
-   "asset": "easyagent-server_0.64.0-1_amd64.deb",
-   "country": "BR",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 4
-  },
-  {
-   "asset": "easyagent-native-linux-amd64.deb",
+   "asset": "easyagent-linux-amd64",
    "country": "US",
-   "channel": "site",
-   "uaClass": "browser",
+   "channel": "direct",
+   "uaClass": "script",
    "hits": 4
   },
   {
@@ -550,24 +557,17 @@
    "hits": 4
   },
   {
-   "asset": "easyagent-linux-amd64",
+   "asset": "easyagent-server_0.58.0-1_amd64.deb",
    "country": "US",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 4
-  },
-  {
-   "asset": "easyagent-android.apk",
-   "country": "CN",
    "channel": "site",
    "uaClass": "browser",
    "hits": 3
   },
   {
    "asset": "easyagent-bridge-linux-amd64",
-   "country": "RU",
+   "country": "US",
    "channel": "direct",
-   "uaClass": "",
+   "uaClass": "script",
    "hits": 3
   }
  ],
@@ -722,10 +722,10 @@
   "metaHits": 130,
   "downloads": 515,
   "heartbeats": 103,
-  "heartbeats7d": 16,
+  "heartbeats7d": 15,
   "uniqueClients": 33,
   "uniqueDownloaders": 361,
-  "countries": 6
+  "countries": 5
  },
- "generatedAt": "2026-12-18 22:53 UTC"
+ "generatedAt": "2026-12-19 02:19 UTC"
 }

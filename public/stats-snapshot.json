@@ -91,6 +91,10 @@
   {
    "day": "2026-12-18 00:00:00",
    "hits": 9
+  },
+  {
+   "day": "2026-12-19 00:00:00",
+   "hits": 4
   }
  ],
  "dailyInstalls": [
@@ -185,6 +189,10 @@
   {
    "day": "2026-12-18 00:00:00",
    "hits": 8
+  },
+  {
+   "day": "2026-12-19 00:00:00",
+   "hits": 3
   }
  ],
  "dailyHumanInstalls": [
@@ -259,6 +267,10 @@
   {
    "day": "2026-12-18 00:00:00",
    "hits": 7
+  },
+  {
+   "day": "2026-12-19 00:00:00",
+   "hits": 3
   }
  ],
  "dailyHeartbeats": [
@@ -473,17 +485,10 @@
    "hits": 6
   },
   {
-   "asset": "easyagent-server_0.62.3-1_amd64.deb",
-   "country": "FR",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-server_0.64.0-1_arm64.deb",
-   "country": "FR",
-   "channel": "site",
-   "uaClass": "browser",
+   "asset": "checksums.txt",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "script",
    "hits": 5
   },
   {
@@ -501,18 +506,18 @@
    "hits": 5
   },
   {
-   "asset": "checksums.txt",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "script",
+   "asset": "easyagent-server_0.62.3-1_amd64.deb",
+   "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
    "hits": 5
   },
   {
-   "asset": "easyagent-native-linux-amd64.deb",
-   "country": "US",
+   "asset": "easyagent-server_0.64.0-1_arm64.deb",
+   "country": "FR",
    "channel": "site",
    "uaClass": "browser",
-   "hits": 4
+   "hits": 5
   },
   {
    "asset": "easyagent-server_0.64.0-1_amd64.deb",
@@ -522,6 +527,20 @@
    "hits": 4
   },
   {
+   "asset": "easyagent-native-linux-arm64.deb",
+   "country": "US",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 4
+  },
+  {
+   "asset": "easyagent-linux-amd64",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "script",
+   "hits": 4
+  },
+  {
    "asset": "easyagent-linux-amd64",
    "country": "RU",
    "channel": "direct",
@@ -531,13 +550,6 @@
   {
    "asset": "checksums.txt",
    "country": "RU",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 4
-  },
-  {
-   "asset": "easyagent-linux-amd64",
-   "country": "US",
    "channel": "direct",
    "uaClass": "script",
    "hits": 4
@@ -550,36 +562,36 @@
    "hits": 4
   },
   {
-   "asset": "easyagent-native-linux-arm64.deb",
+   "asset": "easyagent-native-linux-amd64.deb",
    "country": "US",
    "channel": "site",
    "uaClass": "browser",
    "hits": 4
   },
   {
-   "asset": "easyagent-server_0.58.0-1_amd64.deb",
-   "country": "US",
-   "channel": "site",
+   "asset": "easyagent-darwin-arm64",
+   "country": "PL",
+   "channel": "direct",
    "uaClass": "browser",
    "hits": 3
   },
   {
    "asset": "easyagent-bridge-linux-amd64",
-   "country": "US",
+   "country": "RU",
    "channel": "direct",
-   "uaClass": "script",
+   "uaClass": "",
    "hits": 3
   }
  ],
  "platforms": [
   {
    "platform": "Linux",
-   "installs": 208,
-   "humanInstalls": 155
+   "installs": 210,
+   "humanInstalls": 157
   },
   {
    "platform": "清单/校验",
-   "installs": 130,
+   "installs": 131,
    "humanInstalls": 0
   },
   {
@@ -594,8 +606,8 @@
   },
   {
    "platform": "Windows",
-   "installs": 13,
-   "humanInstalls": 12
+   "installs": 14,
+   "humanInstalls": 13
   }
  ],
  "heartbeatPlatforms": [
@@ -717,15 +729,15 @@
   }
  ],
  "totals": {
-  "installs": 385,
-  "humanInstalls": 313,
-  "metaHits": 130,
-  "downloads": 515,
+  "installs": 388,
+  "humanInstalls": 316,
+  "metaHits": 131,
+  "downloads": 519,
   "heartbeats": 103,
   "heartbeats7d": 15,
   "uniqueClients": 33,
-  "uniqueDownloaders": 361,
-  "countries": 5
+  "uniqueDownloaders": 365,
+  "countries": 6
  },
- "generatedAt": "2026-12-19 02:19 UTC"
+ "generatedAt": "2026-12-19 08:06 UTC"
 }

@@ -2,6 +2,24 @@
 
 > Open-source Agent workbench (EasyAgent), production Agent-friendly business system practice (pi + agent-symbiosis), reusable skills market, and multi-topic engineering blog by @nightgopher.
 
+## Agent Discovery & Machine-Readable Endpoints
+
+- [Full Context (llms-full.txt)](https://hwj123hwj.asia/llms-full.txt): Complete site index, blog series, documentation map, and skills catalog in one Markdown document
+- [Agent Skills Discovery (v0.2.0)](https://hwj123hwj.asia/.well-known/agent-skills/index.json): Machine-readable skills manifest with SHA-256 digests and direct `SKILL.md` URLs
+- [API Catalog (RFC 9727)](https://hwj123hwj.asia/.well-known/api-catalog): `application/linkset+json` catalog of public read-only APIs and specs
+- [OpenAPI 3.1 Spec](https://hwj123hwj.asia/openapi.json): Machine-readable specification for public site & distribution endpoints
+- [Docs Search Index](https://hwj123hwj.asia/docs/search-index.json): JSON search index for all EasyAgent documentation pages
+- [Sitemap](https://hwj123hwj.asia/sitemap-index.xml) · [RSS Feed](https://hwj123hwj.asia/rss.xml)
+
+## Markdown Mirrors (Low-Token Reading)
+
+Every key landing page, blog post, and documentation page has a clean Markdown mirror:
+- Homepage: https://hwj123hwj.asia/index.md
+- EasyAgent Product: https://hwj123hwj.asia/easyagent.md
+- Production Practice: https://hwj123hwj.asia/practice.md
+- Any blog post: `https://hwj123hwj.asia/blog/<slug>.md`
+- Any EasyAgent doc: `https://hwj123hwj.asia/docs/<slug>.md`
+
 ## Core Areas
 
 - **EasyAgent** (https://hwj123hwj.asia/easyagent/): Personal AI coding assistant and multi-client agent workbench written in Go. Supports native desktop (MyGo for macOS, Windows, Linux), Android (Kotlin / Jetpack Compose), Web workspace, terminal TUI, Feishu bot integration, MCP (stdio / Streamable HTTP / SSE / OAuth), and a reusable Go SDK (`sdk/`).
@@ -16,11 +34,11 @@
 
 - [Homepage (EasySuite Hub)](https://hwj123hwj.asia/): Overview of EasyAgent, Production Agent Practice, Blog Series, and Skills Market
 - [EasyAgent Product](https://hwj123hwj.asia/easyagent/): Overview, promo video, features, and links to download/docs/stats
-- [Production Agent Practice](https://hwj123hwj.asia/practice/): L1-L3 progression, pi vs EasyAgent positioning, and 4 production boundaries
+- [Production Agent Practice](https://hwj123hwj.asia/practice/): Five-layer architecture, L1–L3 progression, pi vs EasyAgent positioning, and 4 production boundaries
 - [Download Center](https://hwj123hwj.asia/download/): EasyAgent installers for macOS, Linux, Windows, Android, and servers
 - [EasyAgent Docs](https://hwj123hwj.asia/docs/): Configuration, desktop, Feishu, MCP, security model, and architecture
 - [Skills Market](https://hwj123hwj.asia/skills/): Browse and install reusable Agent skills (`~/.agents/skills`)
-- [Blog & Series](https://hwj123hwj.asia/blog/): Three ongoing/completed series — Production Agent with pi, Building EasyAgent from Scratch, and Godot Game Dev
+- [Blog & Series](https://hwj123hwj.asia/blog/): Production Agent with pi, Building EasyAgent from Scratch, Small Models Distillation & Fine-Tuning, and Godot Game Dev
 
 ## Repositories
 

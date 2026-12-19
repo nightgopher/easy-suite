@@ -31,6 +31,19 @@ const isEasyAgentSection =
   pagePath.startsWith('/docs') ||
   pagePath.startsWith('/stats') ||
   pagePath.startsWith('/changelog');
+
+/* AgentReady: 自动声明当前页对应的 Markdown 镜像路径（低 Token 读取） */
+const trimmedPath = pagePath.replace(/\/+$/, '') || '/';
+let markdownAlternate: string | null = null;
+if (trimmedPath === '/') {
+  markdownAlternate = '/index.md';
+} else if (trimmedPath === '/easyagent' || trimmedPath === '/practice') {
+  markdownAlternate = `${trimmedPath}.md`;
+} else if (/^\/blog\/[^/]+$/.test(trimmedPath) && trimmedPath !== '/blog/series') {
+  markdownAlternate = `${trimmedPath}.md`;
+} else if (/^\/docs\/[^/]+$/.test(trimmedPath)) {
+  markdownAlternate = `${trimmedPath}.md`;
+}
 ---
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -42,6 +55,11 @@ const isEasyAgentSection =
 <link rel="canonical" href={canonical}>
 <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')}>
 <link rel="alternate" type="application/rss+xml" title="EasySuite 博客" href={withBase('/rss.xml')}>
+<link rel="api-catalog" type="application/linkset+json" href={withBase('/.well-known/api-catalog')}>
+<link rel="describedby" type="text/plain" title="LLMs.txt" href={withBase('/llms.txt')}>
+{markdownAlternate && (
+  <link rel="alternate" type="text/markdown" title="Markdown version" href={withBase(markdownAlternate)}>
+)}
 <meta name="generator" content={Astro.generator}>
 <meta property="og:type" content={ogType}>
 <meta property="og:site_name" content="EasySuite">
@@ -238,6 +256,76 @@ const isEasyAgentSection =
       })
       .catch(() => { /* 静默失败，使用兜底值 */ });
   });
+
+  /* ---- WebMCP 渐进增强：向支持 navigator.modelContext 的浏览器/Agent 暴露只读检索工具 ---- */
+  const modelContext = (navigator as unknown as {
+    modelContext?: {
+      registerTool?: (tool: {
+        name: string;
+        description: string;
+        inputSchema: Record<string, unknown>;
+        annotations?: { readOnlyHint?: boolean };
+        execute: (args: Record<string, unknown>) => Promise<unknown>;
+      }) => void;
+    };
+  }).modelContext;
+
+  if (modelContext && typeof modelContext.registerTool === "function") {
+    const basePrefix = (import.meta.env.BASE_URL || "/").replace(/\/+$/, "");
+    const assetUrl = (p: string) => (basePrefix ? `${basePrefix}${p}` : p);
+
+    try {
+      modelContext.registerTool({
+        name: "search_docs",
+        description: "Search EasyAgent official documentation pages by keyword and return matching titles, URLs, and Markdown mirror paths.",
+        inputSchema: {
+          type: "object",
+          properties: {
+            query: { type: "string", description: "Keyword to search in EasyAgent docs" },
+          },
+          required: ["query"],
+        },
+        annotations: { readOnlyHint: true },
+        execute: async ({ query }) => {
+          const q = String(query ?? "").trim().toLowerCase();
+          const res = await fetch(assetUrl("/docs/search-index.json"));
+          const items = (await res.json()) as Array<{ slug: string; title: string; desc?: string; text?: string }>;
+          const matches = items
+            .filter((item) => `${item.title} ${item.desc ?? ""} ${item.text ?? ""}`.toLowerCase().includes(q))
+            .slice(0, 8)
+            .map((item) => ({
+              slug: item.slug,
+              title: item.title,
+              description: item.desc ?? "",
+              url: assetUrl(`/docs/${item.slug}/`),
+              markdownUrl: assetUrl(`/docs/${item.slug}.md`),
+            }));
+          return { matches };
+        },
+      });
+
+      modelContext.registerTool({
+        name: "list_skills",
+        description: "List or filter Agent skills published on EasySuite (Agent Skills Discovery v0.2.0).",
+        inputSchema: {
+          type: "object",
+          properties: {
+            query: { type: "string", description: "Optional keyword to filter skills by name or description" },
+          },
+        },
+        annotations: { readOnlyHint: true },
+        execute: async ({ query }) => {
+          const q = String(query ?? "").trim().toLowerCase();
+          const res = await fetch(assetUrl("/.well-known/agent-skills/index.json"));
+          const data = (await res.json()) as { skills?: Array<{ name: string; description: string; url: string; digest: string }> };
+          const skills = (data.skills ?? []).filter(
+            (s) => !q || `${s.name} ${s.description}`.toLowerCase().includes(q),
+          );
+          return { count: skills.length, skills };
+        },
+      });
+    } catch { /* 静默忽略不支持的工具注册差异 */ }
+  }
 </script>
 </body>
 </html>

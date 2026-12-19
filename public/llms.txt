@@ -16,12 +16,14 @@
 Every key landing page, blog post, and documentation page has a clean Markdown mirror:
 - Homepage: https://hwj123hwj.asia/index.md
 - EasyAgent Product: https://hwj123hwj.asia/easyagent.md
+- EasyFleet Product: https://hwj123hwj.asia/easyfleet.md
 - Production Practice: https://hwj123hwj.asia/practice.md
 - Any blog post: `https://hwj123hwj.asia/blog/<slug>.md`
 - Any EasyAgent doc: `https://hwj123hwj.asia/docs/<slug>.md`
 
 ## Core Areas
 
+- **EasyFleet** (https://hwj123hwj.asia/easyfleet/): Self-hosted private multi-device Agent workbench written in Go. Monitor Mac and Linux hosts over Tailscale, switch Agents (EasyAgent / Codex / Pi) and models in the same thread, and hand off tasks across devices via `/handoff`.
 - **EasyAgent** (https://hwj123hwj.asia/easyagent/): Personal AI coding assistant and multi-client agent workbench written in Go. Supports native desktop (MyGo for macOS, Windows, Linux), Android (Kotlin / Jetpack Compose), Web workspace, terminal TUI, Feishu bot integration, MCP (stdio / Streamable HTTP / SSE / OAuth), and a reusable Go SDK (`sdk/`).
 - **Production Agent Practice** (https://hwj123hwj.asia/practice/): Engineering methodology for building Agent-friendly business systems on top of the minimal `pi` core — covering multi-source data capability blocks, server-bound tool authorization, legacy system integration, externalized ledger memory, model routing, acceptance evals, and CI/CD delivery. Anchored on the open-source reference system `agent-symbiosis`.
 
@@ -42,6 +44,7 @@ Every key landing page, blog post, and documentation page has a clean Markdown m
 
 ## Repositories
 
+- [nightgopher/easyfleet](https://github.com/nightgopher/easyfleet)
 - [nightgopher/easyagent](https://github.com/nightgopher/easyagent)
 - [nightgopher/agent-symbiosis](https://github.com/nightgopher/agent-symbiosis)
 - [nightgopher/godot-lab](https://github.com/nightgopher/godot-lab)

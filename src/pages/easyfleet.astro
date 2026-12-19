@@ -1,0 +1,340 @@
+---
+import Base from '../layouts/Base.astro';
+import { absoluteUrl, withBase } from '../lib/site';
+
+const author = { '@type': 'Person', name: 'nightgopher', url: 'https://github.com/nightgopher' };
+const canonical = absoluteUrl('/easyfleet/');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'EasyFleet',
+  description: '面向多设备开发者的开源私网 Agent 工作台：在手机或电脑打开一个页面，统一监控 Mac/Linux 设备、切换 Agent 与模型、用 /handoff 跨设备交接任务。',
+  url: canonical,
+  codeRepository: 'https://github.com/nightgopher/easyfleet',
+  programmingLanguage: 'Go',
+  author,
+};
+---
+<Base
+  title="EasyFleet · 开源多设备私网 Agent 工作台 · EasySuite"
+  description="在手机或电脑打开一个私网页面，统一查看 Mac 与 Linux 服务器状态、在同一段对话里切换 Agent 与模型、用 /handoff 跨设备交接任务。"
+  schema={schema}
+>
+<main>
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow-warm"><span class="dot dot-warm"></span>EasyFleet · 开源多设备私网工作台</p>
+      <h1>一台手机，指挥你<br><span class="grad-agent">所有设备上的 Agent</span></h1>
+      <p class="hero-sub">
+        出门只带手机，想知道家里哪台机器构建挂了、哪台还有磁盘空间、换台设备接着干？
+        <strong>EasyFleet</strong> 用 Go 单二进制把分散在 Tailscale 私网里的 Mac、Linux 服务器和多种 Agent 工具收进同一个网页工作台。
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-agent" href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">
+          查看 GitHub 源码 ↗
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/nightgopher/easyfleet/blob/main/docs/deployment.md" target="_blank" rel="noopener">
+          部署与接入指南 ↗
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span class="chip"><i class="dot dot-warm"></i>Go 1.24+ 单二进制 · 内嵌响应式网页</span>
+        <span class="chip chip-dim">Tailscale 私网 · Mac &amp; Linux · 多 Agent 切换</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="console fleet-preview" aria-label="EasyFleet 多设备对话与状态预览">
+        <div class="console-head">
+          <span class="c-dot"></span><span class="c-dot"></span><span class="c-dot"></span>
+          <span class="c-title">EasyFleet · Tailnet 私网工作台</span>
+        </div>
+        <div class="console-body fleet-preview-body">
+          <div class="fp-msg fp-user">
+            <span class="fp-role">你</span>
+            <p>昨晚那个构建怎么样了？哪台机器还有空间重跑？</p>
+          </div>
+          <div class="fp-msg fp-bot">
+            <span class="fp-role fp-role-agent">工作台</span>
+            <div class="fp-nodes">
+              <div class="fp-node">
+                <span class="fp-dot fp-dot-warn"></span>
+                <div>
+                  <strong>家庭主机 · Linux</strong>
+                  <p>构建 #42 于 08:16 失败（磁盘剩余 1.8 GB）· 2m 前采样</p>
+                </div>
+              </div>
+              <div class="fp-node">
+                <span class="fp-dot fp-dot-off"></span>
+                <div>
+                  <strong>开发笔记本 · Mac</strong>
+                  <p>当前离线 · 最后上报 07:50（已标明过期）</p>
+                </div>
+              </div>
+              <div class="fp-node">
+                <span class="fp-dot fp-dot-ok"></span>
+                <div>
+                  <strong>迷你主机 · Linux</strong>
+                  <p>在线 · 磁盘剩余 184 GB · 可直接承接重试</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="fp-cmd">
+            <span class="tag tag-agent">/handoff 迷你主机</span>
+            <span class="tag tag-gateway">切换 Agent: Codex / Pi / EasyAgent</span>
+            <span class="fp-hint">@ 仅本条委派</span>
+          </div>
+        </div>
+      </div>
+      <div class="flow-chips">
+        <span>多设备看板</span><i>·</i><span>同对话切 Agent</span><i>·</i><span>/handoff 跨机交接</span>
+        <em>手机与桌面共用</em>
+      </div>
+    </div>
+  </div>
+  <div class="hero-glow hero-glow-agent" aria-hidden="true"></div>
+  <div class="hero-glow hero-glow-gateway" aria-hidden="true"></div>
+</section>
+
+<!-- ===== 六大核心能力 ===== -->
+<section class="product product-agent" id="capabilities">
+  <div class="container">
+    <div class="product-head">
+      <div class="product-title">
+        <span class="p-icon p-icon-warm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+        </span>
+        <div>
+          <h2>为什么做 EasyFleet</h2>
+          <p class="p-tagline">少记机器名、少切终端和翻日志，换一台设备也能接着干</p>
+        </div>
+        <a class="ver-pill ver-pill-warm" href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">开源 · 自部署</a>
+      </div>
+      <p class="p-desc">
+        Tailscale 把分散在不同网络里的设备连了起来，但你依然要记住任务跑在哪台机器、日志放在哪里、该用哪个 Agent。
+        EasyFleet 把多台设备的状态、任务和执行入口收敛进同一个私网页面，让你从一个问题出发，一直跟到结果。
+      </p>
+    </div>
+
+    <div class="feature-grid feature-grid-3">
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+        <h3>同一段对话里换设备（/handoff）</h3>
+        <p>一轮结束后点「交接」或输 <code>/handoff</code>，核对可编辑 Markdown 摘要即可把工作交给另一台机器；临时查询别的主机用 <code>@ 仅本条</code>，不改默认设备。</p>
+      </article>
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <h3>同设备自由切 Agent 与模型</h3>
+        <p>在同一台机器上按需切换 Codex、Pi、EasyAgent 等在线 Agent，或调整模型与思考强度；切回用过的配置组合时自动复用原会话。</p>
+      </article>
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <h3>只读监控与诚实状态标示</h3>
+        <p>实时看 macOS / Linux 的 CPU、内存与磁盘余量，明确区分「网络在线 / 采集端可用 / 数据过期」，绝不拿陈旧采样误导决策。</p>
+      </article>
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <h3>手机审批配对与权限分离</h3>
+        <p>Linux 服务器复制命令一键接入，新 Mac 经接入助手与手机扫码审批完成授权；SSH 访问、部署账号与模型授权各自独立管理。</p>
+      </article>
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
+        <h3>多设备授权目录与临时工作区</h3>
+        <p>按设备白名单浏览项目文件夹，不读取整个主目录；每台设备默认保留临时对话，<code>/clear</code> 开启新上下文时旧记录自动归档。</p>
+      </article>
+      <article class="card">
+        <span class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <h3>私网自部署与干净边界</h3>
+        <p>默认仅监听自己的 Tailnet IPv4 并校验客户端白名单；仓库只放通用代码与文档，真实设备清单、私网地址与凭据留在部署环境。</p>
+      </article>
+      <article class="card card-cta">
+        <div class="cta-info">
+          <h3>源码构建（Go 1.24+）</h3>
+          <div class="card-links">
+            <a href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+            <a href="https://github.com/nightgopher/easyfleet/blob/main/docs/deployment.md" target="_blank" rel="noopener">部署与回滚指南 ↗</a>
+            <a href="https://github.com/nightgopher/easyfleet/blob/main/docs/linux-onboarding.md" target="_blank" rel="noopener">Linux 服务器接入 ↗</a>
+          </div>
+        </div>
+        <div class="codebox">
+          <div class="codebox-head"><span>从源码测试并编译单二进制（静态前端已内嵌）</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+<pre><code>git clone https://github.com/nightgopher/easyfleet.git
+cd easyfleet &amp;&amp; go test ./... &amp;&amp; go build -trimpath -o easyfleet .</code></pre>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 架构图 ===== -->
+<section class="product product-gateway" id="architecture">
+  <div class="container">
+    <div class="synergy-head">
+      <p class="eyebrow eyebrow-gateway"><span class="dot dot-gateway"></span>系统结构</p>
+      <h2>把分散的设备状态与 Agent 调度收进一个入口</h2>
+    </div>
+    <div class="arch-diagram-wrap">
+      <svg class="arch-svg" viewBox="0 0 920 330" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EasyFleet 架构图：手机或电脑浏览器访问统一工作台，左侧聚合 Tailscale 与 Bield 设备状态，右侧经 Multica 调度各设备上的 EasyAgent、Codex、Pi">
+        <defs>
+          <marker id="fleet-arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#82d5ca" />
+          </marker>
+          <marker id="fleet-arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#9db4ff" />
+          </marker>
+        </defs>
+
+        <!-- Top: Browser -->
+        <rect x="290" y="16" width="340" height="54" rx="12" fill="#132122" stroke="#2a4142" />
+        <text x="460" y="40" text-anchor="middle" fill="#e5efeb" font-size="14" font-weight="600">手机 / 电脑浏览器（Tailnet 私网）</text>
+        <text x="460" y="59" text-anchor="middle" fill="#8fa79b" font-size="12">同一个响应式私人工作区</text>
+
+        <line x1="460" y1="70" x2="460" y2="98" stroke="#82d5ca" stroke-width="1.6" marker-end="url(#fleet-arrow-teal)" />
+
+        <!-- Middle: EasyFleet Hub -->
+        <rect x="190" y="100" width="540" height="60" rx="12" fill="#1a2c2d" stroke="rgba(231,197,131,0.45)" />
+        <text x="460" y="126" text-anchor="middle" fill="#e7c583" font-size="14.5" font-weight="600">EasyFleet 统一工作台（Go 单二进制）</text>
+        <text x="460" y="147" text-anchor="middle" fill="#acbeb6" font-size="12">中央对话 · /handoff 跨设备交接 · @ 仅本条委派 · 授权目录浏览 · 设备配对审批</text>
+
+        <line x1="310" y1="160" x2="230" y2="196" stroke="#82d5ca" stroke-width="1.6" marker-end="url(#fleet-arrow-teal)" />
+        <line x1="610" y1="160" x2="690" y2="196" stroke="#9db4ff" stroke-width="1.6" marker-end="url(#fleet-arrow-blue)" />
+
+        <!-- Bottom Left: State & Monitoring -->
+        <rect x="30" y="198" width="400" height="114" rx="12" fill="#132122" stroke="rgba(130,213,202,0.35)" />
+        <text x="52" y="224" fill="#82d5ca" font-size="12" font-family="SF Mono, JetBrains Mono, monospace">只读监控与状态采样</text>
+        <text x="52" y="248" fill="#e5efeb" font-size="14" font-weight="600">Tailscale 清单 + Bield / Mac 采样</text>
+        <text x="52" y="272" fill="#acbeb6" font-size="12.5">· CPU / 内存 / 磁盘余量与历史诊断</text>
+        <text x="52" y="293" fill="#acbeb6" font-size="12.5">· 明确区分在线 / 离线 / 采样过期，支持一键带入对话草稿</text>
+
+        <!-- Bottom Right: Execution & Routing -->
+        <rect x="490" y="198" width="400" height="114" rx="12" fill="#132122" stroke="rgba(157,180,255,0.35)" />
+        <text x="512" y="224" fill="#9db4ff" font-size="12" font-family="SF Mono, JetBrains Mono, monospace">多机调度与 Agent 执行</text>
+        <text x="512" y="248" fill="#e5efeb" font-size="14" font-weight="600">Multica 调度 → 各设备执行端</text>
+        <text x="512" y="272" fill="#acbeb6" font-size="12.5">· 同一台机器自由切换 EasyAgent / Codex / Pi 与模型</text>
+        <text x="512" y="293" fill="#acbeb6" font-size="12.5">· 按设备运行时 ID 绑定项目目录，消息按时间合并复用会话</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EasyFleet vs EasyAgent ===== -->
+<section class="cases">
+  <div class="container">
+    <div class="synergy-head">
+      <p class="eyebrow"><span class="dot"></span>套件分工</p>
+      <h2>EasyFleet 和 EasyAgent 分别适合什么场景？</h2>
+    </div>
+    <div class="cases-grid">
+      <article class="case-card case-card-warm">
+        <span class="sp-badge sp-badge-warm">多设备 · 多 Agent 统一工作台</span>
+        <h3>EasyFleet（本页）</h3>
+        <p>当你同时拥有多台设备（家里 Mac、公司电脑、Linux 迷你主机/云服务器）并且混用 Codex、Pi、EasyAgent 等多种工具时，用 EasyFleet 在一个私网网页里统一监控、选机器派活与跨设备交接。</p>
+        <div class="case-links">
+          <a href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+          <a href="https://github.com/nightgopher/easyfleet/blob/main/docs/deployment.md" target="_blank" rel="noopener">部署文档 ↗</a>
+        </div>
+      </article>
+      <article class="case-card">
+        <span class="sp-badge sp-badge-agent">单人开箱即用 · 多端原生客户端</span>
+        <h3>EasyAgent</h3>
+        <p>如果你想直接下载一个开箱即用的个人 AI 编程助手（带原生桌面 DMG/EXE、Android APK、终端 TUI 与飞书机器人），或者需要 Go 全栈 Agent 运行时 SDK，直接从 EasyAgent 开始。</p>
+        <div class="case-links">
+          <a href={withBase('/easyagent/')}>了解 EasyAgent →</a>
+          <a href={withBase('/download/')}>下载安装包 →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 底部 CTA ===== -->
+<section class="final-cta">
+  <div class="container final-inner">
+    <h2>把你的个人设备连成一支 Agent 舰队</h2>
+    <p>EasyFleet 完全开源，适合自部署在自己的 Tailscale 私网中；欢迎提 Issue 或进交流群一起交流多机协作经验。</p>
+    <div class="hero-cta">
+      <a class="btn btn-agent" href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">前往 GitHub ↗</a>
+      <a class="btn btn-ghost" href={withBase('/feedback/')}>反馈与交流群</a>
+      <a class="btn btn-ghost" href={withBase('/practice/')}>看生产级 Agent 实践</a>
+    </div>
+  </div>
+</section>
+</main>
+</Base>
+
+<style>
+  .eyebrow-warm { color: #e7c583; }
+  .dot-warm { background: #e7c583; box-shadow: 0 0 8px #e7c583; }
+  .p-icon-warm {
+    color: #e7c583;
+    background: rgba(231, 197, 131, 0.12);
+    border: 1px solid rgba(231, 197, 131, 0.32);
+  }
+  .ver-pill-warm {
+    color: #e7c583;
+    border: 1px solid rgba(231, 197, 131, 0.35);
+    background: rgba(231, 197, 131, 0.12);
+  }
+  .sp-badge-warm { color: #e7c583; }
+  .case-card-warm { border-color: rgba(231, 197, 131, 0.28); }
+  .case-card-warm:hover { border-color: rgba(231, 197, 131, 0.5); }
+
+  .fleet-preview { font-family: var(--font-body); }
+  .fleet-preview-body { display: flex; flex-direction: column; gap: 12px; padding: 16px; }
+  .fp-msg {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-subtle);
+  }
+  .fp-user p { margin: 0; font-size: 13px; color: var(--text-primary); }
+  .fp-role {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-tertiary);
+    letter-spacing: 0.04em;
+  }
+  .fp-role-agent { color: #e7c583; }
+  .fp-nodes { display: flex; flex-direction: column; gap: 8px; }
+  .fp-node { display: flex; align-items: flex-start; gap: 9px; }
+  .fp-node strong { display: block; font-size: 12.5px; color: var(--text-primary); line-height: 1.4; }
+  .fp-node p { margin: 2px 0 0; font-size: 11.5px; color: var(--text-secondary); line-height: 1.5; }
+  .fp-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .fp-dot-ok { background: #7fc98e; box-shadow: 0 0 8px rgba(127, 201, 142, 0.6); }
+  .fp-dot-warn { background: #e7c583; box-shadow: 0 0 8px rgba(231, 197, 131, 0.6); }
+  .fp-dot-off { background: #526f6c; }
+  .fp-cmd {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+  }
+  .fp-hint {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-tertiary);
+  }
+
+  .arch-diagram-wrap {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background: rgba(14, 24, 25, 0.72);
+    padding: 20px;
+    overflow-x: auto;
+  }
+  .arch-svg {
+    display: block;
+    width: 100%;
+    min-width: 680px;
+    height: auto;
+  }
+</style>

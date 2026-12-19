@@ -37,7 +37,7 @@ const trimmedPath = pagePath.replace(/\/+$/, '') || '/';
 let markdownAlternate: string | null = null;
 if (trimmedPath === '/') {
   markdownAlternate = '/index.md';
-} else if (trimmedPath === '/easyagent' || trimmedPath === '/practice') {
+} else if (trimmedPath === '/easyagent' || trimmedPath === '/easyfleet' || trimmedPath === '/practice') {
   markdownAlternate = `${trimmedPath}.md`;
 } else if (/^\/blog\/[^/]+$/.test(trimmedPath) && trimmedPath !== '/blog/series') {
   markdownAlternate = `${trimmedPath}.md`;
@@ -93,6 +93,7 @@ if (trimmedPath === '/') {
     <nav class="nav-links" id="navLinks" aria-label="站内导航">
       <a href={withBase('/')} class={pagePath === '/' || pagePath === '' ? 'active' : undefined}>首页</a>
       <a href={withBase('/easyagent/')} class={isEasyAgentSection ? 'active link-agent' : 'link-agent'}>EasyAgent</a>
+      <a href={withBase('/easyfleet/')} class={pagePath.startsWith('/easyfleet') ? 'active link-warm' : 'link-warm'}>EasyFleet</a>
       <a href={withBase('/practice/')} class={pagePath.startsWith('/practice') ? 'active link-gateway' : 'link-gateway'}>生产实践</a>
       <a href={withBase('/skills/')} class={pagePath.startsWith('/skills') ? 'active' : undefined}>技能</a>
       <a href={withBase('/blog/')} class={pagePath.startsWith('/blog') ? 'active' : undefined}>博客</a>
@@ -122,12 +123,12 @@ if (trimmedPath === '/') {
       <p>开源 Agent 工作台、生产级业务系统实践与技术专栏。<br>由 <a href="https://github.com/nightgopher" target="_blank" rel="noopener">@nightgopher</a> 维护。</p>
     </div>
     <div class="footer-col">
-      <h4>EasyAgent</h4>
-      <a href={withBase('/easyagent/')}>产品概览</a>
+      <h4>开源产品</h4>
+      <a href={withBase('/easyagent/')}>EasyAgent 概览</a>
+      <a href={withBase('/easyfleet/')}>EasyFleet 多设备工作台</a>
       <a href={withBase('/download/')}>下载安装包</a>
-      <a href={withBase('/docs/')}>文档中心</a>
+      <a href={withBase('/docs/')}>EasyAgent 文档</a>
       <a href={withBase('/stats/')}>分发看板</a>
-      <a href={withBase('/changelog/')}>更新记录</a>
     </div>
     <div class="footer-col">
       <h4>实践与资产</h4>

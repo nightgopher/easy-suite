@@ -71,20 +71,23 @@ const schema = {
       <h1>造自己的 Agent，<br><span class="grad-agent">也把 Agent 落进业务</span></h1>
       <p class="hero-sub">
         这里是 <strong>@nightgopher</strong> 的开源产品与工程实践主站：
-        C 端打磨 Go 全栈开源工作台 <strong>EasyAgent</strong>，B 端基于极简内核 <strong>pi</strong> 沉淀「Agent 友好业务系统」落地方法论与公网样板，并按专题持续记录 Agent 工程与游戏开发实践。
+        打磨 Go 全栈开源个人工作台 <strong>EasyAgent</strong> 与多设备私网舰队工作台 <strong>EasyFleet</strong>，同时基于极简内核 <strong>pi</strong> 沉淀「Agent 友好业务系统」落地方法论与公网样板。
       </p>
       <div class="hero-cta">
-        <a class="btn btn-agent" href={withBase('/easyagent/')}>
-          探索 EasyAgent
+        <a class="btn btn-agent" href={withBase('/easyfleet/')}>
+          探索 EasyFleet
+        </a>
+        <a class="btn btn-ghost" href={withBase('/easyagent/')}>
+          了解 EasyAgent
         </a>
         <a class="btn btn-gateway" href={withBase('/practice/')}>
           生产级 Agent 实践
         </a>
       </div>
       <div class="hero-meta">
+        <a class="chip chip-link" href={withBase('/easyfleet/')}><i class="dot dot-warm"></i>EasyFleet · 多设备私网工作台</a>
         <a class="chip chip-link" href={withBase('/easyagent/')} data-repo="easyagent"><i class="dot dot-agent"></i>EasyAgent <b class="ver">{EASYAGENT_VERSION}</b></a>
         <a class="chip chip-link" href={withBase('/practice/')}><i class="dot dot-gateway"></i>pi 九章实战 · agent-symbiosis</a>
-        <a class="chip chip-link" href={withBase('/skills/')}><span class="chip-dim">{skillCount} 技能 · {promptCount} 提示词</span></a>
       </div>
     </div>
 
@@ -100,7 +103,7 @@ const schema = {
         />
       </div>
       <div class="flow-chips">
-        <span>EasyAgent 工作台</span><i>·</i><span>pi 业务系统实践</span><i>·</i><span>技能市场</span><i>·</i><span>多专题博客</span>
+        <span>EasyFleet 舰队</span><i>·</i><span>EasyAgent 工作台</span><i>·</i><span>pi 业务实践</span><i>·</i><span>技能与博客</span>
       </div>
     </div>
   </div>
@@ -108,29 +111,44 @@ const schema = {
   <div class="hero-glow hero-glow-gateway" aria-hidden="true"></div>
 </section>
 
-<!-- ===== 两条主线：C 端开源产品 × B 端生产实践 ===== -->
+<!-- ===== 三大核心板块：EasyFleet × EasyAgent × 生产实践 ===== -->
 <section class="hub-pillars" id="pillars">
   <div class="container">
     <div class="synergy-head">
-      <p class="eyebrow"><span class="dot"></span>两条主线</p>
-      <h2>C 端开源产品与 B 端工程交付</h2>
+      <p class="eyebrow"><span class="dot"></span>核心板块</p>
+      <h2>开源产品套件与 B 端工程交付</h2>
     </div>
-    <div class="hub-pillar-grid">
+    <div class="hub-pillar-grid hub-pillar-grid-3">
+      <article class="hub-pillar hub-pillar-warm">
+        <div class="hub-pillar-head">
+          <span class="sp-badge sp-badge-warm">重点推荐 · 多设备私网工作台</span>
+          <a class="ver-pill ver-pill-warm" href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">开源 · Go</a>
+        </div>
+        <h3>EasyFleet · 多设备 Agent 舰队</h3>
+        <p>
+          在手机或电脑打开同一个 Tailscale 私网页面，统一查看 Mac 与 Linux 服务器资源状态，在同一段对话里自由切换 EasyAgent / Codex / Pi、切模型或用 <code>/handoff</code> 跨设备交接任务。
+        </p>
+        <div class="hub-pillar-links">
+          <a class="btn btn-agent" href={withBase('/easyfleet/')}>进入 EasyFleet</a>
+          <a href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </article>
+
       <article class="hub-pillar hub-pillar-agent">
         <div class="hub-pillar-head">
           <span class="sp-badge sp-badge-agent">C 端开源产品 · 底层能力证明</span>
           <a class="ver-pill ver-pill-agent" data-repo="easyagent" href={withBase('/download/')}>{EASYAGENT_VERSION}</a>
         </div>
-        <h3>EasyAgent · 多端个人 Agent 工作台</h3>
+        <h3>EasyAgent · 多端个人工作台</h3>
         <p>
           用 Go 从零手写的开源个人助手，覆盖原生桌面（MyGo）、Android、Web、TUI 与飞书，支持 MCP、技能市场与三层本地知识记忆。
-          既面向个人直接开用，也开放完整底层源码与 SDK，支撑深度定制。
+          开箱即用，也开放完整底层源码与 SDK。
         </p>
         <div class="hub-pillar-links">
-          <a class="btn btn-agent" href={withBase('/easyagent/')}>进入产品页</a>
-          <a href={withBase('/download/')}>下载安装</a>
-          <a href={withBase('/docs/')}>文档中心</a>
-          <a href={withBase('/stats/')}>分发看板</a>
+          <a class="btn btn-ghost" href={withBase('/easyagent/')}>进入产品页</a>
+          <a href={withBase('/download/')}>下载</a>
+          <a href={withBase('/docs/')}>文档</a>
+          <a href={withBase('/stats/')}>看板</a>
         </div>
       </article>
 
@@ -139,15 +157,15 @@ const schema = {
           <span class="sp-badge sp-badge-gateway">B 端 / FDE 实践 · 业务系统 Agent 化</span>
           <a class="ver-pill ver-pill-gateway" href={withBase('/blog/series/pi-production/')}>9/9 章已完结</a>
         </div>
-        <h3>基于 pi 构建 Agent 友好的业务系统</h3>
+        <h3>基于 pi 构建 Agent 友好系统</h3>
         <p>
           从真实 B 端交付脱敏抽象的工程方法论：用 MIT 极简内核 <code>pi</code> 嵌入既有业务与多源数据，
-          重点解决能力块契约、身份不经过模型的工具层鉴权、外置对策台账、成本路由与脚本化上线验收。
+          解决能力块契约、身份不经过模型的工具层鉴权、外置台账与脚本化上线验收。
         </p>
         <div class="hub-pillar-links">
           <a class="btn btn-gateway" href={withBase('/practice/')}>进入生产实践</a>
-          <a href={withBase('/blog/series/pi-production/')}>pi 九章实战</a>
-          <a href="https://github.com/nightgopher/agent-symbiosis" target="_blank" rel="noopener">开源样板 ↗</a>
+          <a href={withBase('/blog/series/pi-production/')}>pi 九章</a>
+          <a href="https://github.com/nightgopher/agent-symbiosis" target="_blank" rel="noopener">样板 ↗</a>
         </div>
       </article>
     </div>

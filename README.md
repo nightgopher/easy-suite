@@ -6,6 +6,7 @@
 - **镜像（GitHub Pages）**：https://nightgopher.github.io/easy-suite/
 
 核心板块：
+- **EasyFleet 产品页**（`/easyfleet/`）— [nightgopher/easyfleet](https://github.com/nightgopher/easyfleet)，Go 单二进制开源多设备私网 Agent 工作台
 - **EasyAgent 产品空间**（`/easyagent/` · `/download/` · `/docs/` · `/stats/`）— [nightgopher/easyagent](https://github.com/nightgopher/easyagent)，Go 从零手写的开源多端个人 Agent 工作台
 - **生产实践**（`/practice/`）— 基于极简内核 `pi` 与 [nightgopher/agent-symbiosis](https://github.com/nightgopher/agent-symbiosis) 的 Agent 友好业务系统落地方法论
 - **技能市场**（`/skills/`）— 本体同仓维护于 `skills/`，支持 `npx skills add` 一键安装

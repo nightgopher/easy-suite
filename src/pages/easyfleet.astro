@@ -155,17 +155,139 @@ const schema = {
         <div class="cta-info">
           <h3>源码构建（Go 1.24+）</h3>
           <div class="card-links">
+            <a href="#deploy">查看完整部署流程 ↓</a>
             <a href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-            <a href="https://github.com/nightgopher/easyfleet/blob/main/docs/deployment.md" target="_blank" rel="noopener">部署与回滚指南 ↗</a>
-            <a href="https://github.com/nightgopher/easyfleet/blob/main/docs/linux-onboarding.md" target="_blank" rel="noopener">Linux 服务器接入 ↗</a>
+            <a href="https://github.com/nightgopher/easyfleet/blob/main/docs/deployment.md" target="_blank" rel="noopener">完整部署文档 ↗</a>
           </div>
         </div>
         <div class="codebox">
-          <div class="codebox-head"><span>从源码测试并编译单二进制（静态前端已内嵌）</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+          <div class="codebox-head"><span>克隆、测试并构建单二进制（前端已内嵌）</span><button class="copy-btn" type="button" data-copy>复制</button></div>
 <pre><code>git clone https://github.com/nightgopher/easyfleet.git
-cd easyfleet &amp;&amp; go test ./... &amp;&amp; go build -trimpath -o easyfleet .</code></pre>
+cd easyfleet &amp;&amp; go test -race ./... &amp;&amp; go build -trimpath -o easyfleet .</code></pre>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 部署与新设备接入流程 ===== -->
+<section class="deploy-section" id="deploy">
+  <div class="container">
+    <div class="synergy-head">
+      <p class="eyebrow eyebrow-warm"><span class="dot dot-warm"></span>自部署指南</p>
+      <h2>四步部署到你的私网，并接入多台设备</h2>
+    </div>
+
+    <div class="deploy-prereq">
+      <span class="sp-badge sp-badge-warm">前置准备</span>
+      <p>
+        一台常驻 Linux 主机（如迷你主机或私网服务器）、已连通的 <strong>Tailscale / Headscale</strong> 私网、<strong>Go 1.24+</strong>；
+        若启用智能对话与多机派发，需在同私网部署 <strong>Multica</strong>（执行调度与会话存储）与可选的 <strong>Bield</strong>（设备资源采样）。
+      </p>
+    </div>
+
+    <div class="deploy-steps">
+      <article class="deploy-step">
+        <div class="deploy-step-head">
+          <span class="deploy-num">01</span>
+          <div>
+            <h3>测试并构建主程序</h3>
+            <p>可按需只跑「只读监控服务」，或构建带 Multica 调度桥接的「完整工作台」。</p>
+          </div>
+        </div>
+        <div class="codebox">
+          <div class="codebox-head"><span>本地测试与交叉编译（Linux amd64 示例）</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+<pre><code>go test -race ./... &amp;&amp; node --test tests/*.test.cjs
+# 仅监控服务（单二进制内嵌静态网页）
+go build -trimpath -o easyfleet .
+# 完整私网工作台（含 Multica 调度与目录桥接）
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -o workbench ./cmd/preview</code></pre>
+        </div>
+      </article>
+
+      <article class="deploy-step">
+        <div class="deploy-step-head">
+          <span class="deploy-num">02</span>
+          <div>
+            <h3>配置私网环境变量与用户级 systemd</h3>
+            <p>所有监听地址限定在 Tailnet 私网内，令牌文件权限设为 <code>0600</code>，密钥不进入仓库与网页。</p>
+          </div>
+        </div>
+        <div class="deploy-kv-grid">
+          <div class="deploy-kv">
+            <h4>只读监控服务（easyfleet）</h4>
+            <ul>
+              <li><code>FLEET_ADDR</code>：绑定的 Tailnet IPv4 与端口</li>
+              <li><code>FLEET_CLIENTS</code>：允许访问的客户端 Tailnet IPv4 白名单</li>
+              <li><code>FLEET_BIELD</code>：Bield 根地址（同目录放 <code>0600</code> 的 <code>bield.token</code>）</li>
+            </ul>
+          </div>
+          <div class="deploy-kv">
+            <h4>完整工作台（workbench.env）</h4>
+            <ul>
+              <li><code>UI_ORIGIN</code> / <code>API_ORIGIN</code>：工作台与 Multica 完整 HTTPS 来源</li>
+              <li><code>DIRECTORY_DAEMON</code> / <code>DIRECTORY_ROOT</code>：授权目录执行端 ID 与根目录</li>
+              <li>安装 <code>deploy/easyfleet-workbench.service</code> 并 <code>systemctl --user enable --now</code></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="deploy-step">
+        <div class="deploy-step-head">
+          <span class="deploy-num">03</span>
+          <div>
+            <h3>接入私网 HTTPS 反代网关</h3>
+            <p>使用仓库内置脚本生成私网 Nginx 路由配置，先备份原配置并审查 diff，再校验重载。</p>
+          </div>
+        </div>
+        <div class="codebox">
+          <div class="codebox-head"><span>生成候选配置并平滑重载网关</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+<pre><code>python3 deploy/gateway.py nginx.conf &lt;工作台域名&gt; &lt;调度域名&gt; &lt;私网监听地址&gt; &gt; nginx.conf.next
+diff -u nginx.conf nginx.conf.next
+docker compose exec -T gateway nginx -t &amp;&amp; docker compose exec -T gateway nginx -s reload</code></pre>
+        </div>
+      </article>
+
+      <article class="deploy-step">
+        <div class="deploy-step-head">
+          <span class="deploy-num">04</span>
+          <div>
+            <h3>接入 Mac / Linux 设备并注册 Agent 执行端</h3>
+            <p>在工作台打开 <strong>设备中心 → 新设备接入</strong>，按设备类型走独立授权通道，监控与执行权限解耦。</p>
+          </div>
+        </div>
+        <div class="deploy-onboard-grid">
+          <div class="deploy-kv">
+            <h4>Linux 服务器（Ubuntu / Debian）</h4>
+            <p>在可信管理机运行设备中心复制的接入命令（带 SHA-256 校验），自动完成 Tailscale 注册与 30 秒采样；SSH 与服务访问按来源设备单独勾选放行。</p>
+          </div>
+          <div class="deploy-kv">
+            <h4>Mac 开发机与目录助手</h4>
+            <p>下载 Mac 接入助手完成私网直连与手机扫码审批；部署 <code>deploy/directories.py</code> + LaunchAgent 后即可在网页按白名单浏览项目目录。</p>
+          </div>
+          <div class="deploy-kv">
+            <h4>注册 EasyAgent / Pi 执行端</h4>
+            <p>在已授权设备安装适配器后向 Multica 注册运行时，即可在工作台同对话切换 EasyAgent、Codex 与 Pi：</p>
+            <div class="codebox deploy-mini-code">
+              <div class="codebox-head"><span>注册 EasyAgent 运行时示例</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+<pre><code>install -m 700 deploy/easyagent-multica ~/.local/bin/easyagent-multica
+multica --profile easyfleet runtime profile create --runtime-type pi --display-name EasyAgent --command-name easyagent-multica</code></pre>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="deploy-footer-note">
+      <div>
+        <strong>上线验收与安全回滚</strong>：首次上线依次核对首页登录、设备在线/过期标示、授权目录浏览与 <code>/handoff</code> 跨机交接；
+        版本更新采用同文件系统原子替换二进制 + <code>systemctl --user restart easyfleet-workbench</code>，异常时直接切回备份二进制与网关配置，Multica 历史会话与原监控服务不受影响。
+      </div>
+      <div class="deploy-doc-links">
+        <a href="https://github.com/nightgopher/easyfleet/blob/main/docs/deployment.md" target="_blank" rel="noopener">完整部署与回滚手册 ↗</a>
+        <a href="https://github.com/nightgopher/easyfleet/blob/main/docs/linux-onboarding.md" target="_blank" rel="noopener">Linux 服务器接入指南 ↗</a>
+      </div>
     </div>
   </div>
 </section>
@@ -336,5 +458,144 @@ cd easyfleet &amp;&amp; go test ./... &amp;&amp; go build -trimpath -o easyfleet
     width: 100%;
     min-width: 680px;
     height: auto;
+  }
+
+  .deploy-section {
+    padding: 64px 0 40px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .deploy-prereq {
+    padding: 18px 22px;
+    border-radius: 14px;
+    border: 1px solid rgba(231, 197, 131, 0.28);
+    background: rgba(231, 197, 131, 0.05);
+    margin-bottom: 22px;
+  }
+  .deploy-prereq p {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+  .deploy-prereq strong { color: var(--text-primary); }
+
+  .deploy-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .deploy-step {
+    padding: 24px 24px 20px;
+    border-radius: 16px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-secondary);
+  }
+  .deploy-step-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .deploy-num {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: #e7c583;
+    background: rgba(231, 197, 131, 0.12);
+    border: 1px solid rgba(231, 197, 131, 0.3);
+  }
+  .deploy-step-head h3 {
+    font-size: 17px;
+    margin: 0 0 4px;
+    color: var(--text-primary);
+  }
+  .deploy-step-head p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.65;
+  }
+  .deploy-step .codebox { margin-bottom: 0; }
+  .deploy-step .codebox code { white-space: pre-wrap; word-break: break-all; }
+
+  .deploy-kv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .deploy-onboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .deploy-onboard-grid > .deploy-kv:last-child {
+    grid-column: 1 / -1;
+  }
+  .deploy-kv {
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-tertiary);
+  }
+  .deploy-kv h4 {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin: 0 0 8px;
+  }
+  .deploy-kv p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .deploy-kv ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+  .deploy-mini-code { margin-top: 12px !important; }
+
+  .deploy-footer-note {
+    margin-top: 20px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    border: 1px solid var(--border-subtle);
+    background: rgba(19, 33, 34, 0.55);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 24px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+  }
+  .deploy-footer-note strong { color: var(--text-primary); }
+  .deploy-doc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    flex-shrink: 0;
+  }
+  .deploy-doc-links a {
+    font-size: 13px;
+    color: #e7c583;
+    border-bottom: 1px dashed rgba(231, 197, 131, 0.45);
+    padding-bottom: 1px;
+  }
+  .deploy-doc-links a:hover { opacity: 0.85; }
+
+  @media (max-width: 820px) {
+    .deploy-kv-grid,
+    .deploy-onboard-grid { grid-template-columns: 1fr; }
+    .deploy-onboard-grid > .deploy-kv:last-child { grid-column: auto; }
   }
 </style>

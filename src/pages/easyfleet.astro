@@ -33,16 +33,16 @@ const schema = {
         <strong>EasyFleet</strong> 用 Go 单二进制把分散在 Tailscale 私网里的 Mac、Linux 服务器和多种 Agent 工具收进同一个网页工作台。
       </p>
       <div class="hero-cta">
-        <a class="btn btn-agent" href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">
-          查看 GitHub 源码 ↗
+        <a class="btn btn-agent" href="#deploy">
+          10 秒一键安装与体验 ↓
         </a>
-        <a class="btn btn-ghost" href="https://github.com/nightgopher/easyfleet/blob/main/docs/deployment.md" target="_blank" rel="noopener">
-          部署与接入指南 ↗
+        <a class="btn btn-ghost" href="https://github.com/nightgopher/easyfleet/releases/latest" target="_blank" rel="noopener">
+          下载二进制 / .deb ↗
         </a>
       </div>
       <div class="hero-meta">
-        <span class="chip"><i class="dot dot-warm"></i>Go 1.24+ 单二进制 · 内嵌响应式网页</span>
-        <span class="chip chip-dim">Tailscale 私网 · Mac &amp; Linux · 多 Agent 切换</span>
+        <span class="chip"><i class="dot dot-warm"></i>一键安装 · --local 10 秒零依赖体验</span>
+        <span class="chip chip-dim">macOS &amp; Linux · .deb 包 · Tailscale 私网</span>
       </div>
     </div>
 
@@ -153,35 +153,73 @@ const schema = {
       </article>
       <article class="card card-cta">
         <div class="cta-info">
-          <h3>源码构建（Go 1.24+）</h3>
+          <h3>10 秒本机零依赖体验</h3>
           <div class="card-links">
-            <a href="#deploy">查看完整部署流程 ↓</a>
-            <a href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
-            <a href="https://github.com/nightgopher/easyfleet/blob/main/docs/deployment.md" target="_blank" rel="noopener">完整部署文档 ↗</a>
+            <a href="#deploy">查看 .deb 与私网部署 ↓</a>
+            <a href="https://github.com/nightgopher/easyfleet/releases/latest" target="_blank" rel="noopener">GitHub Releases ↗</a>
+            <a href="https://github.com/nightgopher/easyfleet" target="_blank" rel="noopener">GitHub 源码 ↗</a>
           </div>
         </div>
         <div class="codebox">
-          <div class="codebox-head"><span>克隆、测试并构建单二进制（前端已内嵌）</span><button class="copy-btn" type="button" data-copy>复制</button></div>
-<pre><code>git clone https://github.com/nightgopher/easyfleet.git
-cd easyfleet &amp;&amp; go test -race ./... &amp;&amp; go build -trimpath -o easyfleet .</code></pre>
+          <div class="codebox-head"><span>一键安装并在本机启动实时监控 + 工作台（无需 Tailscale / Multica）</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+<pre><code>curl -fsSL https://dl.hwj123hwj.asia/dl/easyfleet/install.sh | bash
+easyfleet --local</code></pre>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ===== 部署与新设备接入流程 ===== -->
+<!-- ===== 快速安装与完整私网部署 ===== -->
 <section class="deploy-section" id="deploy">
   <div class="container">
     <div class="synergy-head">
-      <p class="eyebrow eyebrow-warm"><span class="dot dot-warm"></span>自部署指南</p>
-      <h2>四步部署到你的私网，并接入多台设备</h2>
+      <p class="eyebrow eyebrow-warm"><span class="dot dot-warm"></span>快速上手</p>
+      <h2>10 秒在本机跑起来，需要时再接入多设备私网</h2>
     </div>
 
+    <div class="deploy-steps" style="margin-bottom:24px">
+      <article class="deploy-step">
+        <div class="deploy-step-head">
+          <span class="deploy-num">01</span>
+          <div>
+            <h3>一键安装 + 10 秒零依赖本机体验（macOS / Linux）</h3>
+            <p>自动下载对应架构二进制并校验 SHA-256，免装 Go、免配 Tailscale / Multica / Bield，打开 <code>http://127.0.0.1:8080</code> 即可看到本机真实资源曲线与工作台交互。</p>
+          </div>
+        </div>
+        <div class="codebox">
+          <div class="codebox-head"><span>一键安装并启动本地体验模式（带示例多机可用 easyfleet --demo）</span><button class="copy-btn" type="button" data-copy>复制</button></div>
+<pre><code>curl -fsSL https://dl.hwj123hwj.asia/dl/easyfleet/install.sh | bash
+easyfleet --local</code></pre>
+        </div>
+      </article>
+
+      <article class="deploy-step">
+        <div class="deploy-step-head">
+          <span class="deploy-num">02</span>
+          <div>
+            <h3>Linux 服务端 `.deb` 安装包（Debian / Ubuntu）</h3>
+            <p>内置 <code>easyfleet</code>、<code>easyfleet-workbench</code>、<code>bridge.js</code> 与 <code>systemd</code> 单元模板，免手动编译。</p>
+          </div>
+        </div>
+        <div class="deploy-doc-links" style="margin-top:12px">
+          <a class="btn btn-ghost" href="https://dl.hwj123hwj.asia/dl/easyfleet/latest/easyfleet_0.1.0_amd64.deb">下载 Linux amd64 .deb ↓</a>
+          <a class="btn btn-ghost" href="https://dl.hwj123hwj.asia/dl/easyfleet/latest/easyfleet_0.1.0_arm64.deb">下载 Linux arm64 .deb ↓</a>
+          <a href="https://github.com/nightgopher/easyfleet/releases/latest" target="_blank" rel="noopener">查看全部版本与校验文件 ↗</a>
+        </div>
+      </article>
+    </div>
+
+    <details class="deploy-advanced" style="border:1px solid var(--border,rgba(0,0,0,.1));border-radius:16px;padding:18px 22px;background:var(--surface,rgba(255,255,255,.5))">
+      <summary style="cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;align-items:center;justify-content:space-between">
+        <span>展开：完整多设备私网部署（Tailscale + Multica + Nginx + systemd）</span>
+        <span style="font-size:0.85rem;opacity:.7">4 步完整接入指南 ▾</span>
+      </summary>
+      <div style="margin-top:20px">
     <div class="deploy-prereq">
       <span class="sp-badge sp-badge-warm">前置准备</span>
       <p>
-        一台常驻 Linux 主机（如迷你主机或私网服务器）、已连通的 <strong>Tailscale / Headscale</strong> 私网、<strong>Go 1.24+</strong>；
+        一台常驻 Linux 主机（如迷你主机或私网服务器）、已连通的 <strong>Tailscale / Headscale</strong> 私网；
         若启用智能对话与多机派发，需在同私网部署 <strong>Multica</strong>（执行调度与会话存储）与可选的 <strong>Bield</strong>（设备资源采样）。
       </p>
     </div>
@@ -289,6 +327,8 @@ multica --profile easyfleet runtime profile create --runtime-type pi --display-n
         <a href="https://github.com/nightgopher/easyfleet/blob/main/docs/linux-onboarding.md" target="_blank" rel="noopener">Linux 服务器接入指南 ↗</a>
       </div>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 

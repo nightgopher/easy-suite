@@ -66,6 +66,7 @@ const TARGETS: Record<string, Target> = {
     ]),
   },
   easygateway: { github: 'nightgopher/easygateway', gitee: '', mirrorAssets: new Set() },
+  easyfleet: { github: 'nightgopher/easyfleet', gitee: '', mirrorAssets: new Set() },
 };
 
 const LATEST_TTL = 3600; // latest tag 解析缓存
@@ -228,7 +229,7 @@ async function serveInstall(request: Request, env: Env, repo: string, url: URL):
  * KV 不可写时返回 503，前端提示改走 GitHub Issue 或交流群。 */
 
 const FEEDBACK_KINDS = new Set(['bug', 'idea', 'other']);
-const FEEDBACK_PRODUCTS = new Set(['easyagent', 'easygateway', 'site']);
+const FEEDBACK_PRODUCTS = new Set(['easyagent', 'easygateway', 'easyfleet', 'site']);
 const FEEDBACK_MSG_MIN = 5;
 const FEEDBACK_MSG_MAX = 3000;
 const FEEDBACK_CONTACT_MAX = 120;

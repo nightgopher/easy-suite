@@ -98,7 +98,7 @@
   },
   {
    "day": "2026-12-20 00:00:00",
-   "hits": 5
+   "hits": 11
   }
  ],
  "dailyInstalls": [
@@ -200,7 +200,7 @@
   },
   {
    "day": "2026-12-20 00:00:00",
-   "hits": 5
+   "hits": 11
   }
  ],
  "dailyHumanInstalls": [
@@ -282,7 +282,7 @@
   },
   {
    "day": "2026-12-20 00:00:00",
-   "hits": 4
+   "hits": 9
   }
  ],
  "dailyHeartbeats": [
@@ -385,6 +385,10 @@
   {
    "day": "2026-12-19 00:00:00",
    "hits": 1
+  },
+  {
+   "day": "2026-12-20 00:00:00",
+   "hits": 6
   }
  ],
  "assets": [
@@ -417,6 +421,13 @@
    "hits": 16
   },
   {
+   "asset": "easyagent-android.apk",
+   "country": "US",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 16
+  },
+  {
    "asset": "easyagent-linux-amd64",
    "country": "US",
    "channel": "direct",
@@ -428,13 +439,6 @@
    "country": "US",
    "channel": "direct",
    "uaClass": "",
-   "hits": 15
-  },
-  {
-   "asset": "easyagent-android.apk",
-   "country": "US",
-   "channel": "site",
-   "uaClass": "browser",
    "hits": 15
   },
   {
@@ -480,13 +484,6 @@
    "hits": 9
   },
   {
-   "asset": "release.json",
-   "country": "RU",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 7
-  },
-  {
    "asset": "easyagent-native-darwin-arm64.dmg",
    "country": "US",
    "channel": "site",
@@ -501,6 +498,13 @@
    "hits": 7
   },
   {
+   "asset": "release.json",
+   "country": "RU",
+   "channel": "direct",
+   "uaClass": "script",
+   "hits": 7
+  },
+  {
    "asset": "easyagent-server_0.64.0-1_arm64.deb",
    "country": "FR",
    "channel": "site",
@@ -508,10 +512,17 @@
    "hits": 6
   },
   {
-   "asset": "easyagent-server_0.62.3-1_arm64.deb",
-   "country": "FR",
-   "channel": "site",
-   "uaClass": "browser",
+   "asset": "checksums.txt",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "script",
+   "hits": 5
+  },
+  {
+   "asset": "release.json",
+   "country": "HK",
+   "channel": "direct",
+   "uaClass": "",
    "hits": 5
   },
   {
@@ -529,6 +540,13 @@
    "hits": 5
   },
   {
+   "asset": "easyagent-server_0.62.3-1_arm64.deb",
+   "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
    "asset": "easyagent-native-linux-arm64.deb",
    "country": "US",
    "channel": "site",
@@ -537,17 +555,10 @@
   },
   {
    "asset": "release.json",
-   "country": "HK",
+   "country": "RU",
    "channel": "direct",
    "uaClass": "",
-   "hits": 5
-  },
-  {
-   "asset": "checksums.txt",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 5
+   "hits": 4
   },
   {
    "asset": "easyagent-server_0.64.0-1_amd64.deb",
@@ -564,10 +575,10 @@
    "hits": 4
   },
   {
-   "asset": "easyagent-linux-amd64",
+   "asset": "easyagent-native-windows-amd64-setup.exe",
    "country": "US",
-   "channel": "direct",
-   "uaClass": "script",
+   "channel": "site",
+   "uaClass": "browser",
    "hits": 4
   },
   {
@@ -578,32 +589,25 @@
    "hits": 4
   },
   {
-   "asset": "release.json",
-   "country": "RU",
+   "asset": "easyagent-linux-amd64",
+   "country": "US",
    "channel": "direct",
-   "uaClass": "",
+   "uaClass": "script",
    "hits": 4
   },
   {
-   "asset": "easyagent-server_0.62.3-1_amd64.deb",
-   "country": "US",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 3
-  },
-  {
-   "asset": "easyagent-android.apk",
-   "country": "HK",
-   "channel": "site",
-   "uaClass": "browser",
+   "asset": "easyagent-bridge-linux-amd64",
+   "country": "SG",
+   "channel": "direct",
+   "uaClass": "cli",
    "hits": 3
   }
  ],
  "platforms": [
   {
    "platform": "Linux",
-   "installs": 220,
-   "humanInstalls": 166
+   "installs": 222,
+   "humanInstalls": 168
   },
   {
    "platform": "清单/校验",
@@ -612,24 +616,24 @@
   },
   {
    "platform": "macOS",
-   "installs": 112,
-   "humanInstalls": 98
+   "installs": 114,
+   "humanInstalls": 99
   },
   {
    "platform": "Android",
-   "installs": 52,
-   "humanInstalls": 48
+   "installs": 53,
+   "humanInstalls": 49
   },
   {
    "platform": "Windows",
-   "installs": 14,
-   "humanInstalls": 13
+   "installs": 15,
+   "humanInstalls": 14
   }
  ],
  "heartbeatPlatforms": [
   {
    "platform": "macOS",
-   "heartbeats": 104
+   "heartbeats": 110
   }
  ],
  "versions": [
@@ -643,7 +647,7 @@
   },
   {
    "clientVer": "",
-   "heartbeats": 102
+   "heartbeats": 108
   }
  ],
  "dailyClients": [
@@ -746,18 +750,22 @@
   {
    "day": "2026-12-19 00:00:00",
    "clients": 1
+  },
+  {
+   "day": "2026-12-20 00:00:00",
+   "clients": 1
   }
  ],
  "totals": {
-  "installs": 398,
-  "humanInstalls": 325,
+  "installs": 404,
+  "humanInstalls": 330,
   "metaHits": 132,
-  "downloads": 530,
-  "heartbeats": 104,
-  "heartbeats7d": 6,
-  "uniqueClients": 34,
-  "uniqueDownloaders": 374,
-  "countries": 5
+  "downloads": 536,
+  "heartbeats": 110,
+  "heartbeats7d": 12,
+  "uniqueClients": 35,
+  "uniqueDownloaders": 379,
+  "countries": 6
  },
- "generatedAt": "2026-12-20 06:35 UTC"
+ "generatedAt": "2026-12-20 13:31 UTC"
 }

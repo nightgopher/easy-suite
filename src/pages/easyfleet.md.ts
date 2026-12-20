@@ -26,6 +26,7 @@ export const GET: APIRoute = () => {
     'easyfleet --local',
     '```',
     '',
+    '- macOS 通用 `.dmg`（Apple 签名公证，支持 Apple Silicon & Intel）：https://dl.hwj123hwj.asia/dl/easyfleet/v0.1.1/EasyFleet_0.1.1_universal.dmg',
     '- Linux `.deb` 安装包（amd64 / arm64）：https://github.com/nightgopher/easyfleet/releases/latest',
     '',
     '## 完整多设备私网部署流程',

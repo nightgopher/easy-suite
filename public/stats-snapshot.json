@@ -99,6 +99,10 @@
   {
    "day": "2026-12-20 00:00:00",
    "hits": 20
+  },
+  {
+   "day": "2026-12-21 00:00:00",
+   "hits": 3
   }
  ],
  "dailyInstalls": [
@@ -201,6 +205,10 @@
   {
    "day": "2026-12-20 00:00:00",
    "hits": 19
+  },
+  {
+   "day": "2026-12-21 00:00:00",
+   "hits": 3
   }
  ],
  "dailyHumanInstalls": [
@@ -283,6 +291,10 @@
   {
    "day": "2026-12-20 00:00:00",
    "hits": 17
+  },
+  {
+   "day": "2026-12-21 00:00:00",
+   "hits": 3
   }
  ],
  "dailyHeartbeats": [
@@ -389,6 +401,10 @@
   {
    "day": "2026-12-20 00:00:00",
    "hits": 6
+  },
+  {
+   "day": "2026-12-21 00:00:00",
+   "hits": 3
   }
  ],
  "assets": [
@@ -414,14 +430,14 @@
    "hits": 17
   },
   {
-   "asset": "checksums.txt",
+   "asset": "easyagent-linux-amd64",
    "country": "US",
    "channel": "direct",
    "uaClass": "browser",
    "hits": 16
   },
   {
-   "asset": "easyagent-linux-amd64",
+   "asset": "checksums.txt",
    "country": "US",
    "channel": "direct",
    "uaClass": "browser",
@@ -442,17 +458,17 @@
    "hits": 15
   },
   {
-   "asset": "easyagent-linux-amd64",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "",
-   "hits": 12
-  },
-  {
    "asset": "release.json",
    "country": "US",
    "channel": "direct",
    "uaClass": "browser",
+   "hits": 12
+  },
+  {
+   "asset": "easyagent-linux-amd64",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "",
    "hits": 12
   },
   {
@@ -463,16 +479,16 @@
    "hits": 11
   },
   {
-   "asset": "easyagent-bridge-linux-amd64",
+   "asset": "checksums.txt",
    "country": "US",
-   "channel": "direct",
+   "channel": "site",
    "uaClass": "browser",
    "hits": 10
   },
   {
-   "asset": "checksums.txt",
+   "asset": "easyagent-bridge-linux-amd64",
    "country": "US",
-   "channel": "site",
+   "channel": "direct",
    "uaClass": "browser",
    "hits": 10
   },
@@ -491,17 +507,17 @@
    "hits": 8
   },
   {
-   "asset": "release.json",
-   "country": "RU",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 7
-  },
-  {
    "asset": "easyagent-server_0.64.0-1_amd64.deb",
    "country": "FR",
    "channel": "site",
    "uaClass": "browser",
+   "hits": 7
+  },
+  {
+   "asset": "release.json",
+   "country": "RU",
+   "channel": "direct",
+   "uaClass": "script",
    "hits": 7
   },
   {
@@ -512,8 +528,15 @@
    "hits": 6
   },
   {
-   "asset": "easyagent-server_0.62.3-1_arm64.deb",
+   "asset": "easyagent-server_0.62.3-1_amd64.deb",
    "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
+   "asset": "easyagent-native-linux-amd64.deb",
+   "country": "US",
    "channel": "site",
    "uaClass": "browser",
    "hits": 5
@@ -526,14 +549,14 @@
    "hits": 5
   },
   {
-   "asset": "easyagent-native-linux-amd64.deb",
-   "country": "US",
-   "channel": "site",
-   "uaClass": "browser",
+   "asset": "release.json",
+   "country": "HK",
+   "channel": "direct",
+   "uaClass": "",
    "hits": 5
   },
   {
-   "asset": "easyagent-server_0.62.3-1_amd64.deb",
+   "asset": "easyagent-server_0.62.3-1_arm64.deb",
    "country": "FR",
    "channel": "site",
    "uaClass": "browser",
@@ -547,11 +570,18 @@
    "hits": 5
   },
   {
-   "asset": "release.json",
-   "country": "HK",
+   "asset": "easyagent-linux-amd64",
+   "country": "RU",
    "channel": "direct",
-   "uaClass": "",
-   "hits": 5
+   "uaClass": "script",
+   "hits": 4
+  },
+  {
+   "asset": "checksums.txt",
+   "country": "RU",
+   "channel": "direct",
+   "uaClass": "script",
+   "hits": 4
   },
   {
    "asset": "easyagent-native-windows-amd64-setup.exe",
@@ -569,14 +599,7 @@
   },
   {
    "asset": "easyagent-linux-amd64",
-   "country": "RU",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 4
-  },
-  {
-   "asset": "checksums.txt",
-   "country": "RU",
+   "country": "US",
    "channel": "direct",
    "uaClass": "script",
    "hits": 4
@@ -589,25 +612,18 @@
    "hits": 4
   },
   {
-   "asset": "easyagent-linux-amd64",
+   "asset": "easyagent-android.zip",
    "country": "US",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 4
-  },
-  {
-   "asset": "easyagent-bridge-linux-amd64",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "script",
+   "channel": "site",
+   "uaClass": "browser",
    "hits": 3
   }
  ],
  "platforms": [
   {
    "platform": "Linux",
-   "installs": 226,
-   "humanInstalls": 172
+   "installs": 228,
+   "humanInstalls": 174
   },
   {
    "platform": "清单/校验",
@@ -626,14 +642,14 @@
   },
   {
    "platform": "Windows",
-   "installs": 15,
-   "humanInstalls": 14
+   "installs": 16,
+   "humanInstalls": 15
   }
  ],
  "heartbeatPlatforms": [
   {
    "platform": "macOS",
-   "heartbeats": 110
+   "heartbeats": 113
   }
  ],
  "versions": [
@@ -647,7 +663,7 @@
   },
   {
    "clientVer": "",
-   "heartbeats": 108
+   "heartbeats": 111
   }
  ],
  "dailyClients": [
@@ -754,18 +770,22 @@
   {
    "day": "2026-12-20 00:00:00",
    "clients": 1
+  },
+  {
+   "day": "2026-12-21 00:00:00",
+   "clients": 1
   }
  ],
  "totals": {
-  "installs": 412,
-  "humanInstalls": 338,
+  "installs": 415,
+  "humanInstalls": 341,
   "metaHits": 133,
-  "downloads": 545,
-  "heartbeats": 110,
-  "heartbeats7d": 12,
-  "uniqueClients": 35,
-  "uniqueDownloaders": 384,
+  "downloads": 548,
+  "heartbeats": 113,
+  "heartbeats7d": 14,
+  "uniqueClients": 36,
+  "uniqueDownloaders": 387,
   "countries": 5
  },
- "generatedAt": "2026-12-21 02:19 UTC"
+ "generatedAt": "2026-12-21 09:11 UTC"
 }

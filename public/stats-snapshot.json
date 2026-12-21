@@ -102,7 +102,7 @@
   },
   {
    "day": "2026-12-21 00:00:00",
-   "hits": 3
+   "hits": 8
   }
  ],
  "dailyInstalls": [
@@ -208,7 +208,7 @@
   },
   {
    "day": "2026-12-21 00:00:00",
-   "hits": 3
+   "hits": 8
   }
  ],
  "dailyHumanInstalls": [
@@ -294,7 +294,7 @@
   },
   {
    "day": "2026-12-21 00:00:00",
-   "hits": 3
+   "hits": 8
   }
  ],
  "dailyHeartbeats": [
@@ -458,17 +458,17 @@
    "hits": 15
   },
   {
-   "asset": "release.json",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "browser",
-   "hits": 12
-  },
-  {
    "asset": "easyagent-linux-amd64",
    "country": "US",
    "channel": "direct",
    "uaClass": "",
+   "hits": 12
+  },
+  {
+   "asset": "release.json",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "browser",
    "hits": 12
   },
   {
@@ -479,6 +479,13 @@
    "hits": 11
   },
   {
+   "asset": "easyagent-bridge-linux-amd64",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "browser",
+   "hits": 10
+  },
+  {
    "asset": "checksums.txt",
    "country": "US",
    "channel": "site",
@@ -486,11 +493,11 @@
    "hits": 10
   },
   {
-   "asset": "easyagent-bridge-linux-amd64",
+   "asset": "easyagent-native-darwin-arm64.dmg",
    "country": "US",
-   "channel": "direct",
+   "channel": "site",
    "uaClass": "browser",
-   "hits": 10
+   "hits": 9
   },
   {
    "asset": "release.json",
@@ -500,24 +507,17 @@
    "hits": 9
   },
   {
-   "asset": "easyagent-native-darwin-arm64.dmg",
-   "country": "US",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 8
+   "asset": "release.json",
+   "country": "RU",
+   "channel": "direct",
+   "uaClass": "script",
+   "hits": 7
   },
   {
    "asset": "easyagent-server_0.64.0-1_amd64.deb",
    "country": "FR",
    "channel": "site",
    "uaClass": "browser",
-   "hits": 7
-  },
-  {
-   "asset": "release.json",
-   "country": "RU",
-   "channel": "direct",
-   "uaClass": "script",
    "hits": 7
   },
   {
@@ -528,8 +528,29 @@
    "hits": 6
   },
   {
+   "asset": "easyagent-server_0.62.3-1_arm64.deb",
+   "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
+   "asset": "release.json",
+   "country": "HK",
+   "channel": "direct",
+   "uaClass": "",
+   "hits": 5
+  },
+  {
    "asset": "easyagent-server_0.62.3-1_amd64.deb",
    "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
+   "asset": "easyagent-native-linux-arm64.deb",
+   "country": "US",
    "channel": "site",
    "uaClass": "browser",
    "hits": 5
@@ -549,35 +570,14 @@
    "hits": 5
   },
   {
-   "asset": "release.json",
-   "country": "HK",
-   "channel": "direct",
-   "uaClass": "",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-server_0.62.3-1_arm64.deb",
-   "country": "FR",
+   "asset": "easyagent-server_0.64.0-1_amd64.deb",
+   "country": "BR",
    "channel": "site",
    "uaClass": "browser",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-native-linux-arm64.deb",
-   "country": "US",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-linux-amd64",
-   "country": "RU",
-   "channel": "direct",
-   "uaClass": "script",
    "hits": 4
   },
   {
-   "asset": "checksums.txt",
+   "asset": "easyagent-linux-amd64",
    "country": "RU",
    "channel": "direct",
    "uaClass": "script",
@@ -591,15 +591,15 @@
    "hits": 4
   },
   {
-   "asset": "easyagent-server_0.64.0-1_amd64.deb",
-   "country": "BR",
-   "channel": "site",
-   "uaClass": "browser",
+   "asset": "easyagent-linux-amd64",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "script",
    "hits": 4
   },
   {
-   "asset": "easyagent-linux-amd64",
-   "country": "US",
+   "asset": "checksums.txt",
+   "country": "RU",
    "channel": "direct",
    "uaClass": "script",
    "hits": 4
@@ -612,7 +612,7 @@
    "hits": 4
   },
   {
-   "asset": "easyagent-android.zip",
+   "asset": "easyagent-server_0.58.0-1_amd64.deb",
    "country": "US",
    "channel": "site",
    "uaClass": "browser",
@@ -622,8 +622,8 @@
  "platforms": [
   {
    "platform": "Linux",
-   "installs": 228,
-   "humanInstalls": 174
+   "installs": 232,
+   "humanInstalls": 178
   },
   {
    "platform": "清单/校验",
@@ -632,8 +632,8 @@
   },
   {
    "platform": "macOS",
-   "installs": 116,
-   "humanInstalls": 101
+   "installs": 117,
+   "humanInstalls": 102
   },
   {
    "platform": "Android",
@@ -777,15 +777,15 @@
   }
  ],
  "totals": {
-  "installs": 415,
-  "humanInstalls": 341,
+  "installs": 420,
+  "humanInstalls": 346,
   "metaHits": 133,
-  "downloads": 548,
+  "downloads": 553,
   "heartbeats": 113,
-  "heartbeats7d": 14,
+  "heartbeats7d": 12,
   "uniqueClients": 36,
-  "uniqueDownloaders": 387,
+  "uniqueDownloaders": 391,
   "countries": 5
  },
- "generatedAt": "2026-12-21 09:11 UTC"
+ "generatedAt": "2026-12-21 19:12 UTC"
 }

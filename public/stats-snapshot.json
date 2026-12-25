@@ -118,7 +118,7 @@
   },
   {
    "day": "2026-12-25 00:00:00",
-   "hits": 7
+   "hits": 10
   }
  ],
  "dailyInstalls": [
@@ -240,7 +240,7 @@
   },
   {
    "day": "2026-12-25 00:00:00",
-   "hits": 7
+   "hits": 10
   }
  ],
  "dailyHumanInstalls": [
@@ -342,7 +342,7 @@
   },
   {
    "day": "2026-12-25 00:00:00",
-   "hits": 7
+   "hits": 10
   }
  ],
  "dailyHeartbeats": [
@@ -686,8 +686,8 @@
  "platforms": [
   {
    "platform": "Linux",
-   "installs": 258,
-   "humanInstalls": 204
+   "installs": 261,
+   "humanInstalls": 207
   },
   {
    "platform": "清单/校验",
@@ -857,15 +857,15 @@
   }
  ],
  "totals": {
-  "installs": 463,
-  "humanInstalls": 389,
+  "installs": 466,
+  "humanInstalls": 392,
   "metaHits": 138,
-  "downloads": 601,
+  "downloads": 604,
   "heartbeats": 117,
   "heartbeats7d": 14,
   "uniqueClients": 40,
-  "uniqueDownloaders": 433,
+  "uniqueDownloaders": 435,
   "countries": 5
  },
- "generatedAt": "2026-12-25 14:53 UTC"
+ "generatedAt": "2026-12-25 20:38 UTC"
 }

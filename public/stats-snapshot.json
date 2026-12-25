@@ -118,7 +118,7 @@
   },
   {
    "day": "2026-12-25 00:00:00",
-   "hits": 4
+   "hits": 7
   }
  ],
  "dailyInstalls": [
@@ -240,7 +240,7 @@
   },
   {
    "day": "2026-12-25 00:00:00",
-   "hits": 4
+   "hits": 7
   }
  ],
  "dailyHumanInstalls": [
@@ -342,7 +342,7 @@
   },
   {
    "day": "2026-12-25 00:00:00",
-   "hits": 4
+   "hits": 7
   }
  ],
  "dailyHeartbeats": [
@@ -634,6 +634,20 @@
    "hits": 5
   },
   {
+   "asset": "easyagent-native-darwin-arm64.dmg",
+   "country": "BR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
+   "asset": "easyagent-linux-amd64",
+   "country": "RU",
+   "channel": "direct",
+   "uaClass": "script",
+   "hits": 4
+  },
+  {
    "asset": "easyagent-server_0.66.0-1_amd64.deb",
    "country": "FR",
    "channel": "site",
@@ -648,31 +662,10 @@
    "hits": 4
   },
   {
-   "asset": "easyagent-native-windows-amd64-setup.exe",
-   "country": "US",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 4
-  },
-  {
-   "asset": "easyagent-native-darwin-arm64.dmg",
-   "country": "BR",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 4
-  },
-  {
    "asset": "EasyFleet_0.1.1_universal.dmg",
    "country": "US",
    "channel": "direct",
    "uaClass": "browser",
-   "hits": 4
-  },
-  {
-   "asset": "easyagent-linux-amd64",
-   "country": "RU",
-   "channel": "direct",
-   "uaClass": "script",
    "hits": 4
   },
   {
@@ -681,13 +674,20 @@
    "channel": "direct",
    "uaClass": "script",
    "hits": 4
+  },
+  {
+   "asset": "easyagent-native-windows-amd64-setup.exe",
+   "country": "US",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 4
   }
  ],
  "platforms": [
   {
    "platform": "Linux",
-   "installs": 257,
-   "humanInstalls": 203
+   "installs": 258,
+   "humanInstalls": 204
   },
   {
    "platform": "清单/校验",
@@ -696,13 +696,13 @@
   },
   {
    "platform": "macOS",
-   "installs": 127,
-   "humanInstalls": 112
+   "installs": 128,
+   "humanInstalls": 113
   },
   {
    "platform": "Android",
-   "installs": 58,
-   "humanInstalls": 54
+   "installs": 59,
+   "humanInstalls": 55
   },
   {
    "platform": "Windows",
@@ -857,15 +857,15 @@
   }
  ],
  "totals": {
-  "installs": 460,
-  "humanInstalls": 386,
+  "installs": 463,
+  "humanInstalls": 389,
   "metaHits": 138,
-  "downloads": 598,
+  "downloads": 601,
   "heartbeats": 117,
   "heartbeats7d": 14,
   "uniqueClients": 40,
-  "uniqueDownloaders": 430,
+  "uniqueDownloaders": 433,
   "countries": 5
  },
- "generatedAt": "2026-12-25 06:26 UTC"
+ "generatedAt": "2026-12-25 14:53 UTC"
 }

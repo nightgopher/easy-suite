@@ -501,14 +501,14 @@
    "hits": 17
   },
   {
-   "asset": "checksums.txt",
+   "asset": "easyagent-linux-amd64",
    "country": "US",
    "channel": "direct",
    "uaClass": "browser",
    "hits": 16
   },
   {
-   "asset": "easyagent-linux-amd64",
+   "asset": "checksums.txt",
    "country": "US",
    "channel": "direct",
    "uaClass": "browser",
@@ -522,17 +522,17 @@
    "hits": 15
   },
   {
-   "asset": "easyagent-linux-amd64",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "",
-   "hits": 12
-  },
-  {
    "asset": "release.json",
    "country": "US",
    "channel": "direct",
    "uaClass": "browser",
+   "hits": 12
+  },
+  {
+   "asset": "easyagent-linux-amd64",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "",
    "hits": 12
   },
   {
@@ -543,14 +543,14 @@
    "hits": 11
   },
   {
-   "asset": "checksums.txt",
+   "asset": "easyagent-native-darwin-arm64.dmg",
    "country": "US",
    "channel": "site",
    "uaClass": "browser",
    "hits": 10
   },
   {
-   "asset": "easyagent-native-darwin-arm64.dmg",
+   "asset": "checksums.txt",
    "country": "US",
    "channel": "site",
    "uaClass": "browser",
@@ -599,20 +599,6 @@
    "hits": 6
   },
   {
-   "asset": "easyagent-native-linux-arm64.deb",
-   "country": "US",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-server_0.62.3-1_arm64.deb",
-   "country": "FR",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 5
-  },
-  {
    "asset": "easyagent-server_0.62.3-1_amd64.deb",
    "country": "FR",
    "channel": "site",
@@ -631,6 +617,20 @@
    "country": "US",
    "channel": "direct",
    "uaClass": "script",
+   "hits": 5
+  },
+  {
+   "asset": "easyagent-server_0.62.3-1_arm64.deb",
+   "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
+   "asset": "easyagent-native-linux-arm64.deb",
+   "country": "US",
+   "channel": "site",
+   "uaClass": "browser",
    "hits": 5
   },
   {
@@ -655,16 +655,16 @@
    "hits": 4
   },
   {
-   "asset": "easyagent-server_0.66.0-1_arm64.deb",
-   "country": "FR",
-   "channel": "site",
+   "asset": "EasyFleet_0.1.1_universal.dmg",
+   "country": "US",
+   "channel": "direct",
    "uaClass": "browser",
    "hits": 4
   },
   {
-   "asset": "EasyFleet_0.1.1_universal.dmg",
-   "country": "US",
-   "channel": "direct",
+   "asset": "easyagent-server_0.64.0-1_amd64.deb",
+   "country": "BR",
+   "channel": "site",
    "uaClass": "browser",
    "hits": 4
   },
@@ -867,5 +867,5 @@
   "uniqueDownloaders": 435,
   "countries": 5
  },
- "generatedAt": "2026-12-25 20:38 UTC"
+ "generatedAt": "2026-12-26 01:20 UTC"
 }

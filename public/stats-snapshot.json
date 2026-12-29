@@ -134,7 +134,7 @@
   },
   {
    "day": "2026-12-29 00:00:00",
-   "hits": 9
+   "hits": 10
   }
  ],
  "dailyInstalls": [
@@ -272,7 +272,7 @@
   },
   {
    "day": "2026-12-29 00:00:00",
-   "hits": 9
+   "hits": 10
   }
  ],
  "dailyHumanInstalls": [
@@ -390,7 +390,7 @@
   },
   {
    "day": "2026-12-29 00:00:00",
-   "hits": 9
+   "hits": 10
   }
  ],
  "dailyHeartbeats": [
@@ -761,8 +761,8 @@
   },
   {
    "platform": "Android",
-   "installs": 61,
-   "humanInstalls": 57
+   "installs": 62,
+   "humanInstalls": 58
   },
   {
    "platform": "Windows",
@@ -929,15 +929,15 @@
   }
  ],
  "totals": {
-  "installs": 504,
-  "humanInstalls": 429,
+  "installs": 505,
+  "humanInstalls": 430,
   "metaHits": 139,
-  "downloads": 643,
+  "downloads": 644,
   "heartbeats": 124,
   "heartbeats7d": 11,
   "uniqueClients": 43,
-  "uniqueDownloaders": 460,
+  "uniqueDownloaders": 461,
   "countries": 5
  },
- "generatedAt": "2026-12-29 04:42 UTC"
+ "generatedAt": "2026-12-29 13:42 UTC"
 }

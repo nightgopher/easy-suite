@@ -134,7 +134,11 @@
   },
   {
    "day": "2026-12-29 00:00:00",
-   "hits": 13
+   "hits": 15
+  },
+  {
+   "day": "2026-12-30 00:00:00",
+   "hits": 1
   }
  ],
  "dailyInstalls": [
@@ -272,7 +276,11 @@
   },
   {
    "day": "2026-12-29 00:00:00",
-   "hits": 13
+   "hits": 15
+  },
+  {
+   "day": "2026-12-30 00:00:00",
+   "hits": 1
   }
  ],
  "dailyHumanInstalls": [
@@ -390,7 +398,11 @@
   },
   {
    "day": "2026-12-29 00:00:00",
-   "hits": 13
+   "hits": 15
+  },
+  {
+   "day": "2026-12-30 00:00:00",
+   "hits": 1
   }
  ],
  "dailyHeartbeats": [
@@ -551,17 +563,17 @@
    "hits": 27
   },
   {
-   "asset": "release.json",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "",
-   "hits": 17
-  },
-  {
    "asset": "easyagent-android.apk",
    "country": "US",
    "channel": "site",
    "uaClass": "browser",
+   "hits": 17
+  },
+  {
+   "asset": "release.json",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "",
    "hits": 17
   },
   {
@@ -586,10 +598,10 @@
    "hits": 15
   },
   {
-   "asset": "easyagent-native-darwin-arm64.dmg",
+   "asset": "easyagent-linux-amd64",
    "country": "US",
-   "channel": "site",
-   "uaClass": "browser",
+   "channel": "direct",
+   "uaClass": "",
    "hits": 12
   },
   {
@@ -600,24 +612,24 @@
    "hits": 12
   },
   {
-   "asset": "easyagent-linux-amd64",
+   "asset": "easyagent-native-darwin-arm64.dmg",
    "country": "US",
-   "channel": "direct",
-   "uaClass": "",
+   "channel": "site",
+   "uaClass": "browser",
    "hits": 12
-  },
-  {
-   "asset": "easyagent-bridge-linux-amd64",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "",
-   "hits": 11
   },
   {
    "asset": "checksums.txt",
    "country": "US",
    "channel": "site",
    "uaClass": "browser",
+   "hits": 11
+  },
+  {
+   "asset": "easyagent-bridge-linux-amd64",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "",
    "hits": 11
   },
   {
@@ -642,17 +654,17 @@
    "hits": 7
   },
   {
-   "asset": "easyagent-server_0.64.0-1_amd64.deb",
-   "country": "FR",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 7
-  },
-  {
    "asset": "release.json",
    "country": "RU",
    "channel": "direct",
    "uaClass": "script",
+   "hits": 7
+  },
+  {
+   "asset": "easyagent-server_0.64.0-1_amd64.deb",
+   "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
    "hits": 7
   },
   {
@@ -670,6 +682,20 @@
    "hits": 6
   },
   {
+   "asset": "easyagent-server_0.66.0-1_amd64.deb",
+   "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
+   "asset": "easyagent-server_0.66.0-1_arm64.deb",
+   "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
    "asset": "easyagent-native-windows-amd64-setup.exe",
    "country": "US",
    "channel": "site",
@@ -677,16 +703,16 @@
    "hits": 5
   },
   {
-   "asset": "checksums.txt",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "script",
+   "asset": "easyagent-server_0.62.3-1_arm64.deb",
+   "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
    "hits": 5
   },
   {
-   "asset": "easyfleet_0.1.1_arm64.deb",
-   "country": "US",
-   "channel": "direct",
+   "asset": "easyagent-server_0.62.3-1_amd64.deb",
+   "country": "FR",
+   "channel": "site",
    "uaClass": "browser",
    "hits": 5
   },
@@ -705,35 +731,21 @@
    "hits": 5
   },
   {
-   "asset": "easyagent-server_0.66.0-1_arm64.deb",
-   "country": "FR",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-server_0.66.0-1_amd64.deb",
-   "country": "FR",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-server_0.62.3-1_amd64.deb",
-   "country": "FR",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-server_0.62.3-1_arm64.deb",
-   "country": "FR",
-   "channel": "site",
-   "uaClass": "browser",
+   "asset": "checksums.txt",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "script",
    "hits": 5
   },
   {
    "asset": "EasyFleet_0.1.1_universal.dmg",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
+   "asset": "easyfleet_0.1.1_arm64.deb",
    "country": "US",
    "channel": "direct",
    "uaClass": "browser",
@@ -750,8 +762,8 @@
  "platforms": [
   {
    "platform": "Linux",
-   "installs": 288,
-   "humanInstalls": 233
+   "installs": 290,
+   "humanInstalls": 235
   },
   {
    "platform": "清单/校验",
@@ -760,8 +772,8 @@
   },
   {
    "platform": "macOS",
-   "installs": 134,
-   "humanInstalls": 119
+   "installs": 135,
+   "humanInstalls": 120
   },
   {
    "platform": "Android",
@@ -937,15 +949,15 @@
   }
  ],
  "totals": {
-  "installs": 508,
-  "humanInstalls": 433,
+  "installs": 511,
+  "humanInstalls": 436,
   "metaHits": 139,
-  "downloads": 647,
+  "downloads": 650,
   "heartbeats": 125,
   "heartbeats7d": 11,
   "uniqueClients": 44,
-  "uniqueDownloaders": 464,
+  "uniqueDownloaders": 466,
   "countries": 5
  },
- "generatedAt": "2026-12-29 21:19 UTC"
+ "generatedAt": "2026-12-30 01:57 UTC"
 }

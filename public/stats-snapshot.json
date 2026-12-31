@@ -142,7 +142,7 @@
   },
   {
    "day": "2026-12-31 00:00:00",
-   "hits": 5
+   "hits": 8
   }
  ],
  "dailyInstalls": [
@@ -288,7 +288,7 @@
   },
   {
    "day": "2026-12-31 00:00:00",
-   "hits": 3
+   "hits": 6
   }
  ],
  "dailyHumanInstalls": [
@@ -414,7 +414,7 @@
   },
   {
    "day": "2026-12-31 00:00:00",
-   "hits": 3
+   "hits": 6
   }
  ],
  "dailyHeartbeats": [
@@ -610,17 +610,17 @@
    "hits": 15
   },
   {
-   "asset": "release.json",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "browser",
-   "hits": 12
-  },
-  {
    "asset": "easyagent-linux-amd64",
    "country": "US",
    "channel": "direct",
    "uaClass": "",
+   "hits": 12
+  },
+  {
+   "asset": "release.json",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "browser",
    "hits": 12
   },
   {
@@ -666,6 +666,13 @@
    "hits": 7
   },
   {
+   "asset": "release.json",
+   "country": "RU",
+   "channel": "direct",
+   "uaClass": "script",
+   "hits": 7
+  },
+  {
    "asset": "easyagent-native-linux-amd64.deb",
    "country": "US",
    "channel": "site",
@@ -673,11 +680,11 @@
    "hits": 7
   },
   {
-   "asset": "release.json",
-   "country": "RU",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 7
+   "asset": "easyagent-native-darwin-arm64.dmg",
+   "country": "BR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 6
   },
   {
    "asset": "easyagent-server_0.64.0-1_arm64.deb",
@@ -694,29 +701,15 @@
    "hits": 6
   },
   {
-   "asset": "easyagent-native-darwin-arm64.dmg",
-   "country": "BR",
+   "asset": "easyagent-server_0.67.0-1_amd64.deb",
+   "country": "FR",
    "channel": "site",
    "uaClass": "browser",
-   "hits": 6
+   "hits": 5
   },
   {
-   "asset": "easyfleet_0.1.1_arm64.deb",
+   "asset": "easyagent-native-windows-amd64-setup.exe",
    "country": "US",
-   "channel": "direct",
-   "uaClass": "browser",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-server_0.62.3-1_arm64.deb",
-   "country": "FR",
-   "channel": "site",
-   "uaClass": "browser",
-   "hits": 5
-  },
-  {
-   "asset": "easyagent-server_0.66.0-1_amd64.deb",
-   "country": "FR",
    "channel": "site",
    "uaClass": "browser",
    "hits": 5
@@ -729,13 +722,6 @@
    "hits": 5
   },
   {
-   "asset": "checksums.txt",
-   "country": "US",
-   "channel": "direct",
-   "uaClass": "script",
-   "hits": 5
-  },
-  {
    "asset": "easyagent-server_0.66.0-1_arm64.deb",
    "country": "FR",
    "channel": "site",
@@ -743,10 +729,17 @@
    "hits": 5
   },
   {
-   "asset": "easyagent-server_0.67.0-1_amd64.deb",
-   "country": "FR",
-   "channel": "site",
+   "asset": "easyfleet_0.1.1_arm64.deb",
+   "country": "US",
+   "channel": "direct",
    "uaClass": "browser",
+   "hits": 5
+  },
+  {
+   "asset": "checksums.txt",
+   "country": "US",
+   "channel": "direct",
+   "uaClass": "script",
    "hits": 5
   },
   {
@@ -764,18 +757,25 @@
    "hits": 5
   },
   {
-   "asset": "release.json",
-   "country": "HK",
-   "channel": "direct",
-   "uaClass": "",
+   "asset": "easyagent-server_0.66.0-1_amd64.deb",
+   "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
+   "hits": 5
+  },
+  {
+   "asset": "easyagent-server_0.62.3-1_arm64.deb",
+   "country": "FR",
+   "channel": "site",
+   "uaClass": "browser",
    "hits": 5
   }
  ],
  "platforms": [
   {
    "platform": "Linux",
-   "installs": 298,
-   "humanInstalls": 243
+   "installs": 299,
+   "humanInstalls": 244
   },
   {
    "platform": "清单/校验",
@@ -784,13 +784,13 @@
   },
   {
    "platform": "macOS",
-   "installs": 136,
-   "humanInstalls": 121
+   "installs": 137,
+   "humanInstalls": 122
   },
   {
    "platform": "Android",
-   "installs": 63,
-   "humanInstalls": 59
+   "installs": 64,
+   "humanInstalls": 60
   },
   {
    "platform": "Windows",
@@ -961,15 +961,15 @@
   }
  ],
  "totals": {
-  "installs": 526,
-  "humanInstalls": 450,
+  "installs": 529,
+  "humanInstalls": 453,
   "metaHits": 141,
-  "downloads": 667,
+  "downloads": 670,
   "heartbeats": 125,
-  "heartbeats7d": 10,
+  "heartbeats7d": 9,
   "uniqueClients": 44,
-  "uniqueDownloaders": 481,
-  "countries": 5
+  "uniqueDownloaders": 484,
+  "countries": 4
  },
- "generatedAt": "2026-12-31 06:49 UTC"
+ "generatedAt": "2026-12-31 15:27 UTC"
 }

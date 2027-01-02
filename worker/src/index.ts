@@ -81,7 +81,7 @@ const TAG_RE = /^v[\w.+-]+$/; // v 开头的 tag（含预发布）
 const REPO_RE = /^[\w-]+$/;
 
 interface HitFields {
-  route: 'dl' | 'upd' | 'install';
+  route: 'dl' | 'upd' | 'install' | 'skill';
   repo: string;
   tag: string;
   asset: string;
@@ -125,6 +125,11 @@ export default {
       }
       if ((m = path.match(/^\/upd\/([^/]+)\/([^/]+\.json)$/)) && REPO_RE.test(m[1]) && ASSET_RE.test(m[2])) {
         return serveUpd(request, env, m[1], m[2], url);
+      }
+      // 技能市场安装意图埋点（2027-01-02 起）：官网复制安装命令时 sendBeacon 上报。
+      // GET/POST 均接受；独立 route=skill 口径，不与下载/心跳混算。
+      if ((m = path.match(/^\/skill-install\/([\w][\w.-]{0,63})$/))) {
+        return serveSkillInstall(request, env, m[1], url);
       }
       // 看板统一托管在官网主站（https://hwj123hwj.asia/stats/）；dl 只保留 JSON 数据源。
       // 旧收藏 /stats 302 过去，浏览器地址栏从此只有官网一个入口。
@@ -221,6 +226,19 @@ async function serveInstall(request: Request, env: Env, repo: string, url: URL):
       'cache-control': `public, max-age=${INSTALL_TTL}`,
     },
   });
+}
+
+/** /skill-install/<id>：技能市场安装意图信标。route=skill 独立口径；204 无正文。 */
+async function serveSkillInstall(request: Request, env: Env, skillId: string, url: URL): Promise<Response> {
+  await record(env, request, {
+    route: 'skill',
+    repo: 'easy-suite',
+    tag: 'main',
+    asset: skillId,
+    channel: sanitizeChannel(url.searchParams.get('ch')) || 'site',
+    country: requestCountry(request),
+  });
+  return new Response(null, { status: 204 });
 }
 
 /* ── /feedback：官网反馈表单收单（2026-12-04 起）──────────────────────────
@@ -502,6 +520,10 @@ interface StatsPayload {
   /** 每日真实下载（安装脚本 UA + 浏览器，剔除 META_ASSETS） */
   dailyHumanInstalls: { day: string; hits: number }[];
   dailyHeartbeats: { day: string; hits: number }[];
+  /** 技能市场安装命令复制（route=skill）；2027-01-02 起上报，此前无此键 */
+  skillInstalls?: { skill: string; copies: number }[];
+  /** 近 7 天复制数 */
+  skillInstalls7d?: { skill: string; copies: number }[];
   /** 每日独立活跃客户端；查询失败为 null */
   dailyClients: { day: string; clients: number }[] | null;
   /** 按端汇总下载：platform = Android/macOS/Windows/Linux/清单校验/其他 */
@@ -557,7 +579,7 @@ async function fetchStats(env: Env): Promise<StatsPayload> {
   // 独立客户端去重用等价写法：GROUP BY day, blob8 的返回行数 = 该日去重客户端数
   // （每组一行，数行数即数组数）。两个去重查询失败不拖垮看板，降级为 null。
   // blob10 = UA 分类（script/browser/cli/bot），2026-12-01 起写入；旧行为空串 = 未分类。
-  const [dailyDlAsset, dailyUpd, updManifests, assets, versions, active, updClients, dlClients] = await Promise.all([
+  const [dailyDlAsset, dailyUpd, updManifests, assets, versions, active, updClients, dlClients, skillInstalls, skillInstalls7d] = await Promise.all([
     aeQuery(env, "SELECT toStartOfDay(timestamp) AS day, blob4 AS asset, blob10 AS uaClass, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY day, asset, uaClass ORDER BY day LIMIT 10000"),
     aeQuery(env, "SELECT toStartOfDay(timestamp) AS day, count() AS hits FROM easy_suite_dl WHERE blob1 = 'upd' GROUP BY day ORDER BY day"),
     aeQuery(env, "SELECT blob4 AS manifest, count() AS heartbeats FROM easy_suite_dl WHERE blob1 = 'upd' GROUP BY manifest ORDER BY heartbeats DESC LIMIT 100"),
@@ -566,6 +588,8 @@ async function fetchStats(env: Env): Promise<StatsPayload> {
     aeQuery(env, "SELECT count() AS heartbeats7d FROM easy_suite_dl WHERE blob1 = 'upd' AND timestamp > NOW() - INTERVAL '7' DAY"),
     distinctClients(env, 'upd'),
     distinctClients(env, 'dl'),
+    aeQuery(env, "SELECT blob4 AS skill, count() AS hits FROM easy_suite_dl WHERE blob1 = 'skill' GROUP BY skill ORDER BY hits DESC LIMIT 60"),
+    aeQuery(env, "SELECT blob4 AS skill, count() AS hits FROM easy_suite_dl WHERE blob1 = 'skill' AND timestamp > NOW() - INTERVAL '7' DAY GROUP BY skill ORDER BY hits DESC LIMIT 60"),
   ]);
 
   const dailyDownloads = rollupDaily(dailyDlAsset);
@@ -633,6 +657,8 @@ async function fetchStats(env: Env): Promise<StatsPayload> {
     heartbeatPlatforms,
     assets: assets.map((r) => ({ asset: r.asset || '', country: r.country || '', channel: r.channel || '', uaClass: String(r.uaClass || ''), hits: Number(r.hits || 0) })),
     versions: versionRows,
+    skillInstalls: skillInstalls.map((r) => ({ skill: String(r.skill || ''), copies: Number(r.hits || 0) })),
+    skillInstalls7d: skillInstalls7d.map((r) => ({ skill: String(r.skill || ''), copies: Number(r.hits || 0) })),
     generatedAt: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
   };
 }

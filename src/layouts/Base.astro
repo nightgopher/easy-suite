@@ -153,6 +153,7 @@ if (trimmedPath === '/') {
 
 <script>
   import { watchConversions, copied } from '../lib/analytics';
+  import { optedOut } from '../lib/analytics-preference';
   import { loadTracker } from '../lib/browser-stats';
   loadTracker();
   watchConversions();
@@ -210,6 +211,13 @@ if (trimmedPath === '/') {
       const box = btn.closest(".codebox");
       const code = box ? box.querySelector("code") : null;
       if (code) copyToClipboard(code.textContent ?? "", btn);
+      // 技能安装意图埋点：复制安装命令 → dl worker 信标（AE route=skill）。
+      // worker 侧同样校验 opt-out cookie；站点未加载 umami 脚本，不走 window.umami。
+      if (btn.dataset.copyEvent === 'skill-copy' && btn.dataset.skillId && !optedOut(document.cookie)) {
+        const url = 'https://dl.hwj123hwj.asia/skill-install/' + encodeURIComponent(btn.dataset.skillId);
+        if (navigator.sendBeacon) navigator.sendBeacon(url);
+        else void fetch(url, { keepalive: true, mode: 'no-cors' }).catch(() => {});
+      }
     });
   });
 

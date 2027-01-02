@@ -159,6 +159,36 @@
   "upstreamSha": "f2c7051853848826aac2f4646581d62a732155ad"
  },
  {
+  "id": "linuxdo-digest",
+  "name": "linuxdo-digest",
+  "displayName": "L 日报",
+  "description": "刷用户的 linux.do 并生成定制化中文日报。通过 ego-browser 打开用户已登录的 linux.do，采集最近 24 小时活跃主题（高价值帖自动深读正文和热评），按用户兴趣画像（羊毛白嫖、开源自托管、副业搞钱、AI 实践）过滤水帖、分类排序，在对话中输出「L 日报」。当用户说\"刷一下L\"、\"刷L\"、\"刷L总结\"、\"L站日报\"、\"看看linux.do\"、\"linux.do今天有什么\"、\"linuxdo-digest\"，或想了解 linux.do 论坛的最新热帖、羊毛资源、独立开发讨论时，务必使用本技能。用户提到\"L站\"、\"论坛日报\"且上下文与 linux.do 相关时也应使用。",
+  "detailedDescription": "为用户采集其 linux.do（Discourse 论坛）最近 24 小时活跃主题，产出一份按个人兴趣筛选排序的中文日报。核心价值在于过滤水帖、按画像排序、给出点评，而不是罗列帖子。只读不写：站方禁止 AI 生成内容投稿，技能绝不发帖回帖点赞。",
+  "emoji": "📰",
+  "tags": [
+   "Social",
+   "Summary",
+   "Crawler",
+   "Knowledge"
+  ],
+  "scenarios": [
+   "用户想了解今天 linux.do 上有什么值得看的内容",
+   "用户说\"刷一下L\"、\"L站日报\"、\"刷L总结\"",
+   "用户想了解 linux.do 最新的羊毛资源和热帖"
+  ],
+  "aliases": [
+   "L站日报",
+   "刷L",
+   "刷L总结",
+   "linux.do日报",
+   "linuxdo日报"
+  ],
+  "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill linuxdo-digest",
+  "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/linuxdo-digest",
+  "sourcePath": "skills/linuxdo-digest",
+  "lastUpdated": "2026-11-29T10:14:30.000Z"
+ },
+ {
   "id": "mp-weixin-ops",
   "name": "mp-weixin-ops",
   "displayName": "mp-weixin-ops — 微信公众号一站式运营",
@@ -208,6 +238,37 @@
   "upstream": "iOfficeAI/OfficeCLI",
   "upstreamPath": "skills/officecli-docx",
   "upstreamSha": "dced0d74ff85b1fef0b777efcdb637c2c4ef8a6e"
+ },
+ {
+  "id": "quiet-design",
+  "name": "quiet-design",
+  "displayName": "Quiet Design 设计库检索",
+  "description": "按项目检索本地 UI/UX 设计库，用于前端设计、组件复用、可视化和交互评审，也适合把“有点乱”“太像 AI 做的”等反馈转为可验证的改动。支持产品官网、阅读页和数据看板，另含 EasyFleet 案例。纯后端开发或业务数据查询无需使用。",
+  "detailedDescription": "自制 UI/UX 设计库检索技能：按项目离线查询本地设计规则库（SQLite FTS5，含 policy/pattern/case/idea 四类依据），把「有点乱」「太像 AI 做的」等模糊反馈转成可验证的改动建议。覆盖产品官网、阅读页和数据看板，含 EasyFleet 案例；纯本地查询，无需联网和第三方依赖，Python 3.9+ 即可。",
+  "emoji": "🎨",
+  "tags": [
+   "UI/UX",
+   "Design",
+   "前端",
+   "检索"
+  ],
+  "scenarios": [
+   "前端实现前检索项目设计约定与历史取舍",
+   "把模糊的视觉反馈转成可验证的最小改动",
+   "组件复用、交互评审与设计咨询"
+  ],
+  "aliases": [
+   "设计",
+   "UI",
+   "UX",
+   "设计库",
+   "quiet-design"
+  ],
+  "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill quiet-design",
+  "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/quiet-design",
+  "sourcePath": "skills/quiet-design",
+  "lastUpdated": "2027-01-02",
+  "author": "nightgopher"
  },
  {
   "id": "stock-analysis",
@@ -342,35 +403,5 @@
   "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/x-reply",
   "sourcePath": "skills/x-reply",
   "lastUpdated": "2026-11-23T05:39:26.000Z"
- },
- {
-  "id": "linuxdo-digest",
-  "name": "linuxdo-digest",
-  "displayName": "L 日报",
-  "description": "刷用户的 linux.do 并生成定制化中文日报。通过 ego-browser 打开用户已登录的 linux.do，采集最近 24 小时活跃主题（高价值帖自动深读正文和热评），按用户兴趣画像（羊毛白嫖、开源自托管、副业搞钱、AI 实践）过滤水帖、分类排序，在对话中输出「L 日报」。当用户说\"刷一下L\"、\"刷L\"、\"刷L总结\"、\"L站日报\"、\"看看linux.do\"、\"linux.do今天有什么\"、\"linuxdo-digest\"，或想了解 linux.do 论坛的最新热帖、羊毛资源、独立开发讨论时，务必使用本技能。用户提到\"L站\"、\"论坛日报\"且上下文与 linux.do 相关时也应使用。",
-  "detailedDescription": "为用户采集其 linux.do（Discourse 论坛）最近 24 小时活跃主题，产出一份按个人兴趣筛选排序的中文日报。核心价值在于过滤水帖、按画像排序、给出点评，而不是罗列帖子。只读不写：站方禁止 AI 生成内容投稿，技能绝不发帖回帖点赞。",
-  "emoji": "📰",
-  "tags": [
-   "Social",
-   "Summary",
-   "Crawler",
-   "Knowledge"
-  ],
-  "scenarios": [
-   "用户想了解今天 linux.do 上有什么值得看的内容",
-   "用户说\"刷一下L\"、\"L站日报\"、\"刷L总结\"",
-   "用户想了解 linux.do 最新的羊毛资源和热帖"
-  ],
-  "aliases": [
-   "L站日报",
-   "刷L",
-   "刷L总结",
-   "linux.do日报",
-   "linuxdo日报"
-  ],
-  "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill linuxdo-digest",
-  "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/linuxdo-digest",
-  "sourcePath": "skills/linuxdo-digest",
-  "lastUpdated": "2026-11-29T10:14:30.000Z"
  }
 ]

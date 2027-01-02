@@ -24,6 +24,9 @@ QUERIES = {
     "assets": "SELECT blob4 AS asset, blob6 AS country, blob5 AS channel, blob10 AS uaClass, count() AS hits FROM easy_suite_dl WHERE blob1 = 'dl' GROUP BY blob4, blob6, blob5, uaClass ORDER BY hits DESC LIMIT 30",
     "versions": "SELECT blob7 AS clientVer, count() AS heartbeats FROM easy_suite_dl WHERE blob1 = 'upd' AND blob7 != '' GROUP BY clientVer ORDER BY heartbeats DESC LIMIT 15",
     "heartbeats7d": "SELECT count() AS heartbeats7d FROM easy_suite_dl WHERE blob1 = 'upd' AND timestamp > NOW() - INTERVAL '7' DAY",
+    # 技能市场安装意图（route=skill，官网复制安装命令信标；2027-01-02 起）
+    "skillInstalls": "SELECT blob4 AS skill, count() AS hits FROM easy_suite_dl WHERE blob1 = 'skill' GROUP BY skill ORDER BY hits DESC LIMIT 60",
+    "skillInstalls7d": "SELECT blob4 AS skill, count() AS hits FROM easy_suite_dl WHERE blob1 = 'skill' AND timestamp > NOW() - INTERVAL '7' DAY GROUP BY skill ORDER BY hits DESC LIMIT 60",
 }
 # 独立客户端去重（AE 无 uniq）：GROUP BY day, blob8 的返回行数 = 该日去重客户端数
 DISTINCT_SQL = (
@@ -160,6 +163,10 @@ def main():
     if unreported > 0:
         versions.append({"clientVer": "", "heartbeats": unreported})  # 空串行 = 未上报，前端显示"未上报"
     result["versions"] = versions
+
+    # 技能市场：复制安装命令 ≈ 安装意图；新数据集，软降级避免拖垮快照
+    result["skillInstalls"] = query_soft(QUERIES["skillInstalls"]) or []
+    result["skillInstalls7d"] = query_soft(QUERIES["skillInstalls7d"]) or []
 
     upd_clients = distinct_clients("upd")
     dl_clients = distinct_clients("dl")

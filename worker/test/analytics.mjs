@@ -13,6 +13,7 @@ for (const [path, route, code] of [
   ['/dl/easyagent/latest/checksums.txt', 'dl', 302],
   ['/dl/easyagent/install.sh', 'install', 200],
   ['/upd/easyagent/release.json', 'upd', 200],
+  ['/skill-install/archify', 'skill', 204],
 ]) {
   let expected;
   for (const [cookie, skip] of [['',false], [flag,true], ['other=x; '+flag+'; other2=y',true],

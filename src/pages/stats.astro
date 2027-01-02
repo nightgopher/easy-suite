@@ -43,6 +43,8 @@ const canonical = absoluteUrl('/stats/');
     heartbeatPlatforms?: { platform: string; heartbeats: number }[];
     assets: { asset: string; country: string; channel: string; uaClass?: string; hits: number }[];
     versions: { clientVer: string; heartbeats: number }[];
+    skillInstalls?: { skill: string; copies: number }[];
+    skillInstalls7d?: { skill: string; copies: number }[];
     generatedAt?: string;
   }
 
@@ -123,6 +125,17 @@ const canonical = absoluteUrl('/stats/');
         + '</div>'
       : '';
 
+    const skillRows = s.skillInstalls ?? [];
+    const skillPanel = skillRows.length > 0
+      ? '<div class="stats-panel"><h2>技能市场 · 安装命令复制</h2>'
+        + table(['技能', '累计复制', '近 7 天'], skillRows.map((row) => {
+            const week = (s.skillInstalls7d ?? []).find((w) => w.skill === row.skill);
+            return [row.skill, String(row.copies), String(week ? week.copies : 0)];
+          }))
+        + '<p class="stats-note">复制安装命令 ≈ 安装意图；真实安装由 GitHub 完成无法直接计数，2027-01-02 起上报。</p>'
+        + '</div>'
+      : '';
+
     return '<div class="stats-cards">' + cardHtml + '</div>'
       + platformPanel
       + '<div class="stats-panel"><h2>每日安装包下载（合计 ' + sumOf(s.dailyInstalls) + '）</h2>' + dailyBar(s.dailyInstalls, '#34d399') + '</div>'
@@ -131,6 +144,7 @@ const canonical = absoluteUrl('/stats/');
       + '<div class="stats-panel"><h2>每日更新心跳（合计 ' + sumOf(s.dailyHeartbeats) + '）</h2>' + dailyBar(s.dailyHeartbeats, '#60a5fa') + '</div>'
       + '<div class="stats-panel"><h2>每日独立活跃客户端（IP 哈希去重）</h2>' + clientChart + '</div>'
       + '<div class="stats-panel"><h2>客户端版本分布（心跳上报）</h2>' + table(['版本', '心跳'], s.versions.map((v) => [v.clientVer === '' ? '未上报（未带 ?v=）' : v.clientVer, String(v.heartbeats)])) + '</div>'
+      + skillPanel
       + '<div class="stats-panel"><details class="stats-debug"><summary>原始命中明细（排查用，默认收起）</summary>'
       + table(['资产', '来源', '国家', '渠道', '次数'], s.assets.map((a) => [a.asset, uaLabel(a.uaClass), a.country, a.channel, String(a.hits)]))
       + '</details></div>';

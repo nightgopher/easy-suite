@@ -154,6 +154,7 @@ if (trimmedPath === '/') {
 <script>
   import { watchConversions, copied } from '../lib/analytics';
   import { optedOut } from '../lib/analytics-preference';
+  import { CANONICAL_ORIGIN } from '../lib/site';
 
   /* ---- GitHub Pages 镜像：探活主站，健康即跳转同路径；异常挂横幅兖底 ----
    * 设计：硬跳转会毁掉镜像的容灾价值（主站坏时把人推向坏站），所以先探后跳。

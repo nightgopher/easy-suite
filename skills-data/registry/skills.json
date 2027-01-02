@@ -33,30 +33,6 @@
   "upstreamPath": "archify"
  },
  {
-  "id": "butler-archive",
-  "name": "butler-archive",
-  "displayName": "管家归档",
-  "description": "管家归档 — 把当前会话做过的基础设施与管家级工作（申请/释放服务器、域名 DNS、证书、服务部署、配置变更、故障排障、账号变更等）规范归档进管家知识库（my-cloud-resources）和项目登记（PROJECTS.md）。触发：归档 / 整理一下 / 记到管家仓库 / 同步到 my-cloud-resources / 会话收尾 / 这次搞了什么服务器 / 服务器申请完归档一下，或会话中完成了云资源、DNS、域名、证书、部署、排障等工作时主动提醒使用。",
-  "detailedDescription": "管家归档 — 把当前会话做过的基础设施与管家级工作（申请/释放服务器、域名 DNS、证书、服务部署、配置变更、故障排障、账号变更等）规范归档进管家知识库（my-cloud-resources）和项目登记（PROJECTS.md）。触发：归档 / 整理一下 / 记到管家仓库 / 同步到 my-cloud-resources / 会话收尾 / 这次搞了什么服务器 / 服务器申请完归档一下，或会话中完成了云资源、DNS、域名、证书、部署、排障等工作时主动提醒使用。",
-  "emoji": "📦",
-  "tags": [
-   "Butler",
-   "Archival"
-  ],
-  "scenarios": [],
-  "aliases": [
-   "管家归档",
-   "归档",
-   "知识库整理",
-   "会话收尾归档",
-   "butler-archive"
-  ],
-  "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill butler-archive",
-  "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/butler-archive",
-  "sourcePath": "skills/butler-archive",
-  "lastUpdated": "2026-11-21T01:14:24.000Z"
- },
- {
   "id": "chatgpt-web-research",
   "name": "chatgpt-web-research",
   "displayName": "ChatGPT 网页辅助调研",
@@ -323,35 +299,6 @@
   "upstreamSha": "1ada21f52e0ae6d70ac7e52cea2ee4b950b162b6"
  },
  {
-  "id": "x-digest",
-  "name": "x-digest",
-  "displayName": "X 日报",
-  "description": "刷用户的 X (Twitter) 并生成定制化中文日报。通过 ego-browser 打开用户已登录的 X For you 推荐流，滚动采集最近 24 小时推文，按用户兴趣画像（AI/Agent 工程、系统编程、独立开发搞钱、开发者工具）过滤广告、分类排序，在对话中输出「X 日报」。当用户说\"刷一下X\"、\"看看今天X上有什么\"、\"刷X总结\"、\"X日报\"、\"帮我看看推特\"、\"今天推特上有什么值得看的\"、\"x-digest\"，或询问今天 X/Twitter 的热点、想了解推荐流里有什么内容时，务必使用本技能。",
-  "detailedDescription": "为用户采集其 X For you 推荐流，产出一份按个人兴趣筛选排序的中文日报。 核心价值在于**过滤噪声、按画像排序、给出点评**，而不是罗列推文。",
-  "emoji": "📦",
-  "tags": [
-   "Social",
-   "Summary",
-   "Crawler"
-  ],
-  "scenarios": [
-   "用户想了解今天 X/Twitter 上有什么值得看的内容",
-   "用户说\"刷一下X\"、\"X日报\"、\"刷X总结\"",
-   "用户想了解自己的 X 推荐流平时都推些什么"
-  ],
-  "aliases": [
-   "X日报",
-   "刷X",
-   "刷X总结",
-   "推特日报",
-   "Twitter日报"
-  ],
-  "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill x-digest",
-  "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/x-digest",
-  "sourcePath": "skills/x-digest",
-  "lastUpdated": "2026-11-19T13:23:59.408Z"
- },
- {
   "id": "x-follow",
   "name": "x-follow",
   "displayName": "X 日报跟进",
@@ -375,33 +322,5 @@
   "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/x-follow",
   "sourcePath": "skills/x-follow",
   "lastUpdated": "2026-11-20T15:54:33.346Z"
- },
- {
-  "id": "x-reply",
-  "name": "x-reply",
-  "displayName": "X Reply 战略",
-  "description": "X (Twitter) reply 战略每日执行 — reply-guy 冷增长流水线。搜高互动英文靶子帖 → 起草 ≤275 加权字符的回复草稿（无 Premium 上限 280，CJK 按 2 计）→ 用户过目批准后用 ego-browser 自动发布并核验落地，发布记录入 replied.json ledger。触发词：\"x-reply\"、\"跑 reply 轮\"、\"找靶子\"、\"发回复\"、\"回复战略\"，或 x-digest 日报完成后想推进 reply 增长时。",
-  "detailedDescription": "reply-guy 冷增长流水线：按个性化配置搜索 X 高互动英文帖，起草第一人称 builder 视角的回复草稿并做字符数校验，用户逐条批准后经 ego-browser 发布（含 Lexical 编辑器自动化手册与落地核验），登记进 replied.json 支持周复盘。",
-  "emoji": "🎯",
-  "tags": [
-   "Social",
-   "Growth",
-   "Crawler"
-  ],
-  "scenarios": [
-   "用户说\"跑 reply 轮\"、\"找靶子\"、\"x-reply\"",
-   "x-digest 日报完成后想顺手推进 reply 战略",
-   "用户想知道今天有什么值得回复的英文技术帖"
-  ],
-  "aliases": [
-   "X回复",
-   "回复战略",
-   "找靶子",
-   "reply轮"
-  ],
-  "installCommand": "npx skills add https://github.com/nightgopher/easy-suite --skill x-reply",
-  "githubUrl": "https://github.com/nightgopher/easy-suite/tree/main/skills/x-reply",
-  "sourcePath": "skills/x-reply",
-  "lastUpdated": "2026-11-23T05:39:26.000Z"
  }
 ]

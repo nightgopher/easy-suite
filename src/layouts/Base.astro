@@ -154,6 +154,37 @@ if (trimmedPath === '/') {
 <script>
   import { watchConversions, copied } from '../lib/analytics';
   import { optedOut } from '../lib/analytics-preference';
+
+  /* ---- GitHub Pages 镜像：探活主站，健康即跳转同路径；异常挂横幅兖底 ----
+   * 设计：硬跳转会毁掉镜像的容灾价值（主站坏时把人推向坏站），所以先探后跳。
+   * 探活用 no-cors fetch + 1.5s 超时：只看网络/TLS 是否能在时限内完成，
+   * 主站 TLS 劣化（如 2027-01-02 的 15s 握手）时探活超时 → 留镜像挂横幅。
+   * 会话内 60s 内不再重探（sessionStorage），避免每次导航都卡探活。 */
+  if (location.hostname === 'nightgopher.github.io') {
+    const DOWN_KEY = 'ps-mirror-primary-down';
+    const showBanner = () => {
+      if (document.getElementById('mirror-banner')) return;
+      const bar = document.createElement('div');
+      bar.id = 'mirror-banner';
+      bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#fbbf24;color:#78350f;font:13px/1.5 system-ui,sans-serif;padding:7px 16px;text-align:center';
+      bar.textContent = '主站暂时无法访问，当前为 GitHub Pages 镜像站。';
+      document.body.insertAdjacentElement('afterbegin', bar);
+      document.body.style.marginTop = '34px';
+    };
+    const until = Number(sessionStorage.getItem(DOWN_KEY) || 0);
+    if (Date.now() < until) {
+      showBanner();
+    } else {
+      const probe = fetch(CANONICAL_ORIGIN + '/?mirrorprobe=' + Date.now(), { mode: 'no-cors', signal: AbortSignal.timeout(1500) });
+      probe.then(() => {
+        const target = CANONICAL_ORIGIN + location.pathname.replace(/^\/easy-suite(?=\/|$)/, '') + location.search + location.hash;
+        location.replace(target);
+      }).catch(() => {
+        try { sessionStorage.setItem(DOWN_KEY, String(Date.now() + 60000)); } catch { /* 隐私模式忽略 */ }
+        showBanner();
+      });
+    }
+  }
   import { loadTracker } from '../lib/browser-stats';
   loadTracker();
   watchConversions();

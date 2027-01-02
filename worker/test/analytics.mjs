@@ -59,3 +59,50 @@ for (const [path, route, code] of [
   assert.equal(points.length, 0);
   console.log('OK /my-skills auth gates (404 read / 503 write without KV)');
 }
+
+// Cookie 会话：首次 ?key= 种 1 年 HttpOnly Cookie；之后纯 Cookie 读；POST 仅 header（防 CSRF）。
+{
+  const store = new Map();
+  const kvEnv = {
+    ...env,
+    PRIVATE_SKILLS_KEY: 'k-test-123',
+    FEEDBACK_KV: {
+      get: async (k) => store.get(k) ?? null,
+      put: async (k, v) => { store.set(k, String(v)); },
+    },
+  };
+  const base = 'https://dl.hwj123hwj.asia';
+  // 先用 Bearer 上传种子 manifest（真实部署里 KV 已有数据，此步对齐状态）
+  const seed = await worker.fetch(new Request(base + '/my-skills/manifest', {
+    method: 'POST', headers: { Authorization: 'Bearer k-test-123' },
+    body: JSON.stringify({ skills: [{ id: 'butler-archive' }, { id: 'x-digest' }, { id: 'x-reply' }] }),
+  }), kvEnv, {});
+  assert.equal(seed.status, 200);
+  const first = await worker.fetch(new Request(base + '/my-skills?key=k-test-123'), kvEnv, {});
+  assert.equal(first.status, 200);
+  const setCookie = first.headers.get('set-cookie') ?? '';
+  assert.match(setCookie, /__Secure-hwj_pskills_key=k-test-123/);
+  assert.match(setCookie, /HttpOnly/);
+  assert.match(await first.text(), /私有技能/);
+  // 纯 Cookie 读：页面 + manifest.json
+  const cookieHeader = { Cookie: setCookie.split(';')[0] };
+  const page = await worker.fetch(new Request(base + '/my-skills', { headers: cookieHeader }), kvEnv, {});
+  assert.equal(page.status, 200);
+  assert.equal(page.headers.get('set-cookie'), null);
+  const man = await worker.fetch(new Request(base + '/my-skills/manifest.json', { headers: cookieHeader }), kvEnv, {});
+  assert.equal(man.status, 200);
+  assert.match(await man.text(), /butler-archive|x-digest|x-reply|skills/);
+  // POST 仅 Cookie → 404（CSRF 防护：写路由不吃 Cookie）；带 Bearer → 200 且 KV 落值
+  points.length = 0;
+  const csrf = await worker.fetch(new Request(base + '/my-skills/manifest', {
+    method: 'POST', headers: cookieHeader, body: JSON.stringify({ skills: [{ id: 'x-digest' }] }),
+  }), kvEnv, {});
+  assert.equal(csrf.status, 404);
+  const put = await worker.fetch(new Request(base + '/my-skills/manifest', {
+    method: 'POST', headers: { Authorization: 'Bearer k-test-123' }, body: JSON.stringify({ skills: [{ id: 'x-digest' }] }),
+  }), kvEnv, {});
+  assert.equal(put.status, 200);
+  assert.match(store.get('pskills:manifest'), /x-digest/);
+  assert.equal(points.length, 0);
+  console.log('OK /my-skills cookie session (set/reuse/CSRF-guard/write)');
+}

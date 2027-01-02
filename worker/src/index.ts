@@ -259,6 +259,9 @@ async function serveSkillInstall(request: Request, env: Env, skillId: string, ur
 
 const PSKILLS_KV_KEY = 'pskills:manifest';
 const PSKILLS_MAX_BYTES = 65536;
+/** 会话 Cookie：值 = 个人 token 本体（HttpOnly，站点 JS 不可读），轮换 key 即全体失效 */
+const PSKILLS_COOKIE = '__Secure-hwj_pskills_key';
+const PSKILLS_COOKIE_MAX_AGE = 31536000; // 1 年
 
 interface PSkillEntry {
   id: string;
@@ -280,15 +283,29 @@ interface PSkillsManifest {
   skills: PSkillEntry[];
 }
 
-async function pskillsAuthorized(request: Request, env: Env, url: URL): Promise<boolean> {
+type PSkillsAuthSource = 'query' | 'bearer' | 'cookie' | null;
+
+/** GET 类路由：query/Bearer/Cookie 均可；写路由（POST manifest）仅 header，不吃 Cookie（防 CSRF） */
+async function pskillsAuthorized(request: Request, env: Env, url: URL, allowCookie = false): Promise<PSkillsAuthSource> {
   const expected = (env.PRIVATE_SKILLS_KEY ?? '').trim();
-  if (!expected) return false;
+  if (!expected) return null;
   const header = request.headers.get('Authorization') ?? '';
-  const presented = header.startsWith('Bearer ')
-    ? header.slice(7).trim()
-    : (url.searchParams.get('key') ?? '').trim();
-  if (!presented) return false;
-  return (await sha256Hex(presented)) === (await sha256Hex(expected));
+  if (header.startsWith('Bearer ')) {
+    const presented = header.slice(7).trim();
+    if (presented && (await sha256Hex(presented)) === (await sha256Hex(expected))) return 'bearer';
+  }
+  const key = (url.searchParams.get('key') ?? '').trim();
+  if (key && (await sha256Hex(key)) === (await sha256Hex(expected))) return 'query';
+  if (allowCookie) {
+    const match = request.headers.get('Cookie')?.match(new RegExp('(?:^|;\\s*)' + PSKILLS_COOKIE + '=([^;]+)'));
+    const cookieToken = match?.[1]?.trim() ?? '';
+    if (cookieToken && (await sha256Hex(cookieToken)) === (await sha256Hex(expected))) return 'cookie';
+  }
+  return null;
+}
+
+function pskillsSessionCookie(token: string): string {
+  return `${PSKILLS_COOKIE}=${token}; Max-Age=${PSKILLS_COOKIE_MAX_AGE}; Secure; HttpOnly; Path=/; Domain=hwj123hwj.asia`;
 }
 
 async function readPSkillsManifest(env: Env): Promise<PSkillsManifest | null> {
@@ -328,9 +345,16 @@ function serveMySkillsForbidden(): Response {
 }
 
 async function serveMySkills(request: Request, env: Env, url: URL): Promise<Response> {
-  if (!(await pskillsAuthorized(request, env, url))) return serveMySkillsForbidden();
+  const auth = await pskillsAuthorized(request, env, url, true);
+  if (!auth) return serveMySkillsForbidden();
   const manifest = await readPSkillsManifest(env);
   if (!manifest) return serveMySkillsForbidden();
+  const headers: Record<string, string> = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' };
+  // 仅在显式凭据（query/Bearer）首次通过时种会话 Cookie；Cookie 命中时不重发
+  if (auth !== 'cookie') {
+    const token = auth === 'query' ? (url.searchParams.get('key') ?? '').trim() : (request.headers.get('Authorization') ?? '').slice(7).trim();
+    headers['set-cookie'] = pskillsSessionCookie(token);
+  }
   const cards = manifest.skills.map((entry) => {
     const emoji = pskillsHtmlEscape(String(entry.emoji || '📦'));
     const title = pskillsHtmlEscape(String(entry.displayName || entry.name || entry.id));
@@ -363,12 +387,13 @@ async function serveMySkills(request: Request, env: Env, url: URL): Promise<Resp
     + cards
     + '<p class="meta">安装到任意已登录 gh 的机器；本页地址含个人 key，请勿分享。</p>'
     + '</body></html>';
-  return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+  return new Response(html, { status: 200, headers });
 }
 
 async function serveMySkillsManifest(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  if (!(await pskillsAuthorized(request, env, url))) return serveMySkillsForbidden();
+  const auth = await pskillsAuthorized(request, env, url, true);
+  if (!auth) return serveMySkillsForbidden();
   const manifest = await readPSkillsManifest(env);
   if (!manifest) return serveMySkillsForbidden();
   return new Response(JSON.stringify(manifest), {
@@ -383,7 +408,9 @@ async function serveMySkillsManifest(request: Request, env: Env): Promise<Respon
 
 async function putMySkillsManifest(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  if (!(await pskillsAuthorized(request, env, url))) return serveMySkillsForbidden();
+  // 写路由不吃 Cookie（防 CSRF）：仅 Authorization: Bearer 或 ?key 显式凭据
+  const auth = await pskillsAuthorized(request, env, url, false);
+  if (!auth || auth === 'cookie') return serveMySkillsForbidden();
   if (!env.FEEDBACK_KV) return json({ error: 'manifest storage unavailable' }, 503);
   const raw = await request.text();
   if (raw.length > PSKILLS_MAX_BYTES) return json({ error: 'manifest too large' }, 413);

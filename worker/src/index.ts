@@ -35,6 +35,8 @@ export interface Env {
   FEEDBACK_KV?: KVNamespace;
   /** 飞书群自定义机器人 webhook（secret）；缺失时只存不推 */
   FEISHU_WEBHOOK_URL?: string;
+  /** 私有技能浏览页凭据（secret）；/my-skills 全系路由的门禁，缺失时一律 404 */
+  PRIVATE_SKILLS_KEY?: string;
 }
 
 interface Target {
@@ -130,6 +132,15 @@ export default {
       // GET/POST 均接受；独立 route=skill 口径，不与下载/心跳混算。
       if ((m = path.match(/^\/skill-install\/([\w][\w.-]{0,63})$/))) {
         return serveSkillInstall(request, env, m[1], url);
+      }
+      // 私有技能浏览（2027-01-02 起）：凭据 = PRIVATE_SKILLS_KEY，个人 token。
+      // 全部路由在无凭据/无 KV 时统一 404，避免暴露入口存在。
+      if (path === '/my-skills') return serveMySkills(request, env, url);
+      if (path === '/my-skills/manifest.json') return serveMySkillsManifest(request, env);
+      if (path === '/my-skills/manifest') {
+        if (request.method === 'POST') return putMySkillsManifest(request, env);
+        if (request.method === 'OPTIONS') return pskillsPreflight(request);
+        return json({ error: 'method not allowed' }, 405);
       }
       // 看板统一托管在官网主站（https://hwj123hwj.asia/stats/）；dl 只保留 JSON 数据源。
       // 旧收藏 /stats 302 过去，浏览器地址栏从此只有官网一个入口。
@@ -239,6 +250,160 @@ async function serveSkillInstall(request: Request, env: Env, skillId: string, ur
     country: requestCountry(request),
   });
   return new Response(null, { status: 204 });
+}
+
+/* ── /my-skills：私有技能浏览（2027-01-02 起）──────────────────────────
+ * 凭据 = secret PRIVATE_SKILLS_KEY（个人 token），query ?key= 或 Bearer 均可。
+ * manifest 存 FEEDBACK_KV（复用绑定，键 pskills:manifest），由 POST 上传更新。
+ * 无凭据/无 KV/无数据一律 404：不暴露入口存在，也不区分哪一环缺失。 */
+
+const PSKILLS_KV_KEY = 'pskills:manifest';
+const PSKILLS_MAX_BYTES = 65536;
+
+interface PSkillEntry {
+  id: string;
+  name?: string;
+  displayName?: string;
+  description?: string;
+  detailedDescription?: string;
+  emoji?: string;
+  tags?: string[];
+  scenarios?: string[];
+  installCommand?: string;
+  githubUrl?: string;
+  lastUpdated?: string;
+  author?: string;
+}
+
+interface PSkillsManifest {
+  updatedAt?: string;
+  skills: PSkillEntry[];
+}
+
+async function pskillsAuthorized(request: Request, env: Env, url: URL): Promise<boolean> {
+  const expected = (env.PRIVATE_SKILLS_KEY ?? '').trim();
+  if (!expected) return false;
+  const header = request.headers.get('Authorization') ?? '';
+  const presented = header.startsWith('Bearer ')
+    ? header.slice(7).trim()
+    : (url.searchParams.get('key') ?? '').trim();
+  if (!presented) return false;
+  return (await sha256Hex(presented)) === (await sha256Hex(expected));
+}
+
+async function readPSkillsManifest(env: Env): Promise<PSkillsManifest | null> {
+  if (!env.FEEDBACK_KV) return null;
+  const raw = await env.FEEDBACK_KV.get(PSKILLS_KV_KEY);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as PSkillsManifest;
+    return Array.isArray(parsed.skills) ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+function pskillsPreflight(request: Request): Response {
+  const origin = request.headers.get('Origin') ?? '';
+  if (!/^https:\/\/(hwj123hwj\.asia|www\.hwj123hwj\.asia|nightgopher\.github\.io)$/.test(origin)) {
+    return new Response(null, { status: 204 });
+  }
+  return new Response(null, {
+    status: 204,
+    headers: {
+      'access-control-allow-origin': origin,
+      'access-control-allow-methods': 'POST, GET, OPTIONS',
+      'access-control-allow-headers': 'authorization, content-type',
+      'access-control-max-age': '600',
+    },
+  });
+}
+
+function pskillsHtmlEscape(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function serveMySkillsForbidden(): Response {
+  return new Response('not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+}
+
+async function serveMySkills(request: Request, env: Env, url: URL): Promise<Response> {
+  if (!(await pskillsAuthorized(request, env, url))) return serveMySkillsForbidden();
+  const manifest = await readPSkillsManifest(env);
+  if (!manifest) return serveMySkillsForbidden();
+  const cards = manifest.skills.map((entry) => {
+    const emoji = pskillsHtmlEscape(String(entry.emoji || '📦'));
+    const title = pskillsHtmlEscape(String(entry.displayName || entry.name || entry.id));
+    const detail = pskillsHtmlEscape(String(entry.detailedDescription || entry.description || ''));
+    const scenarios = (entry.scenarios ?? []).slice(0, 3).map((s) => '<li>' + pskillsHtmlEscape(String(s)) + '</li>').join('');
+    const install = pskillsHtmlEscape(String(entry.installCommand || `npx skills add nightgopher/easy-suite-private --skill ${entry.id}`));
+    const updated = pskillsHtmlEscape(String(entry.lastUpdated || ''));
+    return '<article class="pcard"><h2>' + emoji + ' ' + title + '</h2>'
+      + '<p class="pid">id: ' + pskillsHtmlEscape(entry.id) + (entry.author ? ' · ' + pskillsHtmlEscape(String(entry.author)) : '') + (updated ? ' · 更新 ' + updated : '') + '</p>'
+      + '<p>' + detail + '</p>'
+      + (scenarios ? '<ul>' + scenarios + '</ul>' : '')
+      + '<div class="codebox"><code>' + install + '</code></div>'
+      + '</article>';
+  }).join('');
+  const updated = pskillsHtmlEscape(String(manifest.updatedAt || ''));
+  const html = '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'
+    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '<meta name="robots" content="noindex, nofollow">'
+    + '<title>私有技能 · EasySuite</title><style>'
+    + 'body{font-family:system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:32px 20px;background:#faf9f7;color:#1c1917;line-height:1.65}'
+    + 'h1{font-size:1.6em}.pid{color:#78716c;font-size:.85em;font-family:ui-monospace,monospace}'
+    + '.pcard{background:#fff;border:1px solid #e7e5e4;border-radius:12px;padding:18px 20px;margin:16px 0}'
+    + '.pcard h2{margin:.1em 0 .4em;font-size:1.15em}'
+    + '.codebox{background:#1c1917;color:#e7e5e4;border-radius:8px;padding:10px 14px;font-family:ui-monospace,monospace;font-size:.9em;overflow-x:auto}'
+    + 'ul{margin:.4em 0;padding-left:1.2em}.meta{color:#78716c;font-size:.85em}'
+    + '</style></head><body>'
+    + '<h1>🔒 私有技能</h1>'
+    + '<p class="meta">' + String(manifest.skills.length) + ' 个 · 仅本人可见 · 来源 nightgopher/easy-suite-private'
+    + (updated ? ' · manifest 更新 ' + updated : '') + '</p>'
+    + cards
+    + '<p class="meta">安装到任意已登录 gh 的机器；本页地址含个人 key，请勿分享。</p>'
+    + '</body></html>';
+  return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } });
+}
+
+async function serveMySkillsManifest(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  if (!(await pskillsAuthorized(request, env, url))) return serveMySkillsForbidden();
+  const manifest = await readPSkillsManifest(env);
+  if (!manifest) return serveMySkillsForbidden();
+  return new Response(JSON.stringify(manifest), {
+    status: 200,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'access-control-allow-origin': '*',
+      'cache-control': 'no-store',
+    },
+  });
+}
+
+async function putMySkillsManifest(request: Request, env: Env): Promise<Response> {
+  const url = new URL(request.url);
+  if (!(await pskillsAuthorized(request, env, url))) return serveMySkillsForbidden();
+  if (!env.FEEDBACK_KV) return json({ error: 'manifest storage unavailable' }, 503);
+  const raw = await request.text();
+  if (raw.length > PSKILLS_MAX_BYTES) return json({ error: 'manifest too large' }, 413);
+  let parsed: PSkillsManifest;
+  try {
+    parsed = JSON.parse(raw) as PSkillsManifest;
+  } catch {
+    return json({ error: 'invalid json' }, 400);
+  }
+  if (!Array.isArray(parsed.skills) || parsed.skills.length === 0 || parsed.skills.length > 50) {
+    return json({ error: 'skills must be a non-empty array of at most 50 entries' }, 400);
+  }
+  for (const entry of parsed.skills) {
+    if (!entry || !/^[\w][\w.-]{0,63}$/.test(String(entry.id || ''))) {
+      return json({ error: 'entry missing valid id' }, 400);
+    }
+  }
+  parsed.updatedAt = new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+  await env.FEEDBACK_KV.put(PSKILLS_KV_KEY, JSON.stringify(parsed));
+  return json({ ok: true, skills: parsed.skills.length, updatedAt: parsed.updatedAt }, 200);
 }
 
 /* ── /feedback：官网反馈表单收单（2026-12-04 起）──────────────────────────
